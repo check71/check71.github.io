@@ -23,7 +23,7 @@
         .dropdown { display: none; position: absolute; top: 100%; left: 0; background-color: #F2F2F2; border: 1px solid #999; box-shadow: 2px 2px 4px rgba(0,0,0,0.2); min-width: 190px; z-index: 1000; padding: 2px 0; }
         .dropdown-item { padding: 5px 15px 5px 25px; color: #000; cursor: default; }
         .dropdown-item:hover { background-color: #91C9F7; outline: 1px solid #3399FF; }
-        .dropdown-divider { border-top: 1px solid #BFBFBF; margin: 4px 45px 4px 25px; height: 0; }
+        .dropdown-divider { border-top: 1px solid #BFBFBF; margin: 4px 8px; height: 0; }
         .dropdown-submenu { position: relative; }
         .dropdown-submenu:hover .submenu-content { display: block; }
         .dropdown-submenu-click { position: relative; }
@@ -419,7 +419,6 @@
         .de-print-sig-item { width: 41%; border-top: 1px solid #111; text-align: center; padding-top: 2px; }
         .de-nl-row { cursor: pointer; transition: background 0.12s; }
         .de-nl-row:hover td { background: #EFF6FF !important; }
-        #prodRateDetailsModal .att-table td[rowspan] { background: #FFFFFF !important; vertical-align: middle; }
     </style>
 </head>
 <body onclick="closeAllMenus(); closeRateQtyPopup(); closeColorSizePopup(); closeCalendar(false);" onload="initApp()">
@@ -905,7 +904,7 @@
                 <div class="att-topbar">
                     <div>
                         <div class="att-topbar-title">💰 Style Rate Details Register</div>
-                        <div class="att-topbar-sub">SL No, Buyer, Style, Rate Name &amp; Rate • Search by Start Date, End Date, Floor &amp; Section</div>
+                        <div class="att-topbar-sub">SL No, Buyer, Style, Rate Name &amp; Rate • Search by Start Date, End Date &amp; Floor</div>
                     </div>
                     <div class="att-topbar-controls">
                         <span class="att-summary-badge" id="prdCountBadge" style="background:rgba(255,255,255,0.16); color:#FFF; border-color:rgba(255,255,255,0.3);">0 Rate Rows</span>
@@ -916,12 +915,10 @@
                     <div class="dwa-filter-fields">
                         <div class="dwa-field"><label>Start Date</label><input type="text" id="prdStartDate" autocomplete="nope" placeholder="DD/MM/YYYY" style="width: 115px; text-align: center;" onclick="openCalendar(event, this, 0, 'prdStartDate')"></div>
                         <div class="dwa-field"><label>End Date</label><input type="text" id="prdEndDate" autocomplete="nope" placeholder="DD/MM/YYYY" style="width: 115px; text-align: center;" onclick="openCalendar(event, this, 0, 'prdEndDate')"></div>
-                        <div class="dwa-field"><label>Floor</label><select id="prdFloorFilter" style="width: 115px;" onchange="if(window._prdHasSearched) window.searchProdRateDetails()"><option value="All">All Floors</option><option value="1st">1st Floor</option><option value="2nd">2nd Floor</option><option value="3rd">3rd Floor</option><option value="4th">4th Floor</option><option value="5th">5th Floor</option><option value="6th">6th Floor</option></select></div>
-                        <div class="dwa-field"><label>Section</label><select id="prdSectionFilter" style="width: 125px;" onchange="if(window._prdHasSearched) window.searchProdRateDetails()"><option value="All">All Sections</option><option value="KNITTING">Knitting</option><option value="LINKING">Linking</option><option value="TRIMMING">Trimming</option><option value="MENDING">Mending</option><option value="SEWING">Sewing</option><option value="OVERLOCK">Overlock</option><option value="IRON">Iron</option><option value="PACKING">Packing</option></select></div>
-                        <div class="dwa-field"><label>Buyer / Style / Rate Filter</label><input type="text" id="prdSearchText" autocomplete="nope" spellcheck="false" placeholder="Search Buyer, Style or Rate..." style="width: 210px;" oninput="if(window._prdHasSearched) window.renderProdRateDetailsUI()" onkeydown="if(event.key==='Enter'){ event.preventDefault(); window.searchProdRateDetails(event); }"></div>
+                        <div class="dwa-field"><label>Floor</label><select id="prdFloorFilter" style="width: 120px;" onchange="window.searchProdRateDetails()"><option value="All">All Floors</option><option value="1st">1st Floor</option><option value="2nd">2nd Floor</option><option value="3rd">3rd Floor</option><option value="4th">4th Floor</option><option value="5th">5th Floor</option><option value="6th">6th Floor</option></select></div>
+                        <div class="dwa-field"><label>Buyer / Style / Rate Filter</label><input type="text" id="prdSearchText" autocomplete="nope" spellcheck="false" placeholder="Search Buyer, Style or Rate..." style="width: 210px;" oninput="window.renderProdRateDetailsUI()"></div>
                         <button type="button" class="att-btn att-btn-primary" style="height: 32px;" onclick="window.searchProdRateDetails(event)">🔍 Search</button>
                         <button type="button" class="att-btn att-btn-outline" style="height: 32px;" onclick="window.resetProdRateDetails(event)">Reset</button>
-                        <button type="button" id="prdWithoutRateBtn" class="att-btn att-btn-outline" style="height: 32px;" onclick="window.toggleProdWithoutRate(event)">Without Rate</button>
                     </div>
                 </div>
                 <div class="att-table-card">
@@ -942,7 +939,9 @@
                 </div>
             </div>
         </div>
-    </div><div class="modal-overlay" id="attendanceModal" onclick="window.closeAttendanceModal(event)">
+    </div>
+
+    <div class="modal-overlay" id="attendanceModal" onclick="window.closeAttendanceModal(event)">
         <div class="modal-window modal-full-page" onclick="event.stopPropagation()">
             <div class="window-title-bar">
                 <div class="title" style="font-size: 14px;"><button class="back-btn-win" onclick="window.closeAttendanceModal()"><span style="font-size:14px; line-height:1;">←</span> Back</button>Time Section — Attendance Management</div>
@@ -1217,8 +1216,8 @@
     </div><div class="modal-overlay" id="adminModal" onclick="closeAdminModal(event)">
         <div class="modal-window modal-full-page" onclick="event.stopPropagation()">
             <div class="window-title-bar"><div class="title" id="modalTitle" style="font-size: 14px;"><button class="back-btn-win" onclick="closeAdminModal()"><span style="font-size:14px; line-height:1;">←</span> Back</button>Add Style Data</div><button class="win-close-btn" onclick="closeAdminModal()" title="Close">✕</button></div>
-            <div class="modal-content" style="padding: 12px 20px; height: calc(100vh - 32px); background: #EEF2F7; overflow-y: auto;">
-                <div style="width: 100%; display: flex; flex-direction: column; gap: 10px; min-height: 100%;">
+            <div class="modal-content" style="padding: 12px 20px; height: calc(100vh - 35px); background: #EEF2F7; overflow-y: auto;">
+                <div style="width: 100%; max-width: 1160px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; height: 100%;">
                     <div class="admin-style-card" style="display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr) auto auto; gap: 10px; align-items: center;">
                         <div style="display: flex; align-items: center; gap: 5px;"><label style="font-weight: bold; color: #1e395b; white-space: nowrap;">Order ID:</label><input type="text" id="modOrderId" class="admin-input-lg" autocomplete="nope" spellcheck="false" style="width: 78px;" placeholder="Order ID"></div>
                         <div style="display: flex; align-items: center; gap: 6px; min-width: 0;"><label style="font-weight: bold; color: #1e395b; white-space: nowrap;">Buyer:</label><input type="text" id="modBuyer" class="admin-input-lg" autocomplete="nope" spellcheck="false" style="flex: 1; min-width: 60px;" placeholder="Enter Buyer Name..."></div>
@@ -1241,21 +1240,20 @@
                         <div class="cross-factory-box"><div class="admin-section-title" style="margin-bottom: 2px;"><span>🏭 Cross-Factory Production Access (Only granted sections will be accessible in target factory)</span></div><div id="crossFactoryAccessContainer" style="display:flex; flex-direction:column; gap:5px;"></div></div>
                     </div>
                     <div class="admin-style-card" style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;">
-                        <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-                            <div style="display: flex; align-items: center; gap: 7px; background: #F4F7FA; padding: 4px 9px; border-radius: 4px; border: 1px solid #D0DCE5;"><label class="toggle-switch"><input type="checkbox" id="modBarcodeActive"><span class="toggle-slider"></span></label><span style="font-weight: bold; color: #1e395b; cursor: pointer; font-size: 12px;" onclick="document.getElementById('modBarcodeActive').click()">Enable Barcode</span></div>
-                            <div style="display: flex; align-items: center; gap: 7px; background: #F4F7FA; padding: 4px 9px; border-radius: 4px; border: 1px solid #D0DCE5;"><label class="toggle-switch"><input type="checkbox" id="modManualEntryActive"><span class="toggle-slider"></span></label><span style="font-weight: bold; color: #1e395b; cursor: pointer; font-size: 12px;" onclick="document.getElementById('modManualEntryActive').click()">Enable Manual Entry</span></div>
+                        <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+                            <div style="display: flex; align-items: center; gap: 8px; background: #F4F7FA; padding: 4px 10px; border-radius: 4px; border: 1px solid #D0DCE5;"><label class="toggle-switch"><input type="checkbox" id="modBarcodeActive"><span class="toggle-slider"></span></label><span style="font-weight: bold; color: #1e395b; cursor: pointer; font-size: 12px;" onclick="document.getElementById('modBarcodeActive').click()">Enable Barcode</span></div>
                             <label class="admin-pill-check" style="color: #9B1C1C; background: #FEF2F2; border-color: #FECACA;"><input type="checkbox" id="modIsHidden" style="width:14px; height:14px;"> Hide Style</label>
                             <label class="admin-pill-check" style="color: #005A9E; background: #EEF4FA; border-color: #B6D4EE;"><input type="checkbox" id="modLimitReceiveTotal" style="width:14px; height:14px;"> Limit Receive ≤ Total Qty</label>
-                            <label style="font-weight: bold; color: #1e395b; display: flex; align-items: center; gap: 6px; font-size: 12px; background: #F4F7FA; padding: 4px 9px; border-radius: 4px; border: 1px solid #D0DCE5;">Receive Time Limit:<input type="number" id="modReceiveTime" style="width: 44px; text-align: center; font-size: 12px; height: 22px; border-radius: 3px;" value="15"> m</label>
+                            <label style="font-weight: bold; color: #1e395b; display: flex; align-items: center; gap: 6px; font-size: 12px; background: #F4F7FA; padding: 4px 10px; border-radius: 4px; border: 1px solid #D0DCE5;">Receive Time Limit:<input type="number" id="modReceiveTime" style="width: 44px; text-align: center; font-size: 12px; height: 22px; border-radius: 3px;" value="15"> m</label>
                         </div>
                         <div style="display: flex; align-items: center; gap: 10px;">
                             <div style="display: flex; align-items: center; gap: 6px; background: #F4F7FA; padding: 4px 10px; border-radius: 4px; border: 1px solid #D0DCE5;"><label style="font-weight: bold; color: #1e395b; font-size: 12px; display: flex; align-items: center; gap: 4px; cursor: pointer;"><input type="checkbox" id="modBlankRowsActive" onchange="window.toggleBlankRowsInputs()" style="margin:0; cursor:pointer;"> Blank Rows:</label><label style="font-size: 11.5px; color: #555;">Start:</label><input type="number" id="tcStart" autocomplete="nope" style="width: 45px; text-align: center; height: 22px; border-radius: 3px;" value="1" disabled><label style="font-size: 11.5px; color: #555;">End:</label><input type="number" id="tcEnd" autocomplete="nope" style="width: 45px; text-align: center; height: 22px; border-radius: 3px;" value="50" disabled></div>
                             <button id="btnSaveAdminData" onclick="window.saveAdminData(event)" class="btn-save-data">Save Data</button>
                         </div>
                     </div>
-                    <div class="admin-style-card" style="flex: 1; display: flex; flex-direction: column; min-height: 360px;">
+                    <div class="admin-style-card" style="flex: 1; display: flex; flex-direction: column; min-height: 115px;">
                         <div class="admin-section-title" style="margin-bottom: 8px;"><span>Saved Styles <span style="font-weight: normal; color: #666; font-size: 11px;">(Click style to Edit/Activate, or '✖' to Delete)</span></span><input type="text" id="adminStyleSearchInput" class="admin-input-lg" placeholder="Search saved styles..." style="width: 220px; height: 25px !important;" oninput="window.renderSavedAdminStylesList(this.value)"></div>
-                        <div class="saved-styles-container" id="savedStylesList" style="margin-top: 0; flex: 1; min-height: 300px; max-height: none; padding: 8px; background: #F8FAFC; border: 1px solid #CFD8DC; border-radius: 4px; overflow-y: auto;"></div>
+                        <div class="saved-styles-container" id="savedStylesList" style="margin-top: 0; flex: 1; min-height: 75px; max-height: none; padding: 8px; background: #F8FAFC; border: 1px solid #CFD8DC; border-radius: 4px; overflow-y: auto;"></div>
                     </div>
                 </div>
             </div>
@@ -1468,7 +1466,7 @@
         window.resolveRowOperatorInfo = function(r, targetFactory = null) {
             let f = window.normalizeFactoryName(targetFactory || window.getRowWorkFactory(r)), cNo = String(r.cardNo || '').trim().toLowerCase(), op = null;
             if (cNo) op = (window.operators || []).find(o => window.getDocFactory(o) === f && String(o.cardNo || '').trim().toLowerCase() === cNo) || (window.operators || []).find(o => String(o.cardNo || '').trim().toLowerCase() === cNo);
-            return { workerName: (r.workerName || '').trim() || (op ? (op.name || '').trim() : ''), floor: (r.floor || '').trim() || (op ? (op.floor || '').trim() : '') };
+            return { workerName: (r.workerName || '').trim() || (op ? (op.name || '').trim() : ''),floor: (r.floor || '').trim() || (op ? (op.floor || '').trim() : '') };
         };
         window.updateFactoryBrandingUI = function() {
             let activeF = window.getActiveFactory(), sfEl = document.getElementById('statusFactory');
@@ -1561,34 +1559,29 @@
         function renderTable() {
             let tbody = document.getElementById("tableBody"); tbody.innerHTML = ""; if (!window.activeStyleName) return;
             let activeF = window.getActiveFactory(), activeOwnerF = window.activeStyleOwnerFactory || activeF;
-            let activeStyleObjLock = window.getActiveStyleObj();
-            let isManualBlocked = (!activeStyleObjLock || activeStyleObjLock.manualEntryActive !== true);
             let filteredByStyleAndBook = window.rowsModel.filter(r => r.styleName === window.activeStyleName && r.bookName === window.currentProductionBook && window.getStyleOwnerFactory(r) === activeOwnerF);
             let searchId = document.getElementById('searchIdInput').value, startIndex = 0;
             if (searchId) { let idNum = parseInt(searchId), foundIndex = filteredByStyleAndBook.findIndex(r => r.idNo >= idNum); if(foundIndex !== -1) startIndex = foundIndex; }
-            let roAttr = isManualBlocked ? 'readonly tabindex="-1"' : '';
             filteredByStyleAndBook.slice(startIndex, startIndex + 50).forEach(row => {
                 if (!row._uid) row._uid = row._docId || (row.bookName + '_' + row.styleName + '_' + row.idNo + '_' + Math.random().toString(36).substr(2,5));
                 let tr = document.createElement("tr"); tr.id = 'row-' + row._uid;
                 let rowWorkF = window.getRowWorkFactory(row), hasAnyWork = !!(row.cardNo || row.issueDate || row.receiveQty || row.issueQty), isOtherFactoryWork = hasAnyWork && (rowWorkF !== activeF);
-                if ((!!row.receiveQty && window.currentUser.role !== 'Admin') || isOtherFactoryWork || isManualBlocked) tr.classList.add('locked-row');
+                if ((!!row.receiveQty && window.currentUser.role !== 'Admin') || isOtherFactoryWork) tr.classList.add('locked-row');
                 if(window.selectedReportRowUid === row._uid) tr.classList.add('selected-report-row');
                 if(window.currentReceiveRow && window.currentReceiveRow._uid === row._uid) tr.classList.add('active-receive-row');
                 let displayReceiveQty = (row.receiveQty === '0' || row.receiveQty === 0 || !row.receiveQty) ? '' : row.receiveQty;
                 let displayRate = (displayReceiveQty !== '') ? (row.rate || '') : '';
                 let displayIssueQty = (row.issueQty !== undefined && row.issueQty !== null && row.issueQty !== '') ? row.issueQty : '';
                 if(!!displayReceiveQty) tr.ondblclick = function() { window.selectWorkerRow(row.workerName, row._uid, tr); };
-                tr.innerHTML = `<td class="row-select-cell" title="Select Row"></td><td style="padding:0;"><input type="text" class="grid-input issue-date-input" ${roAttr} autocomplete="nope" spellcheck="false" value="${row.issueDate || ''}" onchange="window.handleBookDateChange('${row._uid}', 'issueDate', this.value, this)" onkeydown="handleDateKey(event, this, 'machine-input', '${row._uid}', 'issueDate')"></td><td style="padding:0;"><input type="text" class="grid-input machine-input" ${roAttr} autocomplete="nope" spellcheck="false" value="${row.machineNo || ''}" onchange="window.updateModel('${row._uid}', 'machineNo', this.value)" onkeydown="handleGenericEnter(event, this, 'cardno-input')"></td><td style="padding:0;"><input type="text" class="grid-input cardno-input" ${roAttr} autocomplete="nope" spellcheck="false" value="${row.cardNo || ''}" oninput="handleCardNoInput('${row._uid}', this)" onchange="window.validateBookCardNo('${row._uid}', this)" onkeydown="handleCardNoKey(event, '${row._uid}', this)"></td><td style="padding:0;"><input type="text" class="grid-input name-input" autocomplete="nope" spellcheck="false" value="${row.workerName || ''}" readonly style="color:#555;"></td><td style="padding:0;"><input type="text" class="grid-input block-input" autocomplete="nope" spellcheck="false" value="${row.blockNo || ''}" readonly style="color:#555;"></td><td style="background:#F9F9F9; font-weight:bold; color:#555; font-size:12px;">${row.idNo}</td><td style="padding:0;" class="clickable-cell" onclick="openColorSizePopup('${row._uid}', this.querySelector('input'), event)"><input type="text" class="grid-input color-input" ${isManualBlocked ? 'tabindex="-1"' : ''} autocomplete="nope" spellcheck="false" readonly value="${row.color || ''}" onkeydown="handleColorKey(event, '${row._uid}', this)" style="color: #000;"></td><td style="padding:0;" class="clickable-cell" onclick="openColorSizePopup('${row._uid}', this.querySelector('input'), event)"><input type="text" class="grid-input size-input" ${isManualBlocked ? 'tabindex="-1"' : ''} autocomplete="nope" spellcheck="false" readonly value="${row.size || ''}" onkeydown="handleSizeKey(event, '${row._uid}', this)" style="color: #000;"></td><td style="padding:0;"><input type="text" class="grid-input lot-input" ${roAttr} autocomplete="nope" spellcheck="false" value="${row.lot || ''}" onchange="window.updateModel('${row._uid}', 'lot', this.value)" onkeydown="handleGenericEnter(event, this, 'issue-qty-input')"></td><td style="padding:0;"><input type="text" class="grid-input issue-qty-input" ${roAttr} autocomplete="nope" spellcheck="false" value="${displayIssueQty}" onchange="window.handleBookIssueQtyChange('${row._uid}', this)" onkeydown="handleGenericEnterToRate(event, '${row._uid}', this)"></td><td style="padding:0;" class="clickable-cell" onclick="openRateQtyPopup('${row._uid}', this.querySelector('input'), event)"><input type="text" class="grid-input rate-input" ${isManualBlocked ? 'tabindex="-1"' : ''} autocomplete="nope" spellcheck="false" readonly value="${displayRate}" onkeydown="handleRateKey(event, '${row._uid}', this)" style="color: #000;"></td><td style="padding:0;" class="clickable-cell" onclick="openRateQtyPopup('${row._uid}', this.querySelector('input'), event)"><input type="text" class="grid-input receive-qty-input" ${isManualBlocked ? 'tabindex="-1"' : ''} autocomplete="nope" spellcheck="false" readonly value="${displayReceiveQty}" onkeydown="handleReceiveQtyKey(event, '${row._uid}', this)" style="color: #000;"></td><td style="padding:0;"><input type="text" class="grid-input receive-date-input" ${roAttr} autocomplete="nope" spellcheck="false" value="${row.receiveDate || ''}" onchange="window.handleBookDateChange('${row._uid}', 'receiveDate', this.value, this)" onkeydown="handleDateKey(event, this, 'next-row', '${row._uid}', 'receiveDate')"></td>`;
+                tr.innerHTML = `<td class="row-select-cell" title="Select Row"></td><td style="padding:0;"><input type="text" class="grid-input issue-date-input" autocomplete="nope" spellcheck="false" value="${row.issueDate || ''}" onchange="window.handleBookDateChange('${row._uid}', 'issueDate', this.value, this)" onkeydown="handleDateKey(event, this, 'machine-input', '${row._uid}', 'issueDate')"></td><td style="padding:0;"><input type="text" class="grid-input machine-input" autocomplete="nope" spellcheck="false" value="${row.machineNo || ''}" onchange="window.updateModel('${row._uid}', 'machineNo', this.value)" onkeydown="handleGenericEnter(event, this, 'cardno-input')"></td><td style="padding:0;"><input type="text" class="grid-input cardno-input" autocomplete="nope" spellcheck="false" value="${row.cardNo || ''}" oninput="handleCardNoInput('${row._uid}', this)" onchange="window.validateBookCardNo('${row._uid}', this)" onkeydown="handleCardNoKey(event, '${row._uid}', this)"></td><td style="padding:0;"><input type="text" class="grid-input name-input" autocomplete="nope" spellcheck="false" value="${row.workerName || ''}" readonly style="color:#555;"></td><td style="padding:0;"><input type="text" class="grid-input block-input" autocomplete="nope" spellcheck="false" value="${row.blockNo || ''}" readonly style="color:#555;"></td><td style="background:#F9F9F9; font-weight:bold; color:#555; font-size:12px;">${row.idNo}</td><td style="padding:0;" class="clickable-cell" onclick="openColorSizePopup('${row._uid}', this.querySelector('input'), event)"><input type="text" class="grid-input color-input" autocomplete="nope" spellcheck="false" readonly value="${row.color || ''}" onkeydown="handleColorKey(event, '${row._uid}', this)" style="color: #000;"></td><td style="padding:0;" class="clickable-cell" onclick="openColorSizePopup('${row._uid}', this.querySelector('input'), event)"><input type="text" class="grid-input size-input" autocomplete="nope" spellcheck="false" readonly value="${row.size || ''}" onkeydown="handleSizeKey(event, '${row._uid}', this)" style="color: #000;"></td><td style="padding:0;"><input type="text" class="grid-input lot-input" autocomplete="nope" spellcheck="false" value="${row.lot || ''}" onchange="window.updateModel('${row._uid}', 'lot', this.value)" onkeydown="handleGenericEnter(event, this, 'issue-qty-input')"></td><td style="padding:0;"><input type="text" class="grid-input issue-qty-input" autocomplete="nope" spellcheck="false" value="${displayIssueQty}" onchange="window.handleBookIssueQtyChange('${row._uid}', this)" onkeydown="handleGenericEnterToRate(event, '${row._uid}', this)"></td><td style="padding:0;" class="clickable-cell" onclick="openRateQtyPopup('${row._uid}', this.querySelector('input'), event)"><input type="text" class="grid-input rate-input" autocomplete="nope" spellcheck="false" readonly value="${displayRate}" onkeydown="handleRateKey(event, '${row._uid}', this)" style="color: #000;"></td><td style="padding:0;" class="clickable-cell" onclick="openRateQtyPopup('${row._uid}', this.querySelector('input'), event)"><input type="text" class="grid-input receive-qty-input" autocomplete="nope" spellcheck="false" readonly value="${displayReceiveQty}" onkeydown="handleReceiveQtyKey(event, '${row._uid}', this)" style="color: #000;"></td><td style="padding:0;"><input type="text" class="grid-input receive-date-input" autocomplete="nope" spellcheck="false" value="${row.receiveDate || ''}" onchange="window.handleBookDateChange('${row._uid}', 'receiveDate', this.value, this)" onkeydown="handleDateKey(event, this, 'next-row', '${row._uid}', 'receiveDate')"></td>`;
                 tr.firstElementChild.onclick = function() { window.selectWorkerRow(row.workerName, row._uid, tr); };
                 tbody.appendChild(tr);
             });
         }
 
-        window.isManualEntryAllowedForCurrentBook = function() { let sObj = window.getActiveStyleObj(); return !!(sObj && sObj.manualEntryActive === true); };
-        window.handleCardNoInput = function(uid, inputEl) { if (!window.isManualEntryAllowedForCurrentBook()) return; let val = inputEl.value.trim(), tr = inputEl.closest('tr'); if(val) { let op = window.getFactoryOperators().find(o => String(o.cardNo).trim().toLowerCase() === val.toLowerCase()); tr.querySelector('.name-input').value = op ? op.name : ''; tr.querySelector('.block-input').value = op ? (op.block || '') : ''; } else { tr.querySelector('.name-input').value = ''; tr.querySelector('.block-input').value = ''; } };
+        window.handleCardNoInput = function(uid, inputEl) { let val = inputEl.value.trim(), tr = inputEl.closest('tr'); if(val) { let op = window.getFactoryOperators().find(o => String(o.cardNo).trim().toLowerCase() === val.toLowerCase()); tr.querySelector('.name-input').value = op ? op.name : ''; tr.querySelector('.block-input').value = op ? (op.block || '') : ''; } else { tr.querySelector('.name-input').value = ''; tr.querySelector('.block-input').value = ''; } };
         window.isValidatingBookCard = false;
         window.validateBookCardNo = async function(uid, inputEl) {
-            if (!window.isManualEntryAllowedForCurrentBook()) { renderTable(); return false; }
             if (window.isValidatingBookCard) return true; window.isValidatingBookCard = true;
             try {
                 let val = inputEl.value.trim(), tr = inputEl.closest('tr'), row = window.rowsModel.find(r => r._uid === uid);
@@ -1598,7 +1591,7 @@
                 let blk = await window.dbCheckDateBlocked(issueDate, row ? row.bookName : window.currentProductionBook);
                 if (blk.blocked) { alert(`Date (${issueDate}) is blocked for ${row ? row.bookName : window.currentProductionBook}.${blk.reason ? '\nReason: ' + blk.reason : ''}`); inputEl.value = ''; window.updateModel(uid, 'cardNo', ''); window.updateModel(uid, 'workerName', ''); window.updateModel(uid, 'blockNo', ''); if (tr) { tr.querySelector('.name-input').value = ''; tr.querySelector('.block-input').value = ''; } return false; }
                 let attRes = await window.dbCheckAttendanceInTime(val, issueDate);
-                if (!attRes.ok) { alert(`No attendance found for Card ${val} on ${issueDate}.`); inputEl.value = ''; window.updateModel(uid, 'cardNo', ''); window.updateModel(uid, 'workerName', ''); window.updateModel(uid, 'blockNo', ''); if (tr) { tr.querySelector('.name-input').value = ''; tr.querySelector('.block-input').value = ''; } setTimeout(() => inputEl.focus(), 40); return false; }
+                if (!attRes.ok) { alert(`No In Time found for Card ${val} on ${issueDate}.`); inputEl.value = ''; window.updateModel(uid, 'cardNo', ''); window.updateModel(uid, 'workerName', ''); window.updateModel(uid, 'blockNo', ''); if (tr) { tr.querySelector('.name-input').value = ''; tr.querySelector('.block-input').value = ''; } setTimeout(() => inputEl.focus(), 40); return false; }
                 let op = window.getFactoryOperators().find(o => String(o.cardNo).trim().toLowerCase() === val.toLowerCase()), finalCard = op ? op.cardNo : val, finalName = op ? op.name : '', finalBlock = op ? (op.block || '') : '';
                 let finalFloor = (op && op.floor) ? op.floor : ((window.currentUser && window.currentUser.floor && window.currentUser.floor !== 'All') ? window.currentUser.floor : '');
                 inputEl.value = finalCard; if (tr) { tr.querySelector('.name-input').value = finalName; tr.querySelector('.block-input').value = finalBlock; }
@@ -1607,9 +1600,8 @@
                 return true;
             } finally { window.isValidatingBookCard = false; }
         };
-        async function handleCardNoKey(e, uid, inputEl) { if (!window.isManualEntryAllowedForCurrentBook()) return; if (e.key === 'Enter') { e.preventDefault(); if (await window.validateBookCardNo(uid, inputEl)) { inputEl.closest('tr')?.querySelector('.color-input')?.focus(); } } }
+        async function handleCardNoKey(e, uid, inputEl) { if (e.key === 'Enter') { e.preventDefault(); if (await window.validateBookCardNo(uid, inputEl)) { inputEl.closest('tr')?.querySelector('.color-input')?.focus(); } } }
         window.handleBookDateChange = async function(uid, field, value, inputEl) {
-            if (!window.isManualEntryAllowedForCurrentBook()) { renderTable(); return; }
             let val = (value || '').trim(), row = window.rowsModel.find(r => r._uid === uid); if (!row) return;
             if (!val) { window.updateModel(uid, field, ''); return; }
             let parts = window.attParseDateToParts(val); if (!parts) { alert("Invalid date. Use DD/MM/YYYY."); if (inputEl) inputEl.value = row[field] || ''; return; }
@@ -1618,23 +1610,22 @@
             if (blk.blocked) { alert(`Date (${val}) is blocked for ${row.bookName || window.currentProductionBook}.${blk.reason ? '\nReason: ' + blk.reason : ''}`); if (inputEl) inputEl.value = row[field] || ''; return; }
             if (inputEl) inputEl.value = val;
             if (field === 'issueDate') {
-                if (row.cardNo && row.cardNo.trim() !== '') { let attRes = await window.dbCheckAttendanceInTime(row.cardNo, val); if (!attRes.ok) { alert(`No attendance found for Card ${row.cardNo} on ${val}.`); if (inputEl) inputEl.value = ''; window.updateModel(uid, 'issueDate', ''); return; } }
+                if (row.cardNo && row.cardNo.trim() !== '') { let attRes = await window.dbCheckAttendanceInTime(row.cardNo, val); if (!attRes.ok) { alert(`No In Time found for Card ${row.cardNo} on ${val}.`); if (inputEl) inputEl.value = ''; window.updateModel(uid, 'issueDate', ''); return; } }
                 window.updateModel(uid, 'issueDate', val);
             } else if (field === 'receiveDate') {
                 if (!row.cardNo || row.cardNo.trim() === '') { alert("Please enter Card No first."); if (inputEl) inputEl.value = ''; window.updateModel(uid, 'receiveDate', ''); return; }
                 let attRec = await window.dbCheckAttendanceInTime(row.cardNo, val);
-                if (!attRec.ok) { alert(`No attendance found for Card ${row.cardNo} on ${val}.`); if (inputEl) inputEl.value = ''; window.updateModel(uid, 'receiveDate', ''); window.updateModel(uid, 'receiveQty', ''); window.updateModel(uid, 'rate', ''); renderTable(); return; }
-                if (row.issueDate && row.issueDate.trim() !== '') { let attIss = await window.dbCheckAttendanceInTime(row.cardNo, row.issueDate); if (!attIss.ok) { alert(`No attendance found for Card ${row.cardNo} on ${row.issueDate}.`); if (inputEl) inputEl.value = ''; window.updateModel(uid, 'receiveDate', ''); window.updateModel(uid, 'receiveQty', ''); window.updateModel(uid, 'rate', ''); renderTable(); return; } }
+                if (!attRec.ok) { alert(`No In Time found for Card ${row.cardNo} on ${val}.`); if (inputEl) inputEl.value = ''; window.updateModel(uid, 'receiveDate', ''); window.updateModel(uid, 'receiveQty', ''); window.updateModel(uid, 'rate', ''); renderTable(); return; }
+                if (row.issueDate && row.issueDate.trim() !== '') { let attIss = await window.dbCheckAttendanceInTime(row.cardNo, row.issueDate); if (!attIss.ok) { alert(`No In Time found for Card ${row.cardNo} on ${row.issueDate}.`); if (inputEl) inputEl.value = ''; window.updateModel(uid, 'receiveDate', ''); window.updateModel(uid, 'receiveQty', ''); window.updateModel(uid, 'rate', ''); renderTable(); return; } }
                 window.updateModel(uid, 'receiveDate', val);
             }
         };
         window.handleBookIssueQtyChange = async function(uid, inputEl) {
-            if (!window.isManualEntryAllowedForCurrentBook()) { renderTable(); return; }
             let val = inputEl.value.trim(), row = window.rowsModel.find(r => r._uid === uid);
             if (val !== '' && (parseFloat(val) || 0) > 0) {
                 if (!row || !row.issueDate || !row.cardNo) { alert("Please enter Issue Date and Card No first."); inputEl.value = ''; window.updateModel(uid, 'issueQty', ''); return; }
                 let blk = await window.dbCheckDateBlocked(row.issueDate, row.bookName || window.currentProductionBook); if (blk.blocked) { alert(`Date (${row.issueDate}) is blocked for ${row.bookName || window.currentProductionBook}.`); inputEl.value = row.issueQty || ''; return; }
-                let attRes = await window.dbCheckAttendanceInTime(row.cardNo, row.issueDate); if (!attRes.ok) { alert(`No attendance found for Card ${row.cardNo} on ${row.issueDate}.`); inputEl.value = ''; window.updateModel(uid, 'issueQty', ''); return; }
+                let attRes = await window.dbCheckAttendanceInTime(row.cardNo, row.issueDate); if (!attRes.ok) { alert(`No In Time found for Card ${row.cardNo} on ${row.issueDate}.`); inputEl.value = ''; window.updateModel(uid, 'issueQty', ''); return; }
             }
             window.updateModel(uid, 'issueQty', val);
         };
@@ -1647,7 +1638,7 @@
             let blk = await window.dbCheckDateBlocked(todayDmy, window.currentProductionBook);
             if (blk.blocked) { alert(`Today (${todayDmy}) is blocked for ${window.currentProductionBook}.${blk.reason ? '\nReason: ' + blk.reason : ''}`); inputEl.value = ''; window.handleBarcodeCardNo(''); setTimeout(() => { inputEl.removeAttribute('readonly'); inputEl.focus(); }, 30); return false; }
             let attRes = await window.dbCheckAttendanceInTime(op.cardNo, todayDmy);
-            if (!attRes.ok) { alert(`No attendance found for Card ${op.cardNo} today (${todayDmy}).`); inputEl.value = ''; window.handleBarcodeCardNo(''); setTimeout(() => { inputEl.removeAttribute('readonly'); inputEl.focus(); }, 30); return false; }
+            if (!attRes.ok) { alert(`No In Time found for Card ${op.cardNo} today (${todayDmy}).`); inputEl.value = ''; window.handleBarcodeCardNo(''); setTimeout(() => { inputEl.removeAttribute('readonly'); inputEl.focus(); }, 30); return false; }
             inputEl.value = op.cardNo; window.handleBarcodeCardNo(op.cardNo); return true;
         };
         window.getStyleOrderQty = function(styleObj) {
@@ -1663,7 +1654,7 @@
 
         let activePopupRowUid = null, activeRowForPopup = null;
         function openRateQtyPopup(uid, inputField, event) { 
-            event.stopPropagation(); if(!window.isManualEntryAllowedForCurrentBook() || inputField.closest('tr').classList.contains('locked-row')) return; if(window.selectedReportRowUid) window.clearSelectedWorkerRow();
+            event.stopPropagation(); if(inputField.closest('tr').classList.contains('locked-row')) return; if(window.selectedReportRowUid) window.clearSelectedWorkerRow();
             activePopupRowUid = uid; activeRowForPopup = inputField.closest('tr');
             let popup = document.getElementById('rateQtyPopup'), tbody = document.getElementById('popupRateTableBody'); tbody.innerHTML = '';
             let activeStyleObj = window.getActiveStyleObj() || { rates:[] }, rowObj = window.rowsModel.find(r => r._uid === uid);
@@ -1675,7 +1666,6 @@
         window.saveRateQty = async function(event) {
             if (window.isSavingRateQty) return; window.isSavingRateQty = true; let scheduledClose = false;
             try {
-                if (!window.isManualEntryAllowedForCurrentBook()) { closeRateQtyPopup(); return; }
                 let btn = (event && event.target && event.target.tagName === 'BUTTON') ? event.target : null;
                 let inputs = document.querySelectorAll('.popup-qty-input'), tr = document.getElementById('row-' + activePopupRowUid);
                 let issueQty = tr ? (parseInt(tr.querySelector('.issue-qty-input').value) || 0) : 0, curRowObj = window.rowsModel.find(r => r._uid === activePopupRowUid);
@@ -1684,8 +1674,8 @@
                     if (!curRowObj || !curRowObj.cardNo || !curRowObj.issueDate) { alert("Please enter Issue Date and Card No first."); return; }
                     let checkRecDate = (curRowObj.receiveDate && curRowObj.receiveDate.trim() !== '') ? curRowObj.receiveDate.trim() : curRowObj.issueDate;
                     let blkRec = await window.dbCheckDateBlocked(checkRecDate, curRowObj.bookName || window.currentProductionBook); if (blkRec.blocked) { alert(`Date (${checkRecDate}) is blocked for ${curRowObj.bookName || window.currentProductionBook}.`); return; }
-                    let attIss = await window.dbCheckAttendanceInTime(curRowObj.cardNo, curRowObj.issueDate); if (!attIss.ok) { alert(`No attendance found for Card ${curRowObj.cardNo} on ${curRowObj.issueDate}.`); return; }
-                    if (curRowObj.receiveDate && curRowObj.receiveDate.trim() !== '') { let attRec = await window.dbCheckAttendanceInTime(curRowObj.cardNo, curRowObj.receiveDate); if (!attRec.ok) { alert(`No attendance found for Card ${curRowObj.cardNo} on ${curRowObj.receiveDate}.`); return; } }
+                    let attIss = await window.dbCheckAttendanceInTime(curRowObj.cardNo, curRowObj.issueDate); if (!attIss.ok) { alert(`No In Time found for Card ${curRowObj.cardNo} on ${curRowObj.issueDate}.`); return; }
+                    if (curRowObj.receiveDate && curRowObj.receiveDate.trim() !== '') { let attRec = await window.dbCheckAttendanceInTime(curRowObj.cardNo, curRowObj.receiveDate); if (!attRec.ok) { alert(`No In Time found for Card ${curRowObj.cardNo} on ${curRowObj.receiveDate}.`); return; } }
                 }
                 try {
                     if (window.db && window.doc && window.getDoc && window.activeStyleName && window.currentProductionBook) {
@@ -1741,12 +1731,12 @@
                 }, 100);
             } finally { if (!scheduledClose) window.isSavingRateQty = false; }
         }
-        window.deleteRateQty = function(event) { if (!window.isManualEntryAllowedForCurrentBook()) { closeRateQtyPopup(); return; } let btn = (event && event.target) ? event.target : null; if(btn) btn.classList.add('btn-shake'); setTimeout(() => { if(btn) btn.classList.remove('btn-shake'); window.updateModel(activePopupRowUid, 'receiveQty', ''); window.updateModel(activePopupRowUid, 'rate', ''); window.updateModel(activePopupRowUid, 'receiveTime', ''); window.updateModel(activePopupRowUid, 'receiveUser', ''); window.updateModel(activePopupRowUid, 'receiveUserQty', {}); closeRateQtyPopup(); renderTable(); }, 100); }
+        window.deleteRateQty = function(event) { let btn = (event && event.target) ? event.target : null; if(btn) btn.classList.add('btn-shake'); setTimeout(() => { if(btn) btn.classList.remove('btn-shake'); window.updateModel(activePopupRowUid, 'receiveQty', ''); window.updateModel(activePopupRowUid, 'rate', ''); window.updateModel(activePopupRowUid, 'receiveTime', ''); window.updateModel(activePopupRowUid, 'receiveUser', ''); window.updateModel(activePopupRowUid, 'receiveUserQty', {}); closeRateQtyPopup(); renderTable(); }, 100); }
         function closeRateQtyPopup() { document.getElementById('rateQtyPopup').style.display = 'none'; }
 
         let activeColorSizePopupRowUid = null;
         function openColorSizePopup(uid, inputField, event) { 
-            event.stopPropagation(); if(!window.isManualEntryAllowedForCurrentBook() || inputField.closest('tr').classList.contains('locked-row')) return; if(window.selectedReportRowUid) window.clearSelectedWorkerRow();
+            event.stopPropagation(); if(inputField.closest('tr').classList.contains('locked-row')) return; if(window.selectedReportRowUid) window.clearSelectedWorkerRow();
             activeColorSizePopupRowUid = uid; let popup = document.getElementById('colorSizePopup'), tbody = document.getElementById('popupColorSizeTableBody'); tbody.innerHTML = '';
             let activeStyleObj = window.getActiveStyleObj() || { colorSizes:[] }, combinations = [];
             if (activeStyleObj.colorSizes && activeStyleObj.colorSizes.length > 0) combinations = activeStyleObj.colorSizes;
@@ -1755,25 +1745,25 @@
             popup.style.display = 'flex'; setTimeout(() => { let firstItem = tbody.querySelector('.popup-row-item'); if(firstItem) { firstItem.focus(); firstItem.classList.add('active-item'); } }, 50);
         }
         function handleColorSizeItemKey(e, item) { if(e.key === 'Enter') { e.preventDefault(); saveColorSizePopup(item.getAttribute('data-color'), item.getAttribute('data-size')); } else if(e.key === 'ArrowDown') { e.preventDefault(); item.classList.remove('active-item'); let next = item.nextElementSibling || item; next.focus(); next.classList.add('active-item'); } else if(e.key === 'ArrowUp') { e.preventDefault(); item.classList.remove('active-item'); let prev = item.previousElementSibling || item; prev.focus(); prev.classList.add('active-item'); } }
-        function saveColorSizePopup(colorVal, sizeVal) { if (activeColorSizePopupRowUid !== null && window.isManualEntryAllowedForCurrentBook()) { window.updateModel(activeColorSizePopupRowUid, 'color', colorVal); window.updateModel(activeColorSizePopupRowUid, 'size', sizeVal); renderTable(); document.getElementById(`row-${activeColorSizePopupRowUid}`)?.querySelector('.lot-input')?.focus(); } closeColorSizePopup(); }
-        window.deleteColorSize = function(event) { if (!window.isManualEntryAllowedForCurrentBook()) { closeColorSizePopup(); return; } let btn = (event && event.target) ? event.target : null; if(btn) btn.classList.add('btn-shake'); setTimeout(() => { if(btn) btn.classList.remove('btn-shake'); if (activeColorSizePopupRowUid !== null) { window.updateModel(activeColorSizePopupRowUid, 'color', ''); window.updateModel(activeColorSizePopupRowUid, 'size', ''); renderTable(); document.getElementById(`row-${activeColorSizePopupRowUid}`)?.querySelector('.lot-input')?.focus(); } closeColorSizePopup(); }, 100); }
+        function saveColorSizePopup(colorVal, sizeVal) { if (activeColorSizePopupRowUid !== null) { window.updateModel(activeColorSizePopupRowUid, 'color', colorVal); window.updateModel(activeColorSizePopupRowUid, 'size', sizeVal); renderTable(); document.getElementById(`row-${activeColorSizePopupRowUid}`)?.querySelector('.lot-input')?.focus(); } closeColorSizePopup(); }
+        window.deleteColorSize = function(event) { let btn = (event && event.target) ? event.target : null; if(btn) btn.classList.add('btn-shake'); setTimeout(() => { if(btn) btn.classList.remove('btn-shake'); if (activeColorSizePopupRowUid !== null) { window.updateModel(activeColorSizePopupRowUid, 'color', ''); window.updateModel(activeColorSizePopupRowUid, 'size', ''); renderTable(); document.getElementById(`row-${activeColorSizePopupRowUid}`)?.querySelector('.lot-input')?.focus(); } closeColorSizePopup(); }, 100); }
         function closeColorSizePopup() { document.getElementById('colorSizePopup').style.display = 'none'; }
 
         let currentCalDate = new Date(), selectedCalDate = null, activeDateInputUid = null, activeDateField = null, activeDateInputEl = null;
-        function openCalendar(e, inputEl, uid, field) { e.stopPropagation(); if (uid !== 0 && uid !== "0" && !window.isManualEntryAllowedForCurrentBook()) return; activeDateInputUid = uid; activeDateField = field; activeDateInputEl = inputEl; let d = new Date(); if (inputEl.value) { let parts = inputEl.value.split('/'); if (parts.length === 3) d = new Date(parts[2], parts[1] - 1, parts[0]); } currentCalDate = new Date(d); selectedCalDate = new Date(d); document.getElementById('customDatePicker').style.display = 'flex'; renderCalendar(); }
+        function openCalendar(e, inputEl, uid, field) { e.stopPropagation(); activeDateInputUid = uid; activeDateField = field; activeDateInputEl = inputEl; let d = new Date(); if (inputEl.value) { let parts = inputEl.value.split('/'); if (parts.length === 3) d = new Date(parts[2], parts[1] - 1, parts[0]); } currentCalDate = new Date(d); selectedCalDate = new Date(d); document.getElementById('customDatePicker').style.display = 'flex'; renderCalendar(); }
         function renderCalendar() { let y = currentCalDate.getFullYear(), m = currentCalDate.getMonth(); document.getElementById('calendarMonthYear').innerText = new Intl.DateTimeFormat('en-US', {month:'long', year:'numeric'}).format(currentCalDate); let tbody = document.getElementById('calendarBody'); tbody.innerHTML = ''; let firstDay = new Date(y, m, 1).getDay(), daysInMonth = new Date(y, m+1, 0).getDate(), date = 1; for (let i = 0; i < 6; i++) { let row = document.createElement('tr'); for (let j = 0; j < 7; j++) { let cell = document.createElement('td'); if ((i === 0 && j < firstDay) || date > daysInMonth) cell.innerText = ""; else { cell.innerText = date; let d = date; cell.onclick = (ev) => { ev.stopPropagation(); selectedCalDate = new Date(y, m, d); window.saveCalendarDate(); }; if (selectedCalDate?.getDate() === date && selectedCalDate?.getMonth() === m && selectedCalDate?.getFullYear() === y) cell.className = 'selected'; date++; } row.appendChild(cell); } tbody.appendChild(row); if (date > daysInMonth) break; } }
         function changeMonth(delta) { currentCalDate.setMonth(currentCalDate.getMonth() + delta); renderCalendar(); }
         window.saveCalendarDate = function(event) { let btn = (event && event.target && event.target.tagName === 'BUTTON') ? event.target : null; if(btn) btn.classList.add('btn-shake'); setTimeout(async () => { if(btn) btn.classList.remove('btn-shake'); if(selectedCalDate) { let dmy = ("0" + selectedCalDate.getDate()).slice(-2) + "/" + ("0" + (selectedCalDate.getMonth() + 1)).slice(-2) + "/" + selectedCalDate.getFullYear(); if(activeDateInputUid === 0 || activeDateInputUid === "0") { if(activeDateInputEl) { activeDateInputEl.value = dmy; activeDateInputEl.dispatchEvent(new Event('change')); } } else { await window.handleBookDateChange(activeDateInputUid, activeDateField, dmy, activeDateInputEl); renderTable(); } } closeCalendar(); }, 100); }
         function closeCalendar() { document.getElementById('customDatePicker').style.display = 'none'; }
         window.clearCalendarDate = function(event) { let btn = (event && event.target) ? event.target : null; if(btn) btn.classList.add('btn-shake'); setTimeout(async () => { if(btn) btn.classList.remove('btn-shake'); if(activeDateInputUid === 0 || activeDateInputUid === "0") { if(activeDateInputEl) { activeDateInputEl.value = ''; activeDateInputEl.dispatchEvent(new Event('change')); } } else await window.handleBookDateChange(activeDateInputUid, activeDateField, '', activeDateInputEl); renderTable(); closeCalendar(); }, 100); }
 
-        function handleDateKey(e, input, next, uid, field) { if (!window.isManualEntryAllowedForCurrentBook()) return; if(e.key === '+') { e.preventDefault(); openCalendar(e, input, uid, field); } else if(e.key === 'Enter') { e.preventDefault(); let picker = document.getElementById('customDatePicker'), proceedToNext = () => { let currentTr = document.getElementById('row-' + uid); if (currentTr) { if(next === 'next-row') currentTr.nextElementSibling?.querySelector('.issue-date-input')?.focus(); else currentTr.querySelector('.'+next)?.focus(); } }; if (picker.style.display === 'flex') { window.saveCalendarDate(); setTimeout(proceedToNext, 180); } else { input.blur(); setTimeout(proceedToNext, 80); } } }
-        function handleGenericEnter(e, input, next) { if (!window.isManualEntryAllowedForCurrentBook()) return; if(e.key === 'Enter') { e.preventDefault(); input.blur(); input.closest('tr').querySelector('.'+next).focus(); } }
-        function handleColorKey(e, uid, input) { if (!window.isManualEntryAllowedForCurrentBook()) return; if(e.key === '+') { e.preventDefault(); openColorSizePopup(uid, input, e); } else if (e.key === 'Enter') { e.preventDefault(); input.closest('tr').querySelector('.size-input')?.focus(); } }
-        function handleSizeKey(e, uid, input) { if (!window.isManualEntryAllowedForCurrentBook()) return; if(e.key === '+') { e.preventDefault(); openColorSizePopup(uid, input, e); } else if (e.key === 'Enter') { e.preventDefault(); input.closest('tr').querySelector('.lot-input')?.focus(); } }
-        function handleGenericEnterToRate(e, uid, input) { if (!window.isManualEntryAllowedForCurrentBook()) return; if(e.key === 'Enter') { e.preventDefault(); input.blur(); input.closest('tr').querySelector('.rate-input')?.focus(); } }
-        function handleRateKey(e, uid, input) { if (!window.isManualEntryAllowedForCurrentBook()) return; if(e.key === '+') { e.preventDefault(); openRateQtyPopup(uid, input, e); } else if(e.key === 'Enter') { e.preventDefault(); input.closest('tr').querySelector('.receive-qty-input')?.focus(); } }
-        function handleReceiveQtyKey(e, uid, input) { if (!window.isManualEntryAllowedForCurrentBook()) return; if(e.key === '+') { e.preventDefault(); openRateQtyPopup(uid, input, e); } else if(e.key === 'Enter') { e.preventDefault(); input.closest('tr').querySelector('.receive-date-input')?.focus(); } }
+        function handleDateKey(e, input, next, uid, field) { if(e.key === '+') { e.preventDefault(); openCalendar(e, input, uid, field); } else if(e.key === 'Enter') { e.preventDefault(); let picker = document.getElementById('customDatePicker'), proceedToNext = () => { let currentTr = document.getElementById('row-' + uid); if (currentTr) { if(next === 'next-row') currentTr.nextElementSibling?.querySelector('.issue-date-input')?.focus(); else currentTr.querySelector('.'+next)?.focus(); } }; if (picker.style.display === 'flex') { window.saveCalendarDate(); setTimeout(proceedToNext, 180); } else { input.blur(); setTimeout(proceedToNext, 80); } } }
+        function handleGenericEnter(e, input, next) { if(e.key === 'Enter') { e.preventDefault(); input.blur(); input.closest('tr').querySelector('.'+next).focus(); } }
+        function handleColorKey(e, uid, input) { if(e.key === '+') { e.preventDefault(); openColorSizePopup(uid, input, e); } else if (e.key === 'Enter') { e.preventDefault(); input.closest('tr').querySelector('.size-input')?.focus(); } }
+        function handleSizeKey(e, uid, input) { if(e.key === '+') { e.preventDefault(); openColorSizePopup(uid, input, e); } else if (e.key === 'Enter') { e.preventDefault(); input.closest('tr').querySelector('.lot-input')?.focus(); } }
+        function handleGenericEnterToRate(e, uid, input) { if(e.key === 'Enter') { e.preventDefault(); input.blur(); input.closest('tr').querySelector('.rate-input')?.focus(); } }
+        function handleRateKey(e, uid, input) { if(e.key === '+') { e.preventDefault(); openRateQtyPopup(uid, input, e); } else if(e.key === 'Enter') { e.preventDefault(); input.closest('tr').querySelector('.receive-qty-input')?.focus(); } }
+        function handleReceiveQtyKey(e, uid, input) { if(e.key === '+') { e.preventDefault(); openRateQtyPopup(uid, input, e); } else if(e.key === 'Enter') { e.preventDefault(); input.closest('tr').querySelector('.receive-date-input')?.focus(); } }
         function handleSearchIdEnter(e) { if(e.key === "Enter") { e.preventDefault(); let searchId = document.getElementById('searchIdInput').value, ownerF = window.activeStyleOwnerFactory || window.getActiveFactory(); if(searchId) { let r = window.rowsModel.find(x => x.idNo == searchId && x.styleName === window.activeStyleName && x.bookName === window.currentProductionBook && window.getStyleOwnerFactory(x) === ownerF); if(r) { let tr = document.getElementById('row-' + r._uid); if(tr) { tr.scrollIntoView({behavior: 'smooth', block: 'start'}); tr.querySelector('.issue-date-input')?.focus(); } } } } }
 
         window.renderCrossFactoryAccessUI = function(sharedMap = {}) {
@@ -1786,18 +1776,18 @@
                 return `<div class="cross-factory-row"><span class="cross-factory-badge">🏭 ${f}</span>${checks}</div>`;
             }).join('');
         };
-        function openAdminModal(e, bookName) { e.stopPropagation(); closeAllMenus(); window.currentAdminBook = bookName.toUpperCase().replace(' BOOK','').trim(); document.getElementById('modalTitle').innerHTML = `<button class="back-btn-win" onclick="closeAdminModal()"><span style="font-size:14px; line-height:1;">←</span> Back</button>Add ${bookName} Style Data [${window.getActiveFactory()}]`; document.getElementById('adminModal').style.display = 'flex'; resetAdminModalForm(); renderSavedAdminStylesList(); }
+        function openAdminModal(e, bookName) { e.stopPropagation(); closeAllMenus(); window.currentAdminBook = bookName.toUpperCase().replace(' BOOK',''); document.getElementById('modalTitle').innerHTML = `<button class="back-btn-win" onclick="closeAdminModal()"><span style="font-size:14px; line-height:1;">←</span> Back</button>Add ${bookName} Style Data [${window.getActiveFactory()}]`; document.getElementById('adminModal').style.display = 'flex'; resetAdminModalForm(); renderSavedAdminStylesList(); }
         function closeAdminModal() { document.getElementById('adminModal').style.display = 'none'; }
         window.toggleBlankRowsInputs = function() { let cb = document.getElementById('modBlankRowsActive'), sInp = document.getElementById('tcStart'), eInp = document.getElementById('tcEnd'), active = cb ? cb.checked : false; if(sInp) { sInp.disabled = !active; sInp.style.background = active ? '#FFF' : '#E0E0E0'; sInp.style.color = active ? '#000' : '#888'; } if(eInp) { eInp.disabled = !active; eInp.style.background = active ? '#FFF' : '#E0E0E0'; eInp.style.color = active ? '#000' : '#888'; } };
         window.updateAllColorsTotals = function() { let totalOrderQty = 0, totalSizeQty = 0; document.querySelectorAll('#colorSizeContainer .color-group-box').forEach(grp => { let oqEl = grp.querySelector('.modGroupOrderQty'); if(oqEl) totalOrderQty += (parseFloat(oqEl.value) || 0); grp.querySelectorAll('.modGroupQty').forEach(inp => { totalSizeQty += (parseFloat(inp.value) || 0); }); }); let o = document.getElementById('modAllColorsOrderQty'), t = document.getElementById('modAllColorsTotalQty'); if(o) o.innerText = totalOrderQty; if(t) t.innerText = totalSizeQty; };
         window.updateColorGroupTotal = function(groupEl) { if(!groupEl) return; let total = 0; groupEl.querySelectorAll('.modGroupQty').forEach(inp => { total += (parseFloat(inp.value) || 0); }); let totalEl = groupEl.querySelector('.modGroupTotal'); if(totalEl) totalEl.value = total; window.updateAllColorsTotals(); };
         window.addColorGroup = function(color = '', orderQty = '') { let container = document.getElementById('colorSizeContainer'), groupId = 'group_' + Date.now() + Math.floor(Math.random()*1000), groupDiv = document.createElement('div'); groupDiv.className = 'color-group-box'; groupDiv.style.cssText = "border: 1px solid #CCC; margin-bottom: 6px; padding: 6px 24px 6px 8px; background: #FFF; box-shadow: 1px 1px 3px rgba(0,0,0,0.06); border-radius: 4px; display: flex; align-items: center; gap: 8px; position: relative;"; groupDiv.innerHTML = `<span class="delete-btn" onclick="window.shakeAndRemove(this.parentElement)" style="position: absolute; top: 3px; right: 6px; font-size: 13px; cursor: pointer; color: red;">✖</span><div style="display: flex; flex-direction: column; gap: 2px;"><span style="font-size: 10px; color: #666; font-weight: bold; text-align: center;">Color</span><input type="text" class="modGroupColor" autocomplete="nope" spellcheck="false" style="width: 75px; font-weight: bold; color: #000; text-align: center; height: 26px; font-size: 12px;" placeholder="Color" value="${color}"></div><div style="display: flex; flex-direction: column; gap: 2px;"><span style="font-size: 10px; color: #666; font-weight: bold; text-align: center;">Order Qty</span><input type="number" class="modGroupOrderQty" autocomplete="nope" style="width: 65px; font-weight: bold; color: #1e395b; text-align: center; height: 26px; font-size: 12px;" placeholder="0" value="${orderQty}" oninput="window.updateAllColorsTotals()"></div><div class="size-list" id="${groupId}" style="display: flex; gap: 4px; flex-wrap: wrap; flex: 1; align-items: center;"></div><button onclick="window.addSizeToGroup('${groupId}')" style="height: 32px; width: 28px; font-size: 16px; font-weight: bold; padding: 0; display: flex; justify-content: center; align-items: center; cursor: pointer; background: #E1E1E1; flex-shrink: 0;">+</button><div style="display: flex; flex-direction: column; gap: 2px; margin-left: 4px;"><span style="font-size: 10px; color: #666; font-weight: bold; text-align: center;">Total</span><input type="text" class="modGroupTotal" readonly style="width: 58px; font-weight: bold; color: #005A9E; background: #EEF4FA; border: 1px solid #B6D4EE; text-align: center; height: 26px; font-size: 12px; border-radius: 3px;" value="0"></div>`; container.appendChild(groupDiv); window.updateAllColorsTotals(); return groupId; };
         window.addSizeToGroup = function(groupId, size = '', qty = '') { let list = document.getElementById(groupId); if(!list) return; let div = document.createElement('div'); div.className = "size-item-col"; div.style.cssText = "display: flex; flex-direction: column; gap: 2px; position: relative;"; div.innerHTML = `<input type="text" class="modGroupSize" autocomplete="nope" spellcheck="false" style="width: 42px; text-align: center; height: 18px; font-size: 11px; padding: 0;" placeholder="Size" value="${size}"><input type="number" class="modGroupQty" autocomplete="nope" style="width: 42px; text-align: center; height: 18px; font-size: 11px; padding: 0;" placeholder="Qty" value="${qty}" oninput="window.updateColorGroupTotal(this.closest('.color-group-box'))">`; let delBtn = document.createElement('span'); delBtn.innerHTML = "✖"; delBtn.style.cssText = "position: absolute; top: -6px; right: -4px; font-size: 9px; color: white; background: red; border-radius: 50%; width: 12px; height: 12px; display: none; justify-content: center; align-items: center; cursor: pointer; z-index: 10;"; delBtn.onclick = function() { window.shakeAndRemove(div); }; div.appendChild(delBtn); div.onmouseenter = () => delBtn.style.display = 'flex'; div.onmouseleave = () => delBtn.style.display = 'none'; list.appendChild(div); window.updateColorGroupTotal(list.closest('.color-group-box')); };
-        function addRateRow() { let curBook = (window.currentAdminBook || '').trim().toUpperCase(), defVal = (curBook === "PACKING" && document.querySelectorAll('#rateContainer .rate-item').length === 0) ? "POLY" : ""; let div = document.createElement('div'); div.className = 'rate-item'; div.innerHTML = `<input type="text" class="modRateName" autocomplete="nope" spellcheck="false" style="width:115px; height:24px;" value="${defVal}" placeholder="Rate Name"><input type="text" class="modRateTk" autocomplete="nope" spellcheck="false" style="width:55px; height:24px;" placeholder="Tk"><input type="number" class="modRateQty" autocomplete="nope" style="width:65px; height:24px;" placeholder="Qty"><input type="checkbox" class="modRateLimit" title="Limit manual entry to this Qty" checked style="width:14px; height:14px; margin:0; cursor:pointer;"><span class="delete-btn" onclick="window.shakeAndRemove(this)">✖</span>`; document.getElementById('rateContainer').appendChild(div); }
-        function resetAdminModalForm() { document.getElementById('modOrderId').value = ""; document.getElementById('modBuyer').value = ""; document.getElementById('modStyle').value = ""; document.getElementById('modGG').value = ""; document.getElementById('modSssActive').checked = false; document.getElementById('modSmsActive').checked = false; document.getElementById('modSssMultiplier').value = "2"; document.getElementById('modSmsMultiplier').value = "1.5"; document.getElementById('colorSizeContainer').innerHTML = ""; let initialGrp = window.addColorGroup(); window.addSizeToGroup(initialGrp); let curBook = (window.currentAdminBook || '').trim().toUpperCase(), defaultRate = (curBook === "LINKING") ? "COMPLETE" : ((curBook === "PACKING") ? "POLY" : curBook); document.getElementById('rateContainer').innerHTML = `<div class="rate-item"><input type="text" class="modRateName" autocomplete="nope" spellcheck="false" style="width:115px; height:24px;" value="${defaultRate}"><input type="text" class="modRateTk" autocomplete="nope" spellcheck="false" style="width:55px; height:24px;" placeholder="Tk"><input type="number" class="modRateQty" autocomplete="nope" style="width:65px; height:24px;" placeholder="Qty"><input type="checkbox" class="modRateLimit" title="Limit manual entry to this Qty" checked style="width:14px; height:14px; margin:0; cursor:pointer;"></div>`; document.querySelectorAll('.modFloor').forEach(cb => cb.checked = true); document.querySelectorAll('.modSection').forEach(cb => cb.checked = (cb.value === curBook)); window.renderCrossFactoryAccessUI({}); document.getElementById('modBarcodeActive').checked = false; document.getElementById('modManualEntryActive').checked = false; document.getElementById('modIsHidden').checked = false; document.getElementById('modLimitReceiveTotal').checked = false; document.getElementById('modLimitColorSizeQty').checked = true; document.getElementById('modReceiveTime').value = "15"; document.getElementById('modBlankRowsActive').checked = false; window.toggleBlankRowsInputs(); window.updateAllColorsTotals(); let searchInp = document.getElementById('adminStyleSearchInput'); if(searchInp) searchInp.value = ''; window.currentEditingStyleIndex = -1; let btn = document.getElementById('btnSaveAdminData'); btn.innerText = "Save Data"; btn.style.background = "linear-gradient(135deg, #28a745, #218838)"; btn.style.border = "1px solid #1e7e34"; btn.style.color = "#FFFFFF"; }
+        function addRateRow() { let div = document.createElement('div'); div.className = 'rate-item'; div.innerHTML = `<input type="text" class="modRateName" autocomplete="nope" spellcheck="false" style="width:115px; height:24px;" placeholder="Rate Name"><input type="text" class="modRateTk" autocomplete="nope" spellcheck="false" style="width:55px; height:24px;" placeholder="Tk"><input type="number" class="modRateQty" autocomplete="nope" style="width:65px; height:24px;" placeholder="Qty"><input type="checkbox" class="modRateLimit" title="Limit manual entry to this Qty" checked style="width:14px; height:14px; margin:0; cursor:pointer;"><span class="delete-btn" onclick="window.shakeAndRemove(this)">✖</span>`; document.getElementById('rateContainer').appendChild(div); }
+        function resetAdminModalForm() { document.getElementById('modOrderId').value = ""; document.getElementById('modBuyer').value = ""; document.getElementById('modStyle').value = ""; document.getElementById('modGG').value = ""; document.getElementById('modSssActive').checked = false; document.getElementById('modSmsActive').checked = false; document.getElementById('modSssMultiplier').value = "2"; document.getElementById('modSmsMultiplier').value = "1.5"; document.getElementById('colorSizeContainer').innerHTML = ""; let initialGrp = window.addColorGroup(); window.addSizeToGroup(initialGrp); let defaultRate = (window.currentAdminBook === "LINKING") ? "COMPLETE" : ((window.currentAdminBook === "PACKING") ? "POLY" : window.currentAdminBook); document.getElementById('rateContainer').innerHTML = `<div class="rate-item"><input type="text" class="modRateName" autocomplete="nope" spellcheck="false" style="width:115px; height:24px;" value="${defaultRate}"><input type="text" class="modRateTk" autocomplete="nope" spellcheck="false" style="width:55px; height:24px;" placeholder="Tk"><input type="number" class="modRateQty" autocomplete="nope" style="width:65px; height:24px;" placeholder="Qty"><input type="checkbox" class="modRateLimit" title="Limit manual entry to this Qty" checked style="width:14px; height:14px; margin:0; cursor:pointer;"></div>`; document.querySelectorAll('.modFloor').forEach(cb => cb.checked = true); document.querySelectorAll('.modSection').forEach(cb => cb.checked = (cb.value === window.currentAdminBook)); window.renderCrossFactoryAccessUI({}); document.getElementById('modBarcodeActive').checked = false; document.getElementById('modIsHidden').checked = false; document.getElementById('modLimitReceiveTotal').checked = false; document.getElementById('modLimitColorSizeQty').checked = true; document.getElementById('modReceiveTime').value = "15"; document.getElementById('modBlankRowsActive').checked = false; window.toggleBlankRowsInputs(); window.updateAllColorsTotals(); let searchInp = document.getElementById('adminStyleSearchInput'); if(searchInp) searchInp.value = ''; window.currentEditingStyleIndex = -1; let btn = document.getElementById('btnSaveAdminData'); btn.innerText = "Save Data"; btn.style.background = "linear-gradient(135deg, #28a745, #218838)"; btn.style.border = "1px solid #1e7e34"; btn.style.color = "#FFFFFF"; }
         function renderSavedAdminStylesList(filterQuery = "") { let container = document.getElementById('savedStylesList'); container.innerHTML = ""; let activeF = window.getActiveFactory(), ownedStyles = window.styles.filter(s => window.getStyleOwnerFactory(s) === activeF), uniqueStyleNames = [...new Set(ownedStyles.map(s => s.styleName))]; if(filterQuery && typeof filterQuery === 'string') uniqueStyleNames = uniqueStyleNames.filter(name => name.toLowerCase().includes(filterQuery.toLowerCase().trim())); if (uniqueStyleNames.length === 0) { container.innerHTML = `<div style="color: #888; font-size: 11px; padding: 5px;">No matching styles found for ${activeF}.</div>`; return; } uniqueStyleNames.forEach(styleName => { let currentBookStyle = ownedStyles.find(s => s.styleName === styleName && s.bookName === window.currentAdminBook); if (currentBookStyle) { let idx = window.styles.indexOf(currentBookStyle), pill = document.createElement('span'); pill.className = "highlight-pill"; pill.innerHTML = `<span class="edit-text" onclick="window.editStyle(${idx}, event)">${currentBookStyle.styleName}${currentBookStyle.isHidden ? " <span style='color:red;font-size:10px;'>[HIDDEN]</span>" : ""}</span><span class="del-btn" onclick="window.deleteStyle(${idx}, event)">✖</span>`; container.appendChild(pill); } else { let templateStyle = ownedStyles.find(s => s.styleName === styleName), idx = window.styles.indexOf(templateStyle), pill = document.createElement('span'); pill.className = "highlight-pill"; pill.style.backgroundColor = "#E0E0E0"; pill.style.borderColor = "#E0E0E0"; pill.innerHTML = `<span class="edit-text" style="color:#555;" onclick="window.loadStyleAsTemplate(${idx}, event)">[Pending] ${templateStyle.styleName}</span>`; container.appendChild(pill); } }); }
-        window.loadStyleAsTemplate = function(idx, event) { event.stopPropagation(); let btn = event ? event.target : null; if(btn) btn.classList.add('btn-shake'); setTimeout(() => { if(btn) btn.classList.remove('btn-shake'); let s = window.styles[idx], activeF = window.getActiveFactory(); document.getElementById('modOrderId').value = s.orderId || ''; document.getElementById('modBuyer').value = s.buyer || ''; document.getElementById('modStyle').value = s.styleName; document.getElementById('modGG').value = s.gg || ''; document.getElementById('modSssActive').checked = s.sssActive === true; document.getElementById('modSmsActive').checked = s.smsActive === true; document.getElementById('modSssMultiplier').value = (s.sssMultiplier !== undefined && s.sssMultiplier !== null && s.sssMultiplier !== '') ? s.sssMultiplier : 2; document.getElementById('modSmsMultiplier').value = (s.smsMultiplier !== undefined && s.smsMultiplier !== null && s.smsMultiplier !== '') ? s.smsMultiplier : 1.5; document.getElementById('colorSizeContainer').innerHTML = ""; if (s.colorSizes && s.colorSizes.length > 0) { let colorMap = {}, orderQtyMap = {}; s.colorSizes.forEach(cs => { if(!colorMap[cs.color]) colorMap[cs.color] = []; colorMap[cs.color].push({ size: cs.size, qty: cs.qty }); if(cs.orderQty !== undefined && cs.orderQty !== '' && !orderQtyMap[cs.color]) orderQtyMap[cs.color] = cs.orderQty; }); for(let col in colorMap) { let gId = window.addColorGroup(col, orderQtyMap[col] || ''); colorMap[col].forEach(szItem => { if(szItem.size || szItem.qty) window.addSizeToGroup(gId, szItem.size, szItem.qty); }); } } else { let fallbackGrp = window.addColorGroup(); window.addSizeToGroup(fallbackGrp); } let curBook = (window.currentAdminBook || '').trim().toUpperCase(), defaultRate = (curBook === "LINKING") ? "COMPLETE" : ((curBook === "PACKING") ? "POLY" : curBook); document.getElementById('rateContainer').innerHTML = `<div class="rate-item"><input type="text" class="modRateName" autocomplete="nope" spellcheck="false" style="width:115px; height:24px;" value="${defaultRate}"><input type="text" class="modRateTk" autocomplete="nope" spellcheck="false" style="width:55px; height:24px;" placeholder="Tk"><input type="number" class="modRateQty" autocomplete="nope" style="width:65px; height:24px;" placeholder="Qty"><input type="checkbox" class="modRateLimit" title="Limit manual entry to this Qty" checked style="width:14px; height:14px; margin:0; cursor:pointer;"></div>`; document.querySelectorAll('.modFloor').forEach(cb => { cb.checked = s.allowedFloors && s.allowedFloors.includes(cb.value); }); let existingSections = window.styles.filter(st => st.styleName === s.styleName && window.getStyleOwnerFactory(st) === activeF).map(st => st.bookName); document.querySelectorAll('.modSection').forEach(cb => { cb.checked = existingSections.includes(cb.value) || cb.value === curBook; }); window.renderCrossFactoryAccessUI(s.sharedFactories || {}); document.getElementById('modBarcodeActive').checked = s.barcodeActive === true; document.getElementById('modManualEntryActive').checked = false; document.getElementById('modIsHidden').checked = s.isHidden === true; document.getElementById('modLimitReceiveTotal').checked = s.limitReceiveTotal === true; document.getElementById('modLimitColorSizeQty').checked = (s.limitColorSizeQty !== false); document.getElementById('modReceiveTime').value = (s.receiveTimeLimit !== undefined && s.receiveTimeLimit !== null && s.receiveTimeLimit !== '') ? s.receiveTimeLimit : 15; document.getElementById('modBlankRowsActive').checked = false; window.toggleBlankRowsInputs(); window.updateAllColorsTotals(); window.currentEditingStyleIndex = -1; let btnUpdate = document.getElementById('btnSaveAdminData'); btnUpdate.innerText = "Save Data"; btnUpdate.style.background = "linear-gradient(135deg, #28a745, #218838)"; btnUpdate.style.border = "1px solid #1e7e34"; btnUpdate.style.color = "#FFFFFF"; }, 100); };
-        window.editStyle = function(idx, event) { event.stopPropagation(); let btn = event ? event.target : null; if(btn) btn.classList.add('btn-shake'); setTimeout(() => { if(btn) btn.classList.remove('btn-shake'); let s = window.styles[idx], activeF = window.getActiveFactory(); document.getElementById('modOrderId').value = s.orderId || ''; document.getElementById('modBuyer').value = s.buyer || ''; document.getElementById('modStyle').value = s.styleName; document.getElementById('modGG').value = s.gg || ''; document.getElementById('modSssActive').checked = s.sssActive === true; document.getElementById('modSmsActive').checked = s.smsActive === true; document.getElementById('modSssMultiplier').value = (s.sssMultiplier !== undefined && s.sssMultiplier !== null && s.sssMultiplier !== '') ? s.sssMultiplier : 2; document.getElementById('modSmsMultiplier').value = (s.smsMultiplier !== undefined && s.smsMultiplier !== null && s.smsMultiplier !== '') ? s.smsMultiplier : 1.5; document.getElementById('colorSizeContainer').innerHTML = ""; if (s.colorSizes && s.colorSizes.length > 0) { let colorMap = {}, orderQtyMap = {}; s.colorSizes.forEach(cs => { if(!colorMap[cs.color]) colorMap[cs.color] = []; colorMap[cs.color].push({ size: cs.size, qty: cs.qty }); if(cs.orderQty !== undefined && cs.orderQty !== '' && !orderQtyMap[cs.color]) orderQtyMap[cs.color] = cs.orderQty; }); for(let col in colorMap) { let gId = window.addColorGroup(col, orderQtyMap[col] || ''); colorMap[col].forEach(szItem => { if(szItem.size || szItem.qty) window.addSizeToGroup(gId, szItem.size, szItem.qty); }); } } else { let fallbackGrp = window.addColorGroup(); window.addSizeToGroup(fallbackGrp); } document.getElementById('rateContainer').innerHTML = ""; let curBookEdit = (window.currentAdminBook || '').trim().toUpperCase(), defaultRateEdit = (curBookEdit === "LINKING") ? "COMPLETE" : ((curBookEdit === "PACKING") ? "POLY" : curBookEdit); if (s.rates && s.rates.length > 0) { s.rates.forEach(r => { let div = document.createElement('div'); div.className = 'rate-item'; let rName = (curBookEdit === "PACKING" && (!r.name || r.name.trim().toUpperCase() === "PACKING") && (!r.tk || String(r.tk).trim() === '')) ? "POLY" : r.name; let rQty = (r.qty !== undefined && r.qty !== null) ? r.qty : '', rLim = (r.limitQty !== false) ? 'checked' : ''; div.innerHTML = `<input type="text" class="modRateName" autocomplete="nope" spellcheck="false" style="width:115px; height:24px;" value="${rName}"><input type="text" class="modRateTk" autocomplete="nope" spellcheck="false" style="width:55px; height:24px;" value="${r.tk}" placeholder="Tk"><input type="number" class="modRateQty" autocomplete="nope" style="width:65px; height:24px;" value="${rQty}" placeholder="Qty"><input type="checkbox" class="modRateLimit" title="Limit manual entry to this Qty" ${rLim} style="width:14px; height:14px; margin:0; cursor:pointer;"><span class="delete-btn" onclick="window.shakeAndRemove(this)">✖</span>`; document.getElementById('rateContainer').appendChild(div); }); } else { document.getElementById('rateContainer').innerHTML = `<div class="rate-item"><input type="text" class="modRateName" autocomplete="nope" spellcheck="false" style="width:115px; height:24px;" value="${defaultRateEdit}"><input type="text" class="modRateTk" autocomplete="nope" spellcheck="false" style="width:55px; height:24px;" placeholder="Tk"><input type="number" class="modRateQty" autocomplete="nope" style="width:65px; height:24px;" placeholder="Qty"><input type="checkbox" class="modRateLimit" title="Limit manual entry to this Qty" checked style="width:14px; height:14px; margin:0; cursor:pointer;"></div>`; } document.querySelectorAll('.modFloor').forEach(cb => { cb.checked = s.allowedFloors && s.allowedFloors.includes(cb.value); }); let existingSections = window.styles.filter(st => st.styleName === s.styleName && window.getStyleOwnerFactory(st) === activeF).map(st => st.bookName); document.querySelectorAll('.modSection').forEach(cb => { cb.checked = existingSections.includes(cb.value); }); window.renderCrossFactoryAccessUI(s.sharedFactories || {}); document.getElementById('modBarcodeActive').checked = s.barcodeActive === true; document.getElementById('modManualEntryActive').checked = s.manualEntryActive === true; document.getElementById('modIsHidden').checked = s.isHidden === true; document.getElementById('modLimitReceiveTotal').checked = s.limitReceiveTotal === true; document.getElementById('modLimitColorSizeQty').checked = (s.limitColorSizeQty !== false); document.getElementById('modReceiveTime').value = (s.receiveTimeLimit !== undefined && s.receiveTimeLimit !== null && s.receiveTimeLimit !== '') ? s.receiveTimeLimit : 15; document.getElementById('modBlankRowsActive').checked = false; window.toggleBlankRowsInputs(); window.updateAllColorsTotals(); window.currentEditingStyleIndex = idx; let btnUpdate = document.getElementById('btnSaveAdminData'); btnUpdate.innerText = "Update Data"; btnUpdate.style.background = "linear-gradient(135deg, #0078D7, #005A9E)"; btnUpdate.style.border = "1px solid #004578"; btnUpdate.style.color = "#FFFFFF"; }, 100); };
+        window.loadStyleAsTemplate = function(idx, event) { event.stopPropagation(); let btn = event ? event.target : null; if(btn) btn.classList.add('btn-shake'); setTimeout(() => { if(btn) btn.classList.remove('btn-shake'); let s = window.styles[idx], activeF = window.getActiveFactory(); document.getElementById('modOrderId').value = s.orderId || ''; document.getElementById('modBuyer').value = s.buyer || ''; document.getElementById('modStyle').value = s.styleName; document.getElementById('modGG').value = s.gg || ''; document.getElementById('modSssActive').checked = s.sssActive === true; document.getElementById('modSmsActive').checked = s.smsActive === true; document.getElementById('modSssMultiplier').value = (s.sssMultiplier !== undefined && s.sssMultiplier !== null && s.sssMultiplier !== '') ? s.sssMultiplier : 2; document.getElementById('modSmsMultiplier').value = (s.smsMultiplier !== undefined && s.smsMultiplier !== null && s.smsMultiplier !== '') ? s.smsMultiplier : 1.5; document.getElementById('colorSizeContainer').innerHTML = ""; if (s.colorSizes && s.colorSizes.length > 0) { let colorMap = {}, orderQtyMap = {}; s.colorSizes.forEach(cs => { if(!colorMap[cs.color]) colorMap[cs.color] = []; colorMap[cs.color].push({ size: cs.size, qty: cs.qty }); if(cs.orderQty !== undefined && cs.orderQty !== '' && !orderQtyMap[cs.color]) orderQtyMap[cs.color] = cs.orderQty; }); for(let col in colorMap) { let gId = window.addColorGroup(col, orderQtyMap[col] || ''); colorMap[col].forEach(szItem => { if(szItem.size || szItem.qty) window.addSizeToGroup(gId, szItem.size, szItem.qty); }); } } else { let fallbackGrp = window.addColorGroup(); window.addSizeToGroup(fallbackGrp); } let defaultRate = (window.currentAdminBook === "LINKING") ? "COMPLETE" : ((window.currentAdminBook === "PACKING") ? "POLY" : window.currentAdminBook); document.getElementById('rateContainer').innerHTML = `<div class="rate-item"><input type="text" class="modRateName" autocomplete="nope" spellcheck="false" style="width:115px; height:24px;" value="${defaultRate}"><input type="text" class="modRateTk" autocomplete="nope" spellcheck="false" style="width:55px; height:24px;" placeholder="Tk"><input type="number" class="modRateQty" autocomplete="nope" style="width:65px; height:24px;" placeholder="Qty"><input type="checkbox" class="modRateLimit" title="Limit manual entry to this Qty" checked style="width:14px; height:14px; margin:0; cursor:pointer;"></div>`; document.querySelectorAll('.modFloor').forEach(cb => { cb.checked = s.allowedFloors && s.allowedFloors.includes(cb.value); }); let existingSections = window.styles.filter(st => st.styleName === s.styleName && window.getStyleOwnerFactory(st) === activeF).map(st => st.bookName); document.querySelectorAll('.modSection').forEach(cb => { cb.checked = existingSections.includes(cb.value) || cb.value === window.currentAdminBook; }); window.renderCrossFactoryAccessUI(s.sharedFactories || {}); document.getElementById('modBarcodeActive').checked = s.barcodeActive === true; document.getElementById('modIsHidden').checked = s.isHidden === true; document.getElementById('modLimitReceiveTotal').checked = s.limitReceiveTotal === true; document.getElementById('modLimitColorSizeQty').checked = (s.limitColorSizeQty !== false); document.getElementById('modReceiveTime').value = (s.receiveTimeLimit !== undefined && s.receiveTimeLimit !== null && s.receiveTimeLimit !== '') ? s.receiveTimeLimit : 15; document.getElementById('modBlankRowsActive').checked = false; window.toggleBlankRowsInputs(); window.updateAllColorsTotals(); window.currentEditingStyleIndex = -1; let btnUpdate = document.getElementById('btnSaveAdminData'); btnUpdate.innerText = "Save Data"; btnUpdate.style.background = "linear-gradient(135deg, #28a745, #218838)"; btnUpdate.style.border = "1px solid #1e7e34"; btnUpdate.style.color = "#FFFFFF"; }, 100); };
+        window.editStyle = function(idx, event) { event.stopPropagation(); let btn = event ? event.target : null; if(btn) btn.classList.add('btn-shake'); setTimeout(() => { if(btn) btn.classList.remove('btn-shake'); let s = window.styles[idx], activeF = window.getActiveFactory(); document.getElementById('modOrderId').value = s.orderId || ''; document.getElementById('modBuyer').value = s.buyer || ''; document.getElementById('modStyle').value = s.styleName; document.getElementById('modGG').value = s.gg || ''; document.getElementById('modSssActive').checked = s.sssActive === true; document.getElementById('modSmsActive').checked = s.smsActive === true; document.getElementById('modSssMultiplier').value = (s.sssMultiplier !== undefined && s.sssMultiplier !== null && s.sssMultiplier !== '') ? s.sssMultiplier : 2; document.getElementById('modSmsMultiplier').value = (s.smsMultiplier !== undefined && s.smsMultiplier !== null && s.smsMultiplier !== '') ? s.smsMultiplier : 1.5; document.getElementById('colorSizeContainer').innerHTML = ""; if (s.colorSizes && s.colorSizes.length > 0) { let colorMap = {}, orderQtyMap = {}; s.colorSizes.forEach(cs => { if(!colorMap[cs.color]) colorMap[cs.color] = []; colorMap[cs.color].push({ size: cs.size, qty: cs.qty }); if(cs.orderQty !== undefined && cs.orderQty !== '' && !orderQtyMap[cs.color]) orderQtyMap[cs.color] = cs.orderQty; }); for(let col in colorMap) { let gId = window.addColorGroup(col, orderQtyMap[col] || ''); colorMap[col].forEach(szItem => { if(szItem.size || szItem.qty) window.addSizeToGroup(gId, szItem.size, szItem.qty); }); } } else { let fallbackGrp = window.addColorGroup(); window.addSizeToGroup(fallbackGrp); } document.getElementById('rateContainer').innerHTML = ""; if (s.rates && s.rates.length > 0) { s.rates.forEach(r => { let div = document.createElement('div'); div.className = 'rate-item'; let rQty = (r.qty !== undefined && r.qty !== null) ? r.qty : '', rLim = (r.limitQty !== false) ? 'checked' : ''; div.innerHTML = `<input type="text" class="modRateName" autocomplete="nope" spellcheck="false" style="width:115px; height:24px;" value="${r.name}"><input type="text" class="modRateTk" autocomplete="nope" spellcheck="false" style="width:55px; height:24px;" value="${r.tk}" placeholder="Tk"><input type="number" class="modRateQty" autocomplete="nope" style="width:65px; height:24px;" value="${rQty}" placeholder="Qty"><input type="checkbox" class="modRateLimit" title="Limit manual entry to this Qty" ${rLim} style="width:14px; height:14px; margin:0; cursor:pointer;"><span class="delete-btn" onclick="window.shakeAndRemove(this)">✖</span>`; document.getElementById('rateContainer').appendChild(div); }); } document.querySelectorAll('.modFloor').forEach(cb => { cb.checked = s.allowedFloors && s.allowedFloors.includes(cb.value); }); let existingSections = window.styles.filter(st => st.styleName === s.styleName && window.getStyleOwnerFactory(st) === activeF).map(st => st.bookName); document.querySelectorAll('.modSection').forEach(cb => { cb.checked = existingSections.includes(cb.value); }); window.renderCrossFactoryAccessUI(s.sharedFactories || {}); document.getElementById('modBarcodeActive').checked = s.barcodeActive === true; document.getElementById('modIsHidden').checked = s.isHidden === true; document.getElementById('modLimitReceiveTotal').checked = s.limitReceiveTotal === true; document.getElementById('modLimitColorSizeQty').checked = (s.limitColorSizeQty !== false); document.getElementById('modReceiveTime').value = (s.receiveTimeLimit !== undefined && s.receiveTimeLimit !== null && s.receiveTimeLimit !== '') ? s.receiveTimeLimit : 15; document.getElementById('modBlankRowsActive').checked = false; window.toggleBlankRowsInputs(); window.updateAllColorsTotals(); window.currentEditingStyleIndex = idx; let btnUpdate = document.getElementById('btnSaveAdminData'); btnUpdate.innerText = "Update Data"; btnUpdate.style.background = "linear-gradient(135deg, #0078D7, #005A9E)"; btnUpdate.style.border = "1px solid #004578"; btnUpdate.style.color = "#FFFFFF"; }, 100); };
 
         window.populateDeleteMenu = function() { let container = document.getElementById('deleteStylesListMenu'); container.innerHTML = ""; let activeF = window.getActiveFactory(), ownedStyles = window.styles.filter(s => window.getStyleOwnerFactory(s) === activeF); if(ownedStyles.length === 0) { container.innerHTML = '<div class="dropdown-item" style="color:#888;">No styles available</div>'; return; } ownedStyles.forEach(s => { let div = document.createElement('div'); div.className = 'dropdown-item'; div.innerHTML = `<span style="color:#0078D7; font-weight:bold;">${s.bookName}</span> - ${s.styleName}`; div.onclick = (e) => window.openDeleteRowModal(s.bookName, s.styleName, e); container.appendChild(div); }); };
         window.openDeleteRowModal = function(bookName, styleName, event) { event.stopPropagation(); closeAllMenus(); window.deleteTargetStyle = styleName; window.deleteTargetBook = bookName; document.getElementById('deleteRowModalTitle').innerText = `${styleName} (${bookName}) - ${window.getActiveFactory()}`; document.getElementById('delStartId').value = ''; document.getElementById('delEndId').value = ''; document.getElementById('deleteRowModal').style.display = 'flex'; };
@@ -2132,11 +2122,11 @@
                 if (!op) { switchTab('Barcode'); alert(`Card ${cardNo} not found.`); shouldRefocusBarcode = false; setTimeout(() => { let el = document.getElementById('bc_cardNo'); if(el) { el.focus(); el.select(); } }, 30); return; }
                 cardNo = String(op.cardNo).trim();
                 let attTodayRes = await window.dbCheckAttendanceInTime(cardNo, dmy);
-                if (!attTodayRes.ok) { switchTab('Barcode'); alert(`No attendance found for Card ${cardNo} today (${dmy}).`); shouldRefocusBarcode = false; setTimeout(() => { let el = document.getElementById('bc_cardNo'); if(el) { el.focus(); el.select(); } }, 30); return; }
+                if (!attTodayRes.ok) { switchTab('Barcode'); alert(`No In Time found for Card ${cardNo} today (${dmy}).`); shouldRefocusBarcode = false; setTimeout(() => { let el = document.getElementById('bc_cardNo'); if(el) { el.focus(); el.select(); } }, 30); return; }
                 let rateChecked = document.querySelector('input[name="bc_rate_static"]:checked'), rateName = rateChecked ? rateChecked.value : "";
                 if (hasAnyPriorReceive) { if (!rateName) { switchTab('Barcode'); alert("Please select a Rate Name."); shouldRefocusBarcode = true; return; } let dup = localRows.find(r => r.receivedBarcodes && r.receivedBarcodes.includes(code) && (r.rate === rateName || !r.rate)); if (dup) { alert(`Barcode (${code}) already received for ${rateName} (Card: ${dup.cardNo || 'N/A'}).`); shouldRefocusBarcode = true; return; } }
                 else { let lockedCard = isNative ? ((nativeRow && nativeRow.cardNo) || window.currentReceiveRowOriginalCard) : ((issuedRow && issuedRow.cardNo) || window.currentReceiveRowOriginalCard); if (lockedCard && cardNo !== lockedCard) { alert(`Barcode (${code}) is issued to Card ${lockedCard}.`); shouldRefocusBarcode = true; return; } }
-                if (hasAnyPriorReceive || isNative || !!issuedRow || isSimultaneousSection) { let rowIssueDate = (isNative ? (nativeRow && nativeRow.issueDate) : (issuedRow && issuedRow.issueDate)) || (localRow && localRow.issueDate) || ''; if (rowIssueDate && rowIssueDate.trim() !== '' && rowIssueDate.trim() !== dmy) { let attIssRes = await window.dbCheckAttendanceInTime(cardNo, rowIssueDate.trim()); if (!attIssRes.ok) { alert(`No attendance found for Card ${cardNo} on ${rowIssueDate}.`); shouldRefocusBarcode = true; return; } } }
+                if (hasAnyPriorReceive || isNative || !!issuedRow || isSimultaneousSection) { let rowIssueDate = (isNative ? (nativeRow && nativeRow.issueDate) : (issuedRow && issuedRow.issueDate)) || (localRow && localRow.issueDate) || ''; if (rowIssueDate && rowIssueDate.trim() !== '' && rowIssueDate.trim() !== dmy) { let attIssRes = await window.dbCheckAttendanceInTime(cardNo, rowIssueDate.trim()); if (!attIssRes.ok) { alert(`No In Time found for Card ${cardNo} on ${rowIssueDate}.`); shouldRefocusBarcode = true; return; } } }
                 let wName = op.name || "", bNo = op.block || "", floor = op.floor || "", docId = localRow._docId || `${ownerPrefix}${currentBook}_${localRow.styleName}_${localRow.idNo}`;
                 let rawLimit = (targetStyleObj.receiveTimeLimit !== undefined && targetStyleObj.receiveTimeLimit !== null && targetStyleObj.receiveTimeLimit !== '') ? Number(targetStyleObj.receiveTimeLimit) : 15, limitMs = (isNaN(rawLimit) ? 15 : rawLimit) * 60000;
                 const trackWrite = (p) => { const w = p.catch(err => console.error(err)).finally(() => { if (window.pendingBarcodeWrites[idKey] === w) delete window.pendingBarcodeWrites[idKey]; }); window.pendingBarcodeWrites[idKey] = w; };
@@ -2598,17 +2588,7 @@
         window.deProfilesCache = [];
         window.dePeriodAttendance = [];
         window.deAutoSlips = [];
-        window._deCalcStartDmy = '';
-        window._deCalcEndDmy = '';
         window.isFixedPaySlipMode = function() { return (window.currentPaySlipCategory || '').startsWith('Operator - Fixed'); };
-        window.getSalaryCycleStartParts = function(endDmy) {
-            let ep = window.attParseDateToParts(endDmy);
-            if (!ep) return null;
-            let [y, m, d] = ep.key.split('-').map(Number);
-            let startDt = (d >= 29) ? new Date(y, m - 1, 29) : new Date(y, m - 2, 29);
-            let sy = startDt.getFullYear(), sm = ("0" + (startDt.getMonth() + 1)).slice(-2), sd = ("0" + startDt.getDate()).slice(-2);
-            return { dmy: `${sd}/${sm}/${sy}`, key: `${sy}-${sm}-${sd}` };
-        };
         window.getFixedCategoryDefaults = function(catLabel) {
             let sub = String(catLabel || '').replace(/^Operator\s*-\s*Fixed\s*-\s*/i, '').trim();
             if (!sub || sub.toLowerCase() === 'data entry') return { copyTitle: 'DATA ENTRY EXECUTIVE', designation: 'DATA ENTRY (LINKING)' };
@@ -2651,8 +2631,8 @@
         window.countTotalDaysInRange = function(startDmy, endDmy) { let sp = window.attParseDateToParts(startDmy), ep = window.attParseDateToParts(endDmy); if (!sp || !ep) return 0; let [y1, m1, d1] = sp.key.split('-').map(Number), [y2, m2, d2] = ep.key.split('-').map(Number); let diff = Math.floor((Date.UTC(y2, m2 - 1, d2) - Date.UTC(y1, m1 - 1, d1)) / 86400000) + 1; return diff > 0 ? diff : 0; };
         window.countFridaysInRange = function(startDmy, endDmy) { let sp = window.attParseDateToParts(startDmy), ep = window.attParseDateToParts(endDmy); if (!sp || !ep) return 0; let [y1, m1, d1] = sp.key.split('-').map(Number), [y2, m2, d2] = ep.key.split('-').map(Number); let cur = new Date(y1, m1 - 1, d1), end = new Date(y2, m2 - 1, d2), fridays = 0; if (cur > end) return 0; while (cur <= end) { if (cur.getDay() === 5) fridays++; cur.setDate(cur.getDate() + 1); } return fridays; };
         window.getDePeriodRatio = function(sStr, eStr) { let totalDays = window.countTotalDaysInRange(sStr, eStr); if (totalDays <= 0 || (totalDays >= 28 && totalDays <= 31)) return 1; return totalDays / 30; };
-        window.applyDateToAllowances = function(calcStartOverride = '', calcEndOverride = '') {
-            let sStr = (calcStartOverride || window._deCalcStartDmy || document.getElementById('deStartDate').value).trim(), eStr = (calcEndOverride || window._deCalcEndDmy || document.getElementById('deEndDate').value).trim(), ratio = window.getDePeriodRatio(sStr, eStr);
+        window.applyDateToAllowances = function() {
+            let sStr = document.getElementById('deStartDate').value.trim(), eStr = document.getElementById('deEndDate').value.trim(), ratio = window.getDePeriodRatio(sStr, eStr);
             [{ id: 'deTransport', def: 450 }, { id: 'deMedical', def: 750 }, { id: 'deFood', def: 1250 }].forEach(item => { let el = document.getElementById(item.id); if (!el) return; if (el.dataset.base === undefined || el.dataset.base === '') el.dataset.base = String(item.def); el.value = Math.round(window.deToEnNumber(el.dataset.base) * ratio); });
         };
         window.showDeStatusBadge = function(text = '✓ Saved', isSaving = false) { let b = document.getElementById('deFormStatusBadge'); if (!b) return; b.innerText = text; b.style.display = 'inline-block'; b.style.color = isSaving ? '#B45309' : '#059669'; b.style.background = isSaving ? '#FEF3C7' : '#ECFDF5'; b.style.borderColor = isSaving ? '#FDE68A' : '#A7F3D0'; if (!isSaving) { clearTimeout(window._deBadgeTimer); window._deBadgeTimer = setTimeout(() => { if(b) b.style.display = 'none'; }, 2400); } };
@@ -2667,7 +2647,6 @@
         window.onDataEntryDateChange = async function() {
             let sStr = document.getElementById('deStartDate').value.trim(), eStr = document.getElementById('deEndDate').value.trim();
             document.getElementById('dePeriodDisplay').value = window.formatBanglaSlipPeriod(sStr, eStr);
-            window._deCalcStartDmy = ''; window._deCalcEndDmy = '';
             if (document.getElementById('deEntryFormView').style.display !== 'none') {
                 let cNo = document.getElementById('deCardNo').value.trim();
                 if (cNo) await window.loadDataEntryByCard(cNo);
@@ -2676,8 +2655,7 @@
             else await window.loadSavedDataEntrySlips();
         };
         window.recalcDataEntryForm = function(mode = 'manual') {
-            let dispStart = document.getElementById('deStartDate').value.trim(), dispEnd = document.getElementById('deEndDate').value.trim();
-            let sStr = (window._deCalcStartDmy || dispStart).trim(), eStr = (window._deCalcEndDmy || dispEnd).trim();
+            let sStr = document.getElementById('deStartDate').value.trim(), eStr = document.getElementById('deEndDate').value.trim();
             let totalPeriodDays = window.countTotalDaysInRange(sStr, eStr), ratio = window.getDePeriodRatio(sStr, eStr), activeEl = document.activeElement;
             if (activeEl && ['deTransport', 'deMedical', 'deFood'].includes(activeEl.id)) { let typed = window.deToEnNumber(activeEl.value); activeEl.dataset.base = String(ratio > 0 ? Math.round(typed / ratio) : typed); }
             let basic = window.deToEnNumber(document.getElementById('deBasic').value);
@@ -2694,12 +2672,10 @@
             let periodBasicHouse = (ratio === 1) ? (basic + houseRent) : Math.round((basic + houseRent) * ratio), periodGross = periodBasicHouse + transport + medical + food;
             let net = (coveredDays <= 0 && totalPeriodDays > 0) ? Math.max(0, Math.round((otAmount + festivalBonus + attBonus) - advance)) : Math.round((periodGross + otAmount + festivalBonus + attBonus) - (deduction + advance));
             document.getElementById('deNetPayable').value = net;
-            let isFullMonthAdv = !!(window._deCalcStartDmy && window._deCalcStartDmy !== dispStart);
-            let daysBadge = document.getElementById('dePeriodDaysBadge'); if (daysBadge) daysBadge.innerText = `সময়কাল: ${window.toBnDigits(totalPeriodDays)} দিন${isFullMonthAdv ? ' (পূর্ণ মাস)' : ''} | বেতন+ভাতা: ${window.toBnDigits(coveredDays <= 0 && totalPeriodDays > 0 ? 0 : periodGross)} ৳`;
+            let daysBadge = document.getElementById('dePeriodDaysBadge'); if (daysBadge) daysBadge.innerText = `সময়কাল: ${window.toBnDigits(totalPeriodDays)} দিন | বেতন+ভাতা: ${window.toBnDigits(coveredDays <= 0 && totalPeriodDays > 0 ? 0 : periodGross)} ৳`;
         };
         window.resetDataEntryForm = function(event) {
             let btn = (event && event.target) ? event.target : null; if (btn) { btn.classList.add('btn-shake'); setTimeout(() => btn.classList.remove('btn-shake'), 100); }
-            window._deCalcStartDmy = ''; window._deCalcEndDmy = '';
             let sStr = document.getElementById('deStartDate').value.trim(), eStr = document.getElementById('deEndDate').value.trim(), defs = window.getFixedCategoryDefaults(window.currentPaySlipCategory);
             document.getElementById('deSearchCardInput').value = ''; document.getElementById('deCopyTitle').value = defs.copyTitle;
             document.getElementById('dePeriodDisplay').value = window.formatBanglaSlipPeriod(sStr, eStr);
@@ -2723,41 +2699,24 @@
             document.getElementById('deSearchCardInput').value = finalCard; document.getElementById('deCardNo').value = finalCard;
             let defs = window.getFixedCategoryDefaults(window.currentPaySlipCategory); window.showDeStatusBadge('Loading...', true);
             try {
-                let cycleStart = window.getSalaryCycleStartParts(eStr);
-                let canCheckPrior = !!(sP && eP && cycleStart && sP.key > cycleStart.key && window.dbFetchPriorDataEntrySlips);
-                let [attRows, savedSlip, savedProf, priorSlips] = await Promise.all([
-                    window.dbFetchOperatorAttendance(finalCard),
-                    (sP && eP && window.dbFetchSingleDataEntrySlip) ? window.dbFetchSingleDataEntrySlip(finalCard, sP.key, eP.key, window.currentPaySlipCategory) : Promise.resolve(null),
-                    (window.dbFetchDataEntryProfile) ? window.dbFetchDataEntryProfile(finalCard) : Promise.resolve(null),
-                    canCheckPrior ? window.dbFetchPriorDataEntrySlips(finalCard, cycleStart.key, sP.key, window.currentPaySlipCategory) : Promise.resolve([])
-                ]);
-                let priorAdvance = Math.round((priorSlips || []).reduce((sum, sl) => sum + window.deToEnNumber(sl.netPayable), 0));
-                let calcStartDmy = (priorAdvance > 0 && cycleStart) ? cycleStart.dmy : sStr;
-                let calcStartKey = (priorAdvance > 0 && cycleStart) ? cycleStart.key : (sP ? sP.key : '');
-                window._deCalcStartDmy = (priorAdvance > 0 && cycleStart) ? cycleStart.dmy : '';
-                window._deCalcEndDmy = (priorAdvance > 0 && cycleStart) ? eStr : '';
-
-                let attFilt = (attRows || []).filter(r => { if (!r.dateKey && r.date) { let p = window.attParseDateToParts(r.date); if (p) r.dateKey = p.key; } if (calcStartKey && r.dateKey && r.dateKey < calcStartKey) return false; if (eP && r.dateKey && r.dateKey > eP.key) return false; return (String(r.inTime || '').trim() !== '' && String(r.inTime || '').trim() !== '-') || (String(r.outTime || '').trim() !== '' && String(r.outTime || '').trim() !== '-') || (Array.isArray(r.inPunches) && r.inPunches.length > 0) || (Array.isArray(r.outPunches) && r.outPunches.length > 0); });
-                let attLeaves = window.countAttendanceLeavesInRange(attRows, calcStartKey, eP ? eP.key : '');
-                let presentDays = attFilt.length, totalOtHrs = attFilt.reduce((sum, r) => sum + window.attParseOtNumber(r.overTime), 0), fridays = window.countFridaysInRange(calcStartDmy, eStr), totalPeriodDays = window.countTotalDaysInRange(calcStartDmy, eStr), ratio = window.getDePeriodRatio(calcStartDmy, eStr);
-                let hasAttOverride = (presentDays > 0 || attLeaves.casualLeave > 0 || attLeaves.earnedLeave > 0 || attLeaves.sickLeave > 0 || attLeaves.festivalHoliday > 0 || attLeaves.specialLeave > 0 || priorAdvance > 0);
+                let [attRows, savedSlip, savedProf] = await Promise.all([window.dbFetchOperatorAttendance(finalCard), (sP && eP && window.dbFetchSingleDataEntrySlip) ? window.dbFetchSingleDataEntrySlip(finalCard, sP.key, eP.key, window.currentPaySlipCategory) : Promise.resolve(null), (window.dbFetchDataEntryProfile) ? window.dbFetchDataEntryProfile(finalCard) : Promise.resolve(null)]);
+                let attFilt = (attRows || []).filter(r => { if (!r.dateKey && r.date) { let p = window.attParseDateToParts(r.date); if (p) r.dateKey = p.key; } if (sP && r.dateKey && r.dateKey < sP.key) return false; if (eP && r.dateKey && r.dateKey > eP.key) return false; return (String(r.inTime || '').trim() !== '' && String(r.inTime || '').trim() !== '-') || (String(r.outTime || '').trim() !== '' && String(r.outTime || '').trim() !== '-') || (Array.isArray(r.inPunches) && r.inPunches.length > 0) || (Array.isArray(r.outPunches) && r.outPunches.length > 0); });
+                let attLeaves = window.countAttendanceLeavesInRange(attRows, sP ? sP.key : '', eP ? eP.key : '');
+                let presentDays = attFilt.length, totalOtHrs = attFilt.reduce((sum, r) => sum + window.attParseOtNumber(r.overTime), 0), fridays = window.countFridaysInRange(sStr, eStr), totalPeriodDays = window.countTotalDaysInRange(sStr, eStr), ratio = window.getDePeriodRatio(sStr, eStr);
+                let hasAttOverride = (presentDays > 0 || attLeaves.casualLeave > 0 || attLeaves.earnedLeave > 0 || attLeaves.sickLeave > 0 || attLeaves.festivalHoliday > 0 || attLeaves.specialLeave > 0);
                 if (savedSlip) {
                     document.getElementById('deCopyTitle').value = savedSlip.copyTitle || defs.copyTitle; document.getElementById('deBlock').value = savedSlip.block || (op ? (op.block || '') : ''); document.getElementById('deName').value = savedSlip.name || (op ? (op.name || '') : ''); document.getElementById('deDesignation').value = savedSlip.designation || defs.designation;
                     let defBasic = (op && op.basic !== undefined && op.basic !== '') ? Number(op.basic) : 0;
                     document.getElementById('deBasic').value = savedSlip.basic ?? defBasic; document.getElementById('deHouseRent').value = savedSlip.houseRent ?? Math.round(((savedSlip.basic ?? defBasic) || 0) * 0.5);
                     document.getElementById('deTransport').dataset.base = String(savedSlip.baseTransport ?? savedProf?.transport ?? op?.transport ?? 450); document.getElementById('deMedical').dataset.base = String(savedSlip.baseMedical ?? savedProf?.medical ?? op?.medical ?? 750); document.getElementById('deFood').dataset.base = String(savedSlip.baseFood ?? savedProf?.food ?? op?.food ?? 1250);
-                    document.getElementById('deTransport').value = (priorAdvance > 0) ? Math.round(Number(document.getElementById('deTransport').dataset.base) * ratio) : (savedSlip.transport ?? Math.round(Number(document.getElementById('deTransport').dataset.base) * ratio));
-                    document.getElementById('deMedical').value = (priorAdvance > 0) ? Math.round(Number(document.getElementById('deMedical').dataset.base) * ratio) : (savedSlip.medical ?? Math.round(Number(document.getElementById('deMedical').dataset.base) * ratio));
-                    document.getElementById('deFood').value = (priorAdvance > 0) ? Math.round(Number(document.getElementById('deFood').dataset.base) * ratio) : (savedSlip.food ?? Math.round(Number(document.getElementById('deFood').dataset.base) * ratio));
-                    document.getElementById('deDeduction').value = savedSlip.deduction ?? 0; document.getElementById('deFestivalBonus').value = savedSlip.festivalBonus ?? 0;
-                    document.getElementById('deAdvance').value = (priorAdvance > 0 && (!savedSlip.advance || Number(savedSlip.advance) === 0)) ? priorAdvance : (savedSlip.advance ?? priorAdvance);
-                    document.getElementById('deAttBonus').value = savedSlip.attBonus ?? 0;
+                    document.getElementById('deTransport').value = savedSlip.transport ?? Math.round(Number(document.getElementById('deTransport').dataset.base) * ratio); document.getElementById('deMedical').value = savedSlip.medical ?? Math.round(Number(document.getElementById('deMedical').dataset.base) * ratio); document.getElementById('deFood').value = savedSlip.food ?? Math.round(Number(document.getElementById('deFood').dataset.base) * ratio);
+                    document.getElementById('deDeduction').value = savedSlip.deduction ?? 0; document.getElementById('deFestivalBonus').value = savedSlip.festivalBonus ?? 0; document.getElementById('deAdvance').value = savedSlip.advance ?? 0; document.getElementById('deAttBonus').value = savedSlip.attBonus ?? 0;
                     document.getElementById('dePresent').value = presentDays > 0 ? presentDays : (savedSlip.present ?? 0);
                     document.getElementById('deAbsent').value = savedSlip.absent ?? 0;
                     document.getElementById('deCasualLeave').value = attLeaves.casualLeave > 0 ? attLeaves.casualLeave : (savedSlip.casualLeave ?? 0);
                     document.getElementById('deEarnedLeave').value = attLeaves.earnedLeave > 0 ? attLeaves.earnedLeave : (savedSlip.earnedLeave ?? 0);
                     document.getElementById('deSickLeave').value = attLeaves.sickLeave > 0 ? attLeaves.sickLeave : (savedSlip.sickLeave ?? 0);
-                    document.getElementById('deWeeklyHoliday').value = (priorAdvance > 0) ? fridays : (savedSlip.weeklyHoliday ?? fridays);
+                    document.getElementById('deWeeklyHoliday').value = savedSlip.weeklyHoliday ?? fridays;
                     document.getElementById('deFestivalHoliday').value = attLeaves.festivalHoliday > 0 ? attLeaves.festivalHoliday : (savedSlip.festivalHoliday ?? 0);
                     document.getElementById('deSpecialLeave').value = attLeaves.specialLeave > 0 ? attLeaves.specialLeave : (savedSlip.specialLeave ?? 0);
                     document.getElementById('deOtHours').value = totalOtHrs > 0 ? totalOtHrs.toFixed(2) : Number(savedSlip.otHours || 0).toFixed(2); document.getElementById('deBkashNo').value = savedSlip.bkashNo || (op ? (op.bkashNo || op.mobileNo || '') : '');
@@ -2771,15 +2730,14 @@
                     document.getElementById('deTransport').dataset.base = String((src.transport !== undefined && src.transport !== '') ? src.transport : ((op && op.transport !== undefined && op.transport !== '') ? op.transport : 450));
                     document.getElementById('deMedical').dataset.base = String((src.medical !== undefined && src.medical !== '') ? src.medical : ((op && op.medical !== undefined && op.medical !== '') ? op.medical : 750));
                     document.getElementById('deFood').dataset.base = String((src.food !== undefined && src.food !== '') ? src.food : ((op && op.food !== undefined && op.food !== '') ? op.food : 1250));
-                    window.applyDateToAllowances(calcStartDmy, eStr);
-                    document.getElementById('deFestivalBonus').value = 0; document.getElementById('deAdvance').value = priorAdvance; document.getElementById('deAttBonus').value = 0; document.getElementById('dePresent').value = presentDays;
+                    window.applyDateToAllowances();
+                    document.getElementById('deFestivalBonus').value = 0; document.getElementById('deAdvance').value = 0; document.getElementById('deAttBonus').value = 0; document.getElementById('dePresent').value = presentDays;
                     document.getElementById('deCasualLeave').value = attLeaves.casualLeave; document.getElementById('deEarnedLeave').value = attLeaves.earnedLeave; document.getElementById('deSickLeave').value = attLeaves.sickLeave; document.getElementById('deWeeklyHoliday').value = fridays; document.getElementById('deFestivalHoliday').value = attLeaves.festivalHoliday; document.getElementById('deSpecialLeave').value = attLeaves.specialLeave;
                     let totalLeaves = attLeaves.casualLeave + attLeaves.earnedLeave + attLeaves.sickLeave + attLeaves.festivalHoliday + attLeaves.specialLeave;
                     document.getElementById('deAbsent').value = totalPeriodDays > 0 ? Math.max(0, totalPeriodDays - (presentDays + fridays + totalLeaves)) : 0; document.getElementById('deOtHours').value = totalOtHrs.toFixed(2); document.getElementById('deBkashNo').value = src.bkashNo || (op ? (op.bkashNo || op.mobileNo || '') : '');
                     window.recalcDataEntryForm('days');
                 }
-                let statusMsg = priorAdvance > 0 ? `✓ পূর্ণ মাস হিসাব (অগ্রিম: ${priorAdvance}৳)` : (savedSlip ? '✓ Loaded Saved + Attendance' : (op ? '✓ Attendance Loaded' : 'New Entry'));
-                window.showDeStatusBadge(statusMsg, false);
+                window.showDeStatusBadge(savedSlip ? '✓ Loaded Saved + Attendance' : (op ? '✓ Attendance Loaded' : 'New Entry'), false);
             } catch (err) { console.error(err); window.showDeStatusBadge('Load Error', true); }
         };
         window.collectDataEntryFormObject = function() {
@@ -2861,19 +2819,18 @@
                 return true;
             }).sort((a, b) => ((parseInt(a.cardNo, 10) || 0) - (parseInt(b.cardNo, 10) || 0)) || String(a.cardNo || '').localeCompare(String(b.cardNo || '')));
         };
-        window.autoBuildDeSlipFromEntry = function(entry, attRows, sStr, eStr, priorAdvance = 0, calcStartDmyOverride = '') {
-            let calcStartDmy = (priorAdvance > 0 && calcStartDmyOverride) ? calcStartDmyOverride : sStr;
-            let csP = window.attParseDateToParts(calcStartDmy), eP = window.attParseDateToParts(eStr), cLow = String(entry.cardNo || '').trim().toLowerCase();
+        window.autoBuildDeSlipFromEntry = function(entry, attRows, sStr, eStr) {
+            let sP = window.attParseDateToParts(sStr), eP = window.attParseDateToParts(eStr), cLow = String(entry.cardNo || '').trim().toLowerCase();
             let cardAllRows = (attRows || []).filter(r => {
                 if (String(r.cardNo || '').trim().toLowerCase() !== cLow) return false;
                 if (!r.dateKey && r.date) { let p = window.attParseDateToParts(r.date); if (p) r.dateKey = p.key; }
-                if (csP && r.dateKey && r.dateKey < csP.key) return false; if (eP && r.dateKey && r.dateKey > eP.key) return false;
+                if (sP && r.dateKey && r.dateKey < sP.key) return false; if (eP && r.dateKey && r.dateKey > eP.key) return false;
                 return true;
             });
             let cardAtt = cardAllRows.filter(r => (String(r.inTime || '').trim() !== '' && String(r.inTime || '').trim() !== '-') || (String(r.outTime || '').trim() !== '' && String(r.outTime || '').trim() !== '-') || (Array.isArray(r.inPunches) && r.inPunches.length > 0) || (Array.isArray(r.outPunches) && r.outPunches.length > 0));
-            let attLeaves = window.countAttendanceLeavesInRange(cardAllRows, csP ? csP.key : '', eP ? eP.key : '');
+            let attLeaves = window.countAttendanceLeavesInRange(cardAllRows, sP ? sP.key : '', eP ? eP.key : '');
             let present = cardAtt.length, otHoursNum = cardAtt.reduce((sum, r) => sum + window.attParseOtNumber(r.overTime), 0);
-            let fridays = window.countFridaysInRange(calcStartDmy, eStr), totalPeriodDays = window.countTotalDaysInRange(calcStartDmy, eStr), ratio = window.getDePeriodRatio(calcStartDmy, eStr);
+            let fridays = window.countFridaysInRange(sStr, eStr), totalPeriodDays = window.countTotalDaysInRange(sStr, eStr), ratio = window.getDePeriodRatio(sStr, eStr);
 
             if (entry.savedSlip) {
                 let s = { ...entry.savedSlip, companyName: window.normalizeFactoryName(entry.savedSlip.companyName || window.getActiveFactory()) };
@@ -2883,25 +2840,20 @@
                 let effSL = attLeaves.sickLeave > 0 ? attLeaves.sickLeave : window.deToEnNumber(s.sickLeave);
                 let effFH = attLeaves.festivalHoliday > 0 ? attLeaves.festivalHoliday : window.deToEnNumber(s.festivalHoliday);
                 let effSpL = attLeaves.specialLeave > 0 ? attLeaves.specialLeave : window.deToEnNumber(s.specialLeave);
-                let effWH = (priorAdvance > 0) ? fridays : window.deToEnNumber(s.weeklyHoliday ?? fridays);
+                let effWH = window.deToEnNumber(s.weeklyHoliday ?? fridays);
                 let effOtHrs = otHoursNum > 0 ? otHoursNum : window.deToEnNumber(s.otHours);
-                let savedAdv = window.deToEnNumber(s.advance);
-                let effAdvance = (priorAdvance > 0 && savedAdv === 0) ? priorAdvance : (savedAdv > 0 ? savedAdv : priorAdvance);
-                let transport = (priorAdvance > 0 && s.baseTransport !== undefined) ? Math.round(window.deToEnNumber(s.baseTransport) * ratio) : window.deToEnNumber(s.transport);
-                let medical = (priorAdvance > 0 && s.baseMedical !== undefined) ? Math.round(window.deToEnNumber(s.baseMedical) * ratio) : window.deToEnNumber(s.medical);
-                let food = (priorAdvance > 0 && s.baseFood !== undefined) ? Math.round(window.deToEnNumber(s.baseFood) * ratio) : window.deToEnNumber(s.food);
-                let changed = (priorAdvance > 0 || effPresent !== window.deToEnNumber(s.present) || effCL !== window.deToEnNumber(s.casualLeave) || effEL !== window.deToEnNumber(s.earnedLeave) || effSL !== window.deToEnNumber(s.sickLeave) || effFH !== window.deToEnNumber(s.festivalHoliday) || effSpL !== window.deToEnNumber(s.specialLeave) || effAdvance !== savedAdv || Math.abs(effOtHrs - window.deToEnNumber(s.otHours)) > 0.001);
+                let changed = (effPresent !== window.deToEnNumber(s.present) || effCL !== window.deToEnNumber(s.casualLeave) || effEL !== window.deToEnNumber(s.earnedLeave) || effSL !== window.deToEnNumber(s.sickLeave) || effFH !== window.deToEnNumber(s.festivalHoliday) || effSpL !== window.deToEnNumber(s.specialLeave) || Math.abs(effOtHrs - window.deToEnNumber(s.otHours)) > 0.001);
                 if (!changed) return s;
-                let basic = window.deToEnNumber(s.basic), houseRent = window.deToEnNumber(s.houseRent);
+                let basic = window.deToEnNumber(s.basic), houseRent = window.deToEnNumber(s.houseRent), transport = window.deToEnNumber(s.transport), medical = window.deToEnNumber(s.medical), food = window.deToEnNumber(s.food);
                 let coveredDays = effPresent + effCL + effEL + effSL + effWH + effFH + effSpL;
                 let absent = totalPeriodDays > 0 ? Math.max(0, totalPeriodDays - coveredDays) : window.deToEnNumber(s.absent);
                 let deduction = absent > 0 ? Math.round((basic / 30) * absent) : 0;
                 let otRateNum = basic > 0 ? Number(((basic / 208) * 2).toFixed(2)) : window.deToEnNumber(s.otRate);
                 let otAmount = Math.round(effOtHrs * otRateNum);
                 let periodBasicHouse = (ratio === 1) ? (basic + houseRent) : Math.round((basic + houseRent) * ratio), periodGross = periodBasicHouse + transport + medical + food;
-                let festivalBonus = window.deToEnNumber(s.festivalBonus), attBonus = window.deToEnNumber(s.attBonus);
-                let netPayable = (coveredDays <= 0 && totalPeriodDays > 0) ? Math.max(0, Math.round((otAmount + festivalBonus + attBonus) - effAdvance)) : Math.round((periodGross + otAmount + festivalBonus + attBonus) - (deduction + effAdvance));
-                return { ...s, transport, medical, food, present: effPresent, weeklyHoliday: effWH, casualLeave: effCL, earnedLeave: effEL, sickLeave: effSL, festivalHoliday: effFH, specialLeave: effSpL, absent, deduction, advance: effAdvance, otHours: effOtHrs.toFixed(2), otRate: otRateNum.toFixed(2), otAmount, netPayable };
+                let festivalBonus = window.deToEnNumber(s.festivalBonus), advance = window.deToEnNumber(s.advance), attBonus = window.deToEnNumber(s.attBonus);
+                let netPayable = (coveredDays <= 0 && totalPeriodDays > 0) ? Math.max(0, Math.round((otAmount + festivalBonus + attBonus) - advance)) : Math.round((periodGross + otAmount + festivalBonus + attBonus) - (deduction + advance));
+                return { ...s, present: effPresent, casualLeave: effCL, earnedLeave: effEL, sickLeave: effSL, festivalHoliday: effFH, specialLeave: effSpL, absent, deduction, otHours: effOtHrs.toFixed(2), otRate: otRateNum.toFixed(2), otAmount, netPayable };
             }
 
             let op = entry.op || {}, prof = entry.prof || {}, defs = window.getFixedCategoryDefaults(window.currentPaySlipCategory);
@@ -2915,8 +2867,7 @@
             let absent = totalPeriodDays > 0 ? Math.max(0, totalPeriodDays - coveredDays) : 0, deduction = absent > 0 ? Math.round((basic / 30) * absent) : 0;
             let otRateNum = basic > 0 ? Number(((basic / 208) * 2).toFixed(2)) : 0, otAmount = Math.round(otHoursNum * otRateNum);
             let periodBasicHouse = (ratio === 1) ? (basic + houseRent) : Math.round((basic + houseRent) * ratio), periodGross = periodBasicHouse + transport + medical + food;
-            let sP = window.attParseDateToParts(sStr);
-            let netPayable = (coveredDays <= 0 && totalPeriodDays > 0) ? Math.max(0, Math.round(otAmount - priorAdvance)) : Math.round((periodGross + otAmount) - (deduction + priorAdvance));
+            let netPayable = (coveredDays <= 0 && totalPeriodDays > 0) ? Math.max(0, otAmount) : Math.round((periodGross + otAmount) - deduction);
             return {
                 _docId: null, _isAuto: true, factory: window.getActiveFactory(), category: window.currentPaySlipCategory || 'Operator - Fixed - Data Entry',
                 companyName: window.getActiveFactory() || 'MATRIX SWEATERS LTD', copyTitle: prof.copyTitle || defs.copyTitle,
@@ -2925,7 +2876,7 @@
                 name: entry.name || prof.name || op.name || '', section: entry.section || op.section || '', floor: entry.floor || op.floor || '',
                 designation: prof.designation || op.designation || defs.designation,
                 basic, houseRent, transport, medical, food, baseTransport, baseMedical, baseFood,
-                otAmount, deduction, festivalBonus: 0, advance: priorAdvance, attBonus: 0, netPayable,
+                otAmount, deduction, festivalBonus: 0, advance: 0, attBonus: 0, netPayable,
                 present, absent, casualLeave: attLeaves.casualLeave, earnedLeave: attLeaves.earnedLeave, sickLeave: attLeaves.sickLeave,
                 weeklyHoliday: fridays, festivalHoliday: attLeaves.festivalHoliday, specialLeave: attLeaves.specialLeave,
                 otRate: otRateNum.toFixed(2), otHours: otHoursNum.toFixed(2), bkashNo: prof.bkashNo || op.bkashNo || op.mobileNo || ''
@@ -3024,29 +2975,14 @@
             let sStr = document.getElementById('deStartDate').value.trim(), eStr = document.getElementById('deEndDate').value.trim(), sP = window.attParseDateToParts(sStr), eP = window.attParseDateToParts(eStr), container = document.getElementById('dePaySlipSheetContainer');
             if (container) container.innerHTML = `<div style="text-align:center;padding:30px;color:#0078D7;font-weight:bold;">Generating Auto Pay Slips from Name List...</div>`;
             try {
-                let cycleStart = window.getSalaryCycleStartParts(eStr);
-                let fetchStartKey = (cycleStart && sP && sP.key > cycleStart.key) ? cycleStart.key : (sP ? sP.key : '');
-                let [allCycleSlips, profs, attRows] = await Promise.all([
-                    (window.dbFetchDataEntrySlipsInCycle) ? window.dbFetchDataEntrySlipsInCycle(fetchStartKey, eP ? eP.key : '', window.currentPaySlipCategory) : window.dbFetchDataEntrySlipsByPeriod(sP ? sP.key : '', eP ? eP.key : '', window.currentPaySlipCategory),
+                let [slips, profs, attRows] = await Promise.all([
+                    window.dbFetchDataEntrySlipsByPeriod(sP ? sP.key : '', eP ? eP.key : '', window.currentPaySlipCategory),
                     window.dbFetchAllDataEntryProfiles(),
-                    (fetchStartKey && eP) ? window.dbFetchAttendanceByDateRange(fetchStartKey, eP.key) : Promise.resolve([])
+                    (sP && eP) ? window.dbFetchAttendanceByDateRange(sP.key, eP.key) : Promise.resolve([])
                 ]);
-                let curCat = window.currentPaySlipCategory || 'Operator - Fixed - Data Entry';
-                window.deSavedSlips = (allCycleSlips || []).filter(sl => (sl.category || 'Operator - Fixed - Data Entry') === curCat && (!sP || sl.startKey === sP.key) && (!eP || sl.endKey === eP.key));
-                window.deProfilesCache = profs; window.dePeriodAttendance = attRows;
+                window.deSavedSlips = slips; window.deProfilesCache = profs; window.dePeriodAttendance = attRows;
                 let entries = window.getDeNameListEntries();
-                window.deAutoSlips = entries.map(entry => {
-                    let priorAdv = 0;
-                    if (cycleStart && sP && sP.key > cycleStart.key) {
-                        let cLow = String(entry.cardNo || '').trim().toLowerCase();
-                        let cardPriors = (allCycleSlips || []).filter(sl => String(sl.cardNo || '').trim().toLowerCase() === cLow && sl.startKey && sl.endKey && sl.startKey >= cycleStart.key && sl.endKey < sP.key);
-                        let exactPriors = cardPriors.filter(sl => (sl.category || 'Operator - Fixed - Data Entry') === curCat);
-                        let usePriors = exactPriors.length > 0 ? exactPriors : cardPriors;
-                        priorAdv = Math.round(usePriors.reduce((sum, sl) => sum + window.deToEnNumber(sl.netPayable), 0));
-                    }
-                    let calcStart = (priorAdv > 0 && cycleStart) ? cycleStart.dmy : sStr;
-                    return window.autoBuildDeSlipFromEntry(entry, attRows, sStr, eStr, priorAdv, calcStart);
-                });
+                window.deAutoSlips = entries.map(entry => window.autoBuildDeSlipFromEntry(entry, attRows, sStr, eStr));
                 window.renderDataEntryPaySlipSheet();
             } catch (err) { console.error(err); if (container) container.innerHTML = `<div style="text-align:center;padding:30px;color:red;font-weight:bold;">Failed to generate Pay Slips!</div>`; }
         };
@@ -3210,34 +3146,6 @@
                 return true;
             });
         };
-        window.dbFetchPriorDataEntrySlips = async function(cardNo, cycleStartKey, currentStartKey, categoryLabel = '') {
-            let activeF = window.getActiveFactory(), cLow = String(cardNo || '').trim().toLowerCase();
-            if (!cLow || !cycleStartKey || !currentStartKey || currentStartKey <= cycleStartKey) return [];
-            try {
-                const snap = await getDocs(query(collection(db, "dataEntryPaySlips"), where("cardNo", "==", String(cardNo).trim())));
-                let allCardSlips = snap.docs.map(d => ({ _docId: d.id, ...d.data() })).filter(r =>
-                    window.getDocFactory(r) === activeF &&
-                    r.startKey && r.endKey &&
-                    r.startKey >= cycleStartKey &&
-                    r.endKey < currentStartKey
-                );
-                if (categoryLabel) {
-                    let catSlips = allCardSlips.filter(r => (r.category || 'Operator - Fixed - Data Entry') === categoryLabel);
-                    if (catSlips.length > 0) return catSlips;
-                }
-                return allCardSlips;
-            } catch (e) { return []; }
-        };
-        window.dbFetchDataEntrySlipsInCycle = async function(cycleStartKey, endKey, categoryLabel = '') {
-            let activeF = window.getActiveFactory();
-            const snap = await getDocs(collection(db, "dataEntryPaySlips"));
-            return snap.docs.map(d => ({ _docId: d.id, ...d.data() })).filter(r => {
-                if (window.getDocFactory(r) !== activeF) return false;
-                if (cycleStartKey && r.startKey && r.startKey < cycleStartKey) return false;
-                if (endKey && r.endKey && r.endKey > endKey) return false;
-                return true;
-            });
-        };
         window.dbDeleteDataEntrySlip = async function(docId) { await deleteDoc(doc(db, "dataEntryPaySlips", docId)); };
 
         window.dateBlocks = [];
@@ -3360,7 +3268,6 @@
             if (uid === 0 || uid === "0") return; if (window.selectedReportRowUid) window.clearSelectedWorkerRow();
             let row = window.rowsModel.find(r => r._uid === uid);
             if(row) {
-                if (!window.isManualEntryAllowedForCurrentBook()) { renderTable(); return; }
                 let activeF = window.getActiveFactory(), ownerF = window.getStyleOwnerFactory(row), ownerPrefix = window.getFactoryPrefix(ownerF);
                 let dateToCheck = (field === 'receiveDate' || field === 'receiveQty' || field === 'rate') ? (row.receiveDate || row.issueDate) : (row.issueDate || row.receiveDate);
                 if (dateToCheck && String(dateToCheck).trim() !== '' && field !== 'issueDate' && field !== 'receiveDate') { let blk = await window.dbCheckDateBlocked(dateToCheck, row.bookName || window.currentProductionBook); if (blk.blocked) { alert(`Date (${dateToCheck}) is blocked for ${row.bookName || window.currentProductionBook}.`); renderTable(); return; } }
@@ -3471,7 +3378,7 @@
             else window.styles = window.styles.filter(s => !(window.getStyleOwnerFactory(s) === activeF && (s.styleName || '').trim().toLowerCase() === styleName.toLowerCase() && selectedSections.includes(s.bookName)));
             let blankRowsActive = document.getElementById('modBlankRowsActive').checked, start = parseInt(document.getElementById('tcStart').value), end = parseInt(document.getElementById('tcEnd').value);
             let rawTimeVal = document.getElementById('modReceiveTime').value.trim(), receiveTimeLimit = rawTimeVal === '' ? 15 : Math.max(0, parseInt(rawTimeVal) || 0);
-            let limitReceiveTotal = document.getElementById('modLimitReceiveTotal').checked, uiLimitColorSizeQty = document.getElementById('modLimitColorSizeQty').checked, uiBarcodeActive = document.getElementById('modBarcodeActive').checked, uiManualEntryActive = document.getElementById('modManualEntryActive').checked, uiIsHidden = document.getElementById('modIsHidden').checked;
+            let limitReceiveTotal = document.getElementById('modLimitReceiveTotal').checked, uiLimitColorSizeQty = document.getElementById('modLimitColorSizeQty').checked, uiBarcodeActive = document.getElementById('modBarcodeActive').checked, uiIsHidden = document.getElementById('modIsHidden').checked;
             let uiSssActive = document.getElementById('modSssActive').checked, uiSmsActive = document.getElementById('modSmsActive').checked;
             let uiSssMultiplier = (!isNaN(parseFloat(document.getElementById('modSssMultiplier').value))) ? parseFloat(document.getElementById('modSssMultiplier').value) : 2;
             let uiSmsMultiplier = (!isNaN(parseFloat(document.getElementById('modSmsMultiplier').value))) ? parseFloat(document.getElementById('modSmsMultiplier').value) : 1.5;
@@ -3480,9 +3387,9 @@
             for(let sec of selectedSections) {
                 let prev = oldSecStylesByBook[sec], sectionRates = [...rates];
                 if (sec !== window.currentAdminBook) sectionRates = (prev && prev.rates && prev.rates.length > 0) ? prev.rates : [{name: (sec === "LINKING" ? "COMPLETE" : (sec === "KNITTING" ? "KNIT" : (sec === "PACKING" ? "POLY" : sec))), tk: "", qty: "", limitQty: true}];
-                let barcodeActive = uiBarcodeActive, manualEntryActive = (sec === window.currentAdminBook) ? uiManualEntryActive : (prev ? (prev.manualEntryActive === true) : false), isHidden = uiIsHidden, sssActive = uiSssActive, smsActive = uiSmsActive, sssMultiplier = uiSssMultiplier, smsMultiplier = uiSmsMultiplier, limitColorSizeQty = uiLimitColorSizeQty;
+                let barcodeActive = uiBarcodeActive, isHidden = uiIsHidden, sssActive = uiSssActive, smsActive = uiSmsActive, sssMultiplier = uiSssMultiplier, smsMultiplier = uiSmsMultiplier, limitColorSizeQty = uiLimitColorSizeQty;
                 if (sec !== window.currentAdminBook && prev) { barcodeActive = prev.barcodeActive === true; isHidden = prev.isHidden === true; sssActive = prev.sssActive === true; smsActive = prev.smsActive === true; sssMultiplier = prev.sssMultiplier || 2; smsMultiplier = prev.smsMultiplier || 1.5; limitColorSizeQty = (prev.limitColorSizeQty !== false); }
-                const styleObj = { factory: activeF, ownerFactory: activeF, sharedFactories, bookName: sec, orderId, buyer, styleName, gg, colorSizes, colors, sizes, totalOrderQty, totalQty, limitReceiveTotal, limitColorSizeQty, rates: sectionRates, allowedFloors, createDate: (prev && prev.createDate) ? prev.createDate : today, barcodeActive, manualEntryActive, isHidden, receiveTimeLimit, sssActive, smsActive, sssMultiplier, smsMultiplier };
+                const styleObj = { factory: activeF, ownerFactory: activeF, sharedFactories, bookName: sec, orderId, buyer, styleName, gg, colorSizes, colors, sizes, totalOrderQty, totalQty, limitReceiveTotal, limitColorSizeQty, rates: sectionRates, allowedFloors, createDate: (prev && prev.createDate) ? prev.createDate : today, barcodeActive, isHidden, receiveTimeLimit, sssActive, smsActive, sssMultiplier, smsMultiplier };
                 stylePromises.push(window.setDoc(window.doc(db, "styles", window.getStyleDocId(activeF, sec, styleName)), styleObj));
                 window.styles = window.styles.filter(s => !(window.getStyleOwnerFactory(s) === activeF && s.bookName === sec && (s.styleName || '').trim().toLowerCase() === styleName.toLowerCase())); window.styles.push(styleObj);
                 if (blankRowsActive && sec === window.currentAdminBook && start && end && start <= end) { for (let i = start; i <= end; i++) { const rowKey = `${ownerPrefix}${sec}_${styleName}_${i}`; batch.set(window.doc(db, "production", rowKey), !oldStyle ? { factory: activeF, workFactory: activeF, ownerFactory: activeF, bookName: sec, idNo: i, styleName, issueDate: "", machineNo: "", workerName: "", cardNo: "", blockNo: "", color: "", size: "", lot: "", issueQty: "", rate: "", receiveQty: "", receiveDate: "", floor: "", _docId: rowKey, _uid: rowKey } : { ownerFactory: activeF, bookName: sec, idNo: i, styleName }, { merge: true }); batchCount++; } }
@@ -3528,7 +3435,9 @@
         window.deleteAllMatchedRows = async function(event) { let rows = window.rdMatchedRows || []; if (rows.length === 0) { alert("No rows to delete."); return; } if (!(await window.customConfirm(`Delete ${rows.length} matched row(s)?`))) return; let btn = (event && event.target) ? event.target : null; if (btn) btn.classList.add('btn-shake'); try { for (let i = 0; i < rows.length; i += 400) { const batch = writeBatch(db); rows.slice(i, i + 400).forEach(r => batch.delete(doc(db, "production", r._docId))); await batch.commit(); } let deletedIds = new Set(rows.map(r => r._docId)); window.rowsModel = window.rowsModel.filter(r => !deletedIds.has(r._docId) && !deletedIds.has(r._uid)); window.rdMatchedRows = []; window.renderRowDeleteTable(); if (btn) setTimeout(() => btn.classList.remove('btn-shake'), 100); if (window.activeStyleName) renderTable(); alert(`Deleted ${deletedIds.size} row(s).`); } catch (err) { console.error(err); if (btn) btn.classList.remove('btn-shake'); alert("Failed to delete rows."); } };
 
         window.saveCodeNote = async function(event) { let btn = event?.target || null, title = document.getElementById('codeTitle').value.trim(), content = document.getElementById('codeContent').value; if(!title) { alert("Please enter a title."); return; } if(btn) btn.classList.add('btn-shake'); let activeF = window.getActiveFactory(), noteId = window.currentEditingCodeId || (`${window.getFactoryPrefix(activeF)}code_${Date.now()}`), noteData = { factory: activeF, title, content, updatedAt: new Date().toISOString() }; await setDoc(doc(db, "codenotes", noteId), noteData); let idx = window.codeNotes.findIndex(c => c.id === noteId); if(idx > -1) window.codeNotes[idx] = { id: noteId, ...noteData }; else window.codeNotes.push({ id: noteId, ...noteData }); if(btn) setTimeout(() => btn.classList.remove('btn-shake'), 100); window.clearCodeForm(); window.renderCodeNotesList(); };
-        window.deleteCodeNote = async function(id, event) { if(event) event.stopPropagation(); if(!(await window.customConfirm("Delete this note?"))) return; await deleteDoc(window.doc(db, "codenotes", id)); window.codeNotes = window.codeNotes.filter(c => c.id !== id); if (window.currentEditingCodeId === id) window.clearCodeForm(); window.renderCodeNotesList(); };/* ==================== PRODUCTION -> BUYER, STYLE, RATE DETAILS ==================== */
+        window.deleteCodeNote = async function(id, event) { if(event) event.stopPropagation(); if(!(await window.customConfirm("Delete this note?"))) return; await deleteDoc(window.doc(db, "codenotes", id)); window.codeNotes = window.codeNotes.filter(c => c.id !== id); if (window.currentEditingCodeId === id) window.clearCodeForm(); window.renderCodeNotesList(); };
+
+        /* ==================== PRODUCTION -> BUYER, STYLE, RATE DETAILS ==================== */
         window._prodCatalogProdCache = null;
         window.getAccessibleFactoryStylesAll = function() {
             let activeF = window.getActiveFactory();
@@ -3539,12 +3448,12 @@
             let tf = window.attNormalizeFloor(targetFloor);
             return (floorsList || []).some(fl => window.attNormalizeFloor(fl) === tf);
         };
-        window.prodCatalogLoadSearchContext = async function(startStr, endStr, floorVal, sectionVal = 'All') {
+        window.prodCatalogLoadSearchContext = async function(startStr, endStr, floorVal) {
             let sP = startStr ? window.attParseDateToParts(startStr) : null;
             let eP = endStr ? window.attParseDateToParts(endStr) : null;
             if (startStr && !sP) { alert("Invalid Start Date. Use DD/MM/YYYY."); return null; }
             if (endStr && !eP) { alert("Invalid End Date. Use DD/MM/YYYY."); return null; }
-            let hasDateFilter = !!(sP || eP), hasFloorFilter = !!(floorVal && floorVal !== 'All'), hasSectionFilter = !!(sectionVal && sectionVal !== 'All'), activeF = window.getActiveFactory();
+            let hasDateFilter = !!(sP || eP), hasFloorFilter = !!(floorVal && floorVal !== 'All'), activeF = window.getActiveFactory();
             let prodMatchedStyles = new Set(), prodMatchedBuyers = new Set();
             if (hasDateFilter || hasFloorFilter) {
                 let prodRows = [];
@@ -3552,7 +3461,6 @@
                 let normTargetFloor = window.attNormalizeFloor(floorVal);
                 prodRows.forEach(r => {
                     if (window.getRowWorkFactory(r) !== activeF) return;
-                    if (hasSectionFilter && String(r.bookName || '').trim().toUpperCase() !== sectionVal.toUpperCase()) return;
                     let info = window.resolveRowOperatorInfo(r, activeF);
                     if (hasFloorFilter && window.attNormalizeFloor(info.floor) !== normTargetFloor) return;
                     if (hasDateFilter) {
@@ -3568,7 +3476,7 @@
                     }
                 });
             }
-            return { sP, eP, floorVal: floorVal || 'All', sectionVal: sectionVal || 'All', hasDateFilter, hasFloorFilter, hasSectionFilter, prodMatchedStyles, prodMatchedBuyers };
+            return { sP, eP, floorVal: floorVal || 'All', hasDateFilter, hasFloorFilter, prodMatchedStyles, prodMatchedBuyers };
         };
         window.prodStyleMatchesCtx = function(sObj, ctx) {
             if (!ctx || (!ctx.hasDateFilter && !ctx.hasFloorFilter)) return true;
@@ -3761,7 +3669,7 @@
                         totalOrderQty: existing?.totalOrderQty || 0, totalQty: existing?.totalQty || 0,
                         limitReceiveTotal: existing?.limitReceiveTotal === true, limitColorSizeQty: existing?.limitColorSizeQty !== false,
                         rates, allowedFloors, createDate: existing?.createDate || today,
-                        barcodeActive: existing?.barcodeActive === true, manualEntryActive: existing?.manualEntryActive === true, isHidden: false,
+                        barcodeActive: existing?.barcodeActive === true, isHidden: false,
                         receiveTimeLimit: existing?.receiveTimeLimit ?? 15, sssActive: existing?.sssActive === true, smsActive: existing?.smsActive === true,
                         sssMultiplier: existing?.sssMultiplier || 2, smsMultiplier: existing?.smsMultiplier || 1.5
                     };
@@ -3840,38 +3748,14 @@
 
         /* ----- 3. RATE DETAILS ----- */
         window._prdCurrentCtx = null;
-        window._prdHasSearched = false;
-        window._prdWithoutRateOnly = false;
-        window.updateProdWithoutRateBtnUI = function() {
-            let btn = document.getElementById('prdWithoutRateBtn');
-            if (!btn) return;
-            if (window._prdWithoutRateOnly) {
-                btn.style.background = 'linear-gradient(135deg, #f59e0b, #d97706)';
-                btn.style.color = '#FFFFFF';
-                btn.style.borderColor = '#b45309';
-            } else {
-                btn.style.background = '#FFFFFF';
-                btn.style.color = '#334155';
-                btn.style.borderColor = '#CBD5E1';
-            }
-        };
-        window.toggleProdWithoutRate = async function(event) {
-            window._prdWithoutRateOnly = !window._prdWithoutRateOnly;
-            window.updateProdWithoutRateBtnUI();
-            await window.searchProdRateDetails(event);
-        };
         window.openProdRateDetailsModal = function(e, presetFilter = '') {
             if (e) e.stopPropagation(); closeAllMenus();
             if (!window.currentUser) { window.openLoginModal(); return; }
             document.getElementById('prdStartDate').value = '';
             document.getElementById('prdEndDate').value = '';
             document.getElementById('prdFloorFilter').value = 'All';
-            document.getElementById('prdSectionFilter').value = 'All';
             document.getElementById('prdSearchText').value = presetFilter || '';
             window._prdCurrentCtx = null;
-            window._prdHasSearched = !!presetFilter;
-            window._prdWithoutRateOnly = false;
-            window.updateProdWithoutRateBtnUI();
             document.getElementById('prodRateDetailsModal').style.display = 'flex';
             window.renderProdRateDetailsUI();
         };
@@ -3882,11 +3766,9 @@
             let startStr = (document.getElementById('prdStartDate')?.value || '').trim();
             let endStr = (document.getElementById('prdEndDate')?.value || '').trim();
             let floorVal = document.getElementById('prdFloorFilter')?.value || 'All';
-            let sectionVal = document.getElementById('prdSectionFilter')?.value || 'All';
-            let ctx = await window.prodCatalogLoadSearchContext(startStr, endStr, floorVal, sectionVal);
+            let ctx = await window.prodCatalogLoadSearchContext(startStr, endStr, floorVal);
             if (!ctx) return;
             window._prdCurrentCtx = ctx;
-            window._prdHasSearched = true;
             window.renderProdRateDetailsUI();
         };
         window.resetProdRateDetails = function(event) {
@@ -3895,38 +3777,19 @@
             document.getElementById('prdStartDate').value = '';
             document.getElementById('prdEndDate').value = '';
             document.getElementById('prdFloorFilter').value = 'All';
-            document.getElementById('prdSectionFilter').value = 'All';
             document.getElementById('prdSearchText').value = '';
             window._prdCurrentCtx = null;
-            window._prdHasSearched = false;
-            window._prdWithoutRateOnly = false;
-            window.updateProdWithoutRateBtnUI();
             window.renderProdRateDetailsUI();
         };
         window.getFilteredProdRateRows = function() {
-            let ctx = window._prdCurrentCtx;
-            let secVal = (ctx && ctx.sectionVal) ? ctx.sectionVal : (document.getElementById('prdSectionFilter')?.value || 'All');
-            let q = (document.getElementById('prdSearchText')?.value || '').trim().toLowerCase(), rows = [], seen = new Set();
-            let onlyWithoutRate = window._prdWithoutRateOnly === true;
+            let ctx = window._prdCurrentCtx, q = (document.getElementById('prdSearchText')?.value || '').trim().toLowerCase(), rows = [], seen = new Set();
             window.getAccessibleFactoryStylesAll().forEach(s => {
-                if (secVal !== 'All' && String(s.bookName || '').trim().toUpperCase() !== secVal.toUpperCase()) return;
                 if (!window.prodStyleMatchesCtx(s, ctx)) return;
                 let buyer = String(s.buyer || '').trim() || '-', styleName = String(s.styleName || '').trim();
                 if (!styleName) return;
-                let ratesArr = (s.rates || []).filter(rt => String(rt.name || '').trim() !== '');
-                if (onlyWithoutRate && ratesArr.length === 0) {
-                    if (q && !buyer.toLowerCase().includes(q) && !styleName.toLowerCase().includes(q)) return;
-                    let key = `${buyer.toLowerCase()}|||${styleName.toLowerCase()}|||-|||-`;
-                    if (!seen.has(key)) { seen.add(key); rows.push({ buyer, styleName, rateName: '-', rateTk: '-' }); }
-                    return;
-                }
-                ratesArr.forEach(rt => {
+                (s.rates || []).forEach(rt => {
                     let rateName = String(rt.name || '').trim(); if (!rateName) return;
                     let rateTk = (rt.tk !== undefined && rt.tk !== null && String(rt.tk).trim() !== '') ? String(rt.tk).trim() : '-';
-                    if (onlyWithoutRate) {
-                        let numTk = parseFloat(rateTk);
-                        if (rateTk !== '-' && !(!isNaN(numTk) && numTk <= 0)) return;
-                    }
                     if (q && !buyer.toLowerCase().includes(q) && !styleName.toLowerCase().includes(q) && !rateName.toLowerCase().includes(q)) return;
                     let key = `${buyer.toLowerCase()}|||${styleName.toLowerCase()}|||${rateName.toLowerCase()}|||${rateTk}`;
                     if (seen.has(key)) return;
@@ -3936,105 +3799,25 @@
             });
             return rows.sort((a, b) => a.buyer.localeCompare(b.buyer) || a.styleName.localeCompare(b.styleName) || a.rateName.localeCompare(b.rateName));
         };
-        window.buildMergedProdRateBodyHtml = function(rows, isPrint = false) {
-            let buyerSpans = new Array(rows.length).fill(0), styleSpans = new Array(rows.length).fill(0);
-            for (let i = 0; i < rows.length; ) {
-                let j = i + 1;
-                while (j < rows.length && rows[j].buyer.toLowerCase() === rows[i].buyer.toLowerCase()) j++;
-                buyerSpans[i] = j - i;
-                i = j;
-            }
-            for (let i = 0; i < rows.length; ) {
-                let j = i + 1;
-                while (j < rows.length && rows[j].buyer.toLowerCase() === rows[i].buyer.toLowerCase() && rows[j].styleName.toLowerCase() === rows[i].styleName.toLowerCase()) j++;
-                styleSpans[i] = j - i;
-                i = j;
-            }
-            let sl = 1, html = '';
-            for (let i = 0; i < rows.length; i++) {
-                let r = rows[i];
-                let padLeft = isPrint ? '10px' : '12px';
-                let slCell = styleSpans[i] > 0 ? `<td rowspan="${styleSpans[i]}" style="font-weight:bold; vertical-align:middle; background:#FFFFFF;">${sl++}</td>` : '';
-                let buyerCell = buyerSpans[i] > 0 ? `<td rowspan="${buyerSpans[i]}" style="text-align:left; padding-left:${padLeft}; font-weight:bold; color:#334155; vertical-align:middle; background:#FFFFFF;">${r.buyer}</td>` : '';
-                let styleCell = styleSpans[i] > 0 ? `<td rowspan="${styleSpans[i]}" style="text-align:left; padding-left:${padLeft}; font-weight:bold; color:#1e395b; vertical-align:middle; background:#FFFFFF;">${r.styleName}</td>` : '';
-                let rateVal = r.rateTk === '-' ? '-' : `${r.rateTk} Tk`;
-                html += `<tr>${slCell}${buyerCell}${styleCell}<td style="font-weight:bold; color:#005A9E;">${r.rateName}</td><td style="font-weight:bold; color:#065F46;">${rateVal}</td></tr>`;
-            }
-            return { html, totalStyles: sl - 1 };
-        };
         window.renderProdRateDetailsUI = function() {
             let tbody = document.getElementById('prdTableBody'), badge = document.getElementById('prdCountBadge');
             if (!tbody) return;
-            if (!window._prdHasSearched) {
-                if (badge) badge.innerText = '0 Rate Rows';
-                tbody.innerHTML = `<tr><td colspan="5" style="padding:28px; color:#64748B; font-weight:bold;">Select filters (Date, Floor, Section) and click 🔍 Search to view Rate Details.</td></tr>`;
-                return;
-            }
             let rows = window.getFilteredProdRateRows();
             if (badge) badge.innerText = `${rows.length} Rate Row${rows.length === 1 ? '' : 's'}`;
             tbody.innerHTML = '';
             if (rows.length === 0) { tbody.innerHTML = `<tr><td colspan="5" style="padding:24px; color:#64748B; font-weight:bold;">No rate details found.</td></tr>`; return; }
-            tbody.innerHTML = window.buildMergedProdRateBodyHtml(rows, false).html;
+            rows.forEach((r, i) => {
+                let tr = document.createElement('tr');
+                tr.innerHTML = `<td style="font-weight:bold;">${i + 1}</td><td style="text-align:left; padding-left:12px; font-weight:bold; color:#334155;">${r.buyer}</td><td style="text-align:left; padding-left:12px; font-weight:bold; color:#1e395b;">${r.styleName}</td><td style="font-weight:bold; color:#005A9E;">${r.rateName}</td><td style="font-weight:bold; color:#065F46;">${r.rateTk === '-' ? '-' : (r.rateTk + ' Tk')}</td>`;
+                tbody.appendChild(tr);
+            });
         };
         window.printProdRateDetails = function(event) {
             let btn = (event && event.target) ? event.target : null; if (btn) { btn.classList.add('btn-shake'); setTimeout(() => btn.classList.remove('btn-shake'), 100); }
-            if (!window._prdHasSearched) { alert("Please search Rate Details first."); return; }
             let rows = window.getFilteredProdRateRows();
             if (rows.length === 0) { alert("No rate details to print."); return; }
-            let startStr = (document.getElementById('prdStartDate')?.value || '').trim();
-            let endStr = (document.getElementById('prdEndDate')?.value || '').trim();
-            let floorVal = document.getElementById('prdFloorFilter')?.value || 'All';
-            let secVal = document.getElementById('prdSectionFilter')?.value || 'All';
-            let floorLabel = floorVal === 'All' ? 'All Floors' : (floorVal + ' Floor');
-            let secLabel = secVal === 'All' ? 'All Sections' : (secVal.charAt(0) + secVal.slice(1).toLowerCase());
-            let dateLabel = (startStr || endStr) ? `${startStr || 'Start'} to ${endStr || 'Today'}` : 'All Dates';
-            let printDate = window.attParseDateToParts(new Date()).dmy;
-            let built = window.buildMergedProdRateBodyHtml(rows, true);
-            let html = `<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Rate Details - ${window.getActiveFactory()}</title><style>
-                @page { size: A4 portrait; margin: 10mm; }
-                * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-                body { font-family: Tahoma, Arial, sans-serif; padding: 18px 24px; color: #0F172A; background: #FFF; font-size: 12px; margin: 0; }
-                .print-wrap { max-width: 920px; margin: 0 auto; }
-                .top-actions { display: flex; justify-content: flex-end; margin-bottom: 6px; }
-                .btn-print { background: #0078D7; color: #FFF; border: none; padding: 7px 18px; border-radius: 5px; font-weight: bold; cursor: pointer; font-size: 12.5px; }
-                .report-header { padding: 4px 8px 10px 8px; margin-bottom: 10px; text-align: center; }
-                .report-factory { font-size: 21px; font-weight: 900; color: #1e395b; letter-spacing: 0.6px; margin: 0 0 3px 0; text-transform: uppercase; }
-                .report-title { font-size: 13.5px; font-weight: bold; color: #005A9E; letter-spacing: 0.6px; margin: 0 0 8px 0; }
-                .report-meta { display: inline-flex; justify-content: center; flex-wrap: wrap; gap: 6px 16px; padding: 4px 14px; border-radius: 14px; background: #F8FAFC; border: 1px solid #E2E8F0; font-size: 11px; color: #334155; }
-                .report-meta span b { color: #1e395b; }
-                table { width: 100%; border-collapse: collapse; text-align: center; }
-                th { background: #1e395b; color: #FFFFFF; font-weight: bold; padding: 7px 10px; border: 1px solid #1e395b; font-size: 12px; }
-                td { border: 1px solid #94A3B8; padding: 6px 10px; font-size: 12px; }
-                tr { page-break-inside: avoid; }
-                @media print { body { padding: 0; } .print-wrap { max-width: 100%; } .top-actions { display: none !important; } }
-            </style></head><body>
-                <div class="print-wrap">
-                    <div class="top-actions"><button class="btn-print" onclick="window.print()">🖨️ Print</button></div>
-                    <div class="report-header">
-                        <div class="report-factory">${window.getActiveFactory()}</div>
-                        <div class="report-title">STYLE WISE RATE DETAILS</div>
-                        <div class="report-meta">
-                            <span><b>Section:</b> ${secLabel}</span>
-                            <span><b>Floor:</b> ${floorLabel}</span>
-                            <span><b>Date:</b> ${dateLabel}</span>
-                            <span><b>Styles:</b> ${built.totalStyles} &nbsp;|&nbsp; <b>Rates:</b> ${rows.length}</span>
-                            <span><b>Print Date:</b> ${printDate}</span>
-                        </div>
-                    </div>
-                    <table>
-                        <thead>
-                            <tr>
-                                <th style="width: 60px;">SL No</th>
-                                <th style="width: 24%;">Buyer</th>
-                                <th style="width: 26%;">Style</th>
-                                <th style="width: 26%;">Rate Name</th>
-                                <th style="width: 14%;">Rate</th>
-                            </tr>
-                        </thead>
-                        <tbody>${built.html}</tbody>
-                    </table>
-                </div>
-            </body></html>`;
+            let tbodyHtml = rows.map((r, i) => `<tr><td>${i + 1}</td><td style="text-align:left;">${r.buyer}</td><td style="text-align:left;">${r.styleName}</td><td>${r.rateName}</td><td style="font-weight:bold;">${r.rateTk === '-' ? '-' : (r.rateTk + ' Tk')}</td></tr>`).join('');
+            let html = `<html><head><title>Rate Details</title><style>body{font-family:Tahoma,Arial,sans-serif;padding:24px;font-size:12px;}h2{text-align:center;margin:0 0 12px 0;}table{width:100%;max-width:850px;margin:0 auto;border-collapse:collapse;text-align:center;}th,td{border:1px solid #333;padding:6px 10px;}th{background:#f0f0f0;}@media print{button{display:none;}}</style></head><body><button onclick="window.print()" style="float:right;padding:5px 12px;cursor:pointer;">Print</button><h2>${window.getActiveFactory()} — Rate Details</h2><table><thead><tr><th style="width:60px;">SL No</th><th>Buyer</th><th>Style</th><th>Rate Name</th><th>Rate</th></tr></thead><tbody>${tbodyHtml}</tbody></table></body></html>`;
             window.open(URL.createObjectURL(new Blob([html], { type: 'text/html' })), '_blank');
         };
     </script>

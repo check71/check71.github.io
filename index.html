@@ -18,10 +18,11 @@
         .window-controls { display: flex; gap: 5px; }
         .menu-bar { background-color: #F0F0F0; border-bottom: 1px solid #E0E0E0; padding: 4px 5px; display: flex; align-items: center; gap: 2px; }
         .menu-item { position: relative; }
-        .menu-item > span { padding: 3px 8px; display: inline-block; cursor: default; border: 1px solid transparent; }
-        .menu-item > span:hover, .menu-item.active > span { background-color: #CCE8FF; border: 1px solid #99CCFF; border-radius: 2px; }
-        .dropdown { display: none; position: absolute; top: 100%; left: 0; background-color: #F2F2F2; border: 1px solid #999; box-shadow: 2px 2px 4px rgba(0,0,0,0.2); min-width: 190px; z-index: 1000; padding: 2px 0; }
-        .dropdown-item { padding: 5px 15px 5px 25px; color: #000; cursor: default; }
+        .menu-item > span { padding: 3px 8px; display: inline-block; cursor: default; border: 1px solid transparent; position: relative; }
+        .menu-item > span:hover { background-color: #CCE8FF; border: 1px solid #99CCFF; border-radius: 2px; }
+        .menu-item.active > span, .menu-item.active > span:hover { background-color: #FAFAFA; border: 1px solid #999; border-bottom-color: #FAFAFA; border-radius: 2px 2px 0 0; z-index: 1002; }
+        .dropdown { display: none; position: absolute; top: calc(100% - 1px); left: 0; background-color: #FAFAFA; border: 1px solid #999; box-shadow: 2px 2px 4px rgba(0,0,0,0.2); min-width: 190px; z-index: 1000; padding: 2px 0; }
+        .dropdown-item { padding: 5px 15px 5px 25px; color: #000; cursor: default; white-space: nowrap; }
         .dropdown-item:hover { background-color: #91C9F7; outline: 1px solid #3399FF; }
         .dropdown-divider { border-top: 1px solid #BFBFBF; margin: 4px 45px 4px 25px; height: 0; }
         .dropdown-submenu { position: relative; }
@@ -29,18 +30,18 @@
         .dropdown-submenu-click { position: relative; }
         .dropdown-submenu-click.open { background-color: #91C9F7; outline: 1px solid #3399FF; }
         .dropdown-submenu-click.open > .submenu-content { display: block; }
-        .submenu-content { display: none; position: absolute; left: 100%; top: 0; background-color: #F2F2F2; border: 1px solid #999; box-shadow: 2px 2px 4px rgba(0,0,0,0.2); min-width: 180px; z-index: 1001; padding: 2px 0; }
+        .submenu-content { display: none; position: absolute; left: 100%; top: 0; background-color: #FAFAFA; border: 1px solid #999; box-shadow: 2px 2px 4px rgba(0,0,0,0.2); min-width: 180px; z-index: 1001; padding: 2px 0; }
         .submenu-content .dropdown-item { padding: 5px 15px 5px 25px; color: #000; cursor: default; }
         .submenu-content .dropdown-item:hover { background-color: #91C9F7; outline: 1px solid #3399FF; }
         .sub-submenu-container { position: relative; }
         .sub-submenu-container:hover > .sub-submenu-content { display: block; }
-        .sub-submenu-content { display: none; position: absolute; left: 100%; top: 0; background-color: #F2F2F2; border: 1px solid #999; box-shadow: 2px 2px 4px rgba(0,0,0,0.2); min-width: 180px; z-index: 1002; padding: 2px 0; max-height: 250px; overflow-y: auto; }
+        .sub-submenu-content { display: none; position: absolute; left: 100%; top: 0; background-color: #FAFAFA; border: 1px solid #999; box-shadow: 2px 2px 4px rgba(0,0,0,0.2); min-width: 180px; z-index: 1002; padding: 2px 0; max-height: 250px; overflow-y: auto; }
         .sub-submenu-content .dropdown-item { padding: 5px 15px 5px 25px; color: #000; cursor: default; }
         .sub-submenu-content .dropdown-item:hover { background-color: #91C9F7; outline: 1px solid #3399FF; }
         .salary-op-submenu { overflow: visible !important; max-height: none !important; }
         .leaf-submenu-container { position: relative; }
         .leaf-submenu-container:hover > .leaf-submenu-content { display: block; }
-        .leaf-submenu-content { display: none; position: absolute; left: 100%; top: 0; background-color: #F2F2F2; border: 1px solid #999; box-shadow: 2px 2px 4px rgba(0,0,0,0.2); min-width: 195px; z-index: 1003; padding: 2px 0; max-height: 280px; overflow-y: auto; }
+        .leaf-submenu-content { display: none; position: absolute; left: 100%; top: 0; background-color: #FAFAFA; border: 1px solid #999; box-shadow: 2px 2px 4px rgba(0,0,0,0.2); min-width: 195px; z-index: 1003; padding: 2px 0; max-height: 280px; overflow-y: auto; }
         .leaf-submenu-content .dropdown-item { padding: 5px 15px 5px 25px; color: #000; cursor: default; }
         .leaf-submenu-content .dropdown-item:hover { background-color: #91C9F7; outline: 1px solid #3399FF; }
         .super-factory-bar { margin-left: auto; display: none; align-items: center; gap: 6px; padding-right: 8px; }
@@ -382,6 +383,21 @@
         .prod-style-pill:hover { background: linear-gradient(135deg, #DCFCE7, #BBF7D0); border-color: #34D399; }
         .prod-style-pill .pill-count { background: #059669; }
 
+        /* BOOK SETTINGS FULL PAGE MODAL STYLES */
+        .bs-cards-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; width: 100%; }
+        @media (max-width: 1050px) { .bs-cards-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+        .bs-action-card { background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 10px; padding: 18px 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; cursor: pointer; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05); transition: all 0.18s ease; border-top: 4px solid #0078D7; }
+        .bs-action-card:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(30, 57, 91, 0.14); border-color: #93C5FD; }
+        .bs-action-card.bs-danger { border-top-color: #DC2626; }
+        .bs-action-card.bs-danger:hover { border-color: #FCA5A5; }
+        .bs-card-icon { width: 42px; height: 42px; border-radius: 10px; background: #EFF6FF; color: #005A9E; display: flex; align-items: center; justify-content: center; font-size: 20px; border: 1px solid #BFDBFE; }
+        .bs-action-card.bs-danger .bs-card-icon { background: #FEF2F2; color: #DC2626; border-color: #FECACA; }
+        .bs-card-title { font-size: 14.5px; font-weight: bold; color: #1e395b; }
+        .bs-card-desc { font-size: 11.5px; color: #64748B; line-height: 1.45; }
+        .bs-delete-panel { background: #FFFFFF; border: 1px solid #FECACA; border-left: 5px solid #DC2626; border-radius: 10px; padding: 16px 20px; box-shadow: 0 4px 14px rgba(220, 38, 38, 0.08); display: none; flex-direction: column; gap: 14px; flex: 1; min-height: 0; overflow: hidden; }
+        .bs-delete-subgrid { display: grid; grid-template-columns: 1.8fr 1fr 1fr; gap: 14px; flex: 1; min-height: 0; }
+        .bs-delete-box { background: #F8FAFC; border: 1px solid #CBD5E1; border-radius: 8px; padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; min-height: 0; }
+
         /* FIXED PAY SLIP, NAME LIST & ENTRY FORM STYLES */
         .de-nav-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 8px; padding: 10px 16px; flex-wrap: wrap; flex-shrink: 0; }
         .de-mode-btns { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
@@ -494,6 +510,11 @@
         <div class="menu-item" onclick="if(!window.currentUser) { window.openLoginModal(); return; } if(window.currentUser && window.currentUser.role !== 'Admin') { showAccessDenied('Only Admin can access Salary Information.'); return; } toggleMenu('salaryMenu', this, event)">
             <span>Salary Information</span>
             <div class="dropdown" id="salaryMenu">
+                <div class="dropdown-item" onclick="window.openPlaceholderMenu(event, 'Attendance Information EL')">Attendance Information EL</div>
+                <div class="dropdown-item" onclick="window.openPlaceholderMenu(event, 'Attendance Information CL')">Attendance Information CL</div>
+                <div class="dropdown-item" onclick="window.openPlaceholderMenu(event, 'Attendance Information SL')">Attendance Information SL</div>
+                <div class="dropdown-item" onclick="window.openPlaceholderMenu(event, 'Attendance Information LatePresent')">Attendance Information LatePresent</div>
+                <div class="dropdown-item" onclick="window.openPlaceholderMenu(event, 'Employee Holiday')">Employee Holiday</div>
                 <div class="dropdown-item dropdown-submenu" onclick="event.stopPropagation()">
                     <div style="display:flex; justify-content:space-between; align-items:center;"><span>Pay Slip</span><span style="font-size: 10px;">▶</span></div>
                     <div class="submenu-content">
@@ -541,21 +562,27 @@
         <div class="menu-item" id="menuAdminBtn" onclick="if(!window.currentUser) { window.openLoginModal(); return; } if(window.currentUser && window.currentUser.role !== 'Admin') { showAccessDenied('Only Admin can access this menu.'); return; } toggleMenu('adminMenu', this, event)">
             <span>Admin</span>
             <div class="dropdown" id="adminMenu">
-                <div class="dropdown-item dropdown-submenu-click" id="adminCreateStyleMenuItem" onclick="window.toggleCreateStyleMenu(this, event)">
-                    <div style="display:flex; justify-content:space-between; align-items:center;"><span>Create Style</span><span style="font-size: 10px;">▶</span></div>
-                    <div class="submenu-content" id="createStyleSubmenu">
-                        <div class="dropdown-item" onclick="openAdminModal(event, 'Knitting Book')">Knitting Book</div>
-                        <div class="dropdown-item" onclick="openAdminModal(event, 'Linking Book')">Linking Book</div>
-                        <div class="dropdown-item" onclick="openAdminModal(event, 'Trimming Book')">Trimming Book</div>
-                        <div class="dropdown-item" onclick="openAdminModal(event, 'Mending Book')">Mending Book</div>
-                        <div class="dropdown-item" onclick="openAdminModal(event, 'Iron Book')">Iron Book</div>
-                        <div class="dropdown-item" onclick="openAdminModal(event, 'Sewing Book')">Sewing Book</div>
-                        <div class="dropdown-item" onclick="openAdminModal(event, 'OverLock Book')">OverLock Book</div>
-                        <div class="dropdown-item" onclick="openAdminModal(event, 'Packing Book')">Packing Book</div>
-                    </div>
-                </div>
-                <div class="dropdown-item dropdown-submenu">
-                    <div style="display:flex; justify-content:space-between; align-items:center;"><span>Add Operator</span><span style="font-size: 10px;">▶</span></div>
+                <div class="dropdown-item" onclick="window.openPlaceholderMenu(event, 'Fixed Salary')">Fixed Salary</div>
+                <div class="dropdown-item" onclick="window.openPlaceholderMenu(event, 'Production Salary')">Production Salary</div>
+                <div class="dropdown-item" onclick="window.openPlaceholderMenu(event, 'Employee Salary Increment')">Employee Salary Increment</div>
+                <div class="dropdown-item" onclick="window.openPlaceholderMenu(event, 'Daily Production Report')">Daily Production Report</div>
+                <div class="dropdown-item" onclick="window.openPlaceholderMenu(event, 'ID Card and ServiceBook')">ID Card and ServiceBook</div>
+            </div>
+        </div>
+        <div class="menu-item" onclick="if(!window.currentUser) { window.openLoginModal(); return; } if(window.currentUser && window.currentUser.role !== 'Admin') { showAccessDenied('Only Admin can access Global Reports.'); return; } toggleMenu('reportMenu', this, event)">
+            <span>Report</span>
+            <div class="dropdown" id="reportMenu">
+                <div class="dropdown-item" onclick="window.openGlobalReport(event)">Global Production Reports</div>
+                <div class="dropdown-item" onclick="window.openPlaceholderMenu(event, 'Style Reports')">Style Reports</div>
+                <div class="dropdown-item" onclick="window.openPlaceholderMenu(event, 'OT Reports')">OT Reports</div>
+                <div class="dropdown-item" onclick="window.openPlaceholderMenu(event, 'Attendance Report')">Attendance Report</div>
+            </div>
+        </div>
+        <div class="menu-item" onclick="if(!window.currentUser) { window.openLoginModal(); return; } if(window.currentUser && window.currentUser.role !== 'Admin') { showAccessDenied('Only Admin can access this menu.'); return; } toggleMenu('codeMenu', this, event)">
+            <span>Code</span>
+            <div class="dropdown" id="codeMenu">
+                <div class="dropdown-item dropdown-submenu" onclick="event.stopPropagation()">
+                    <div style="display:flex; justify-content:space-between; align-items:center;"><span>Employee</span><span style="font-size: 10px;">▶</span></div>
                     <div class="submenu-content">
                         <div class="dropdown-item sub-submenu-container"><div style="display:flex; justify-content:space-between; align-items:center;"><span>1st Floor</span><span style="font-size: 10px;">▶</span></div><div class="sub-submenu-content"><div class="dropdown-item" onclick="window.openOpAddModal('1st', event)">Operator Add</div><div class="dropdown-item" onclick="window.openOpListModal('1st', event)">Operator List</div></div></div>
                         <div class="dropdown-item sub-submenu-container"><div style="display:flex; justify-content:space-between; align-items:center;"><span>2nd Floor</span><span style="font-size: 10px;">▶</span></div><div class="sub-submenu-content"><div class="dropdown-item" onclick="window.openOpAddModal('2nd', event)">Operator Add</div><div class="dropdown-item" onclick="window.openOpListModal('2nd', event)">Operator List</div></div></div>
@@ -565,33 +592,12 @@
                         <div class="dropdown-item sub-submenu-container"><div style="display:flex; justify-content:space-between; align-items:center;"><span>6th Floor</span><span style="font-size: 10px;">▶</span></div><div class="sub-submenu-content"><div class="dropdown-item" onclick="window.openOpAddModal('6th', event)">Operator Add</div><div class="dropdown-item" onclick="window.openOpListModal('6th', event)">Operator List</div></div></div>
                     </div>
                 </div>
-                <div class="dropdown-item" onclick="window.openReceiveStatusModal(event)">Receive Status</div>
-                <div class="dropdown-item" onclick="window.openDateBlockModal(event)">Date Block</div>
-                <div class="dropdown-item dropdown-submenu">
-                    <div style="display:flex; justify-content:space-between; align-items:center;"><span>Issue Change</span><span style="font-size: 10px;">▶</span></div>
-                    <div class="submenu-content">
-                        <div class="dropdown-item" onclick="openIssueChangeModal('KNITTING BOOK')">Knitting Book</div>
-                        <div class="dropdown-item" onclick="openIssueChangeModal('LINKING BOOK')">Linking Book</div>
-                        <div class="dropdown-item" onclick="openIssueChangeModal('TRIMMING BOOK')">Trimming Book</div>
-                        <div class="dropdown-item" onclick="openIssueChangeModal('MENDING BOOK')">Mending Book</div>
-                        <div class="dropdown-item" onclick="openIssueChangeModal('IRON BOOK')">Iron Book</div>
-                        <div class="dropdown-item" onclick="openIssueChangeModal('SEWING BOOK')">Sewing Book</div>
-                        <div class="dropdown-item" onclick="openIssueChangeModal('OVERLOCK BOOK')">OverLock Book</div>
-                        <div class="dropdown-item" onclick="openIssueChangeModal('PACKING BOOK')">Packing Book</div>
-                    </div>
-                </div>
-                <div class="dropdown-item dropdown-submenu" onmouseenter="window.populateDeleteMenu()">
-                    <div style="display:flex; justify-content:space-between; align-items:center;"><span>Delete</span><span style="font-size: 10px;">▶</span></div>
-                    <div class="submenu-content"><div class="dropdown-item sub-submenu-container"><div style="display:flex; justify-content:space-between; align-items:center;"><span>Style</span><span style="font-size: 10px;">▶</span></div><div class="sub-submenu-content" id="deleteStylesListMenu"></div></div><div class="dropdown-item" onclick="openDeleteDateModal(event)">Date</div><div class="dropdown-item" onclick="window.openRowDeleteModal(event)">Row Delete</div></div>
-                </div>
-                <div class="dropdown-item" onclick="openPasswordDashboard(event)">Password</div>
+                <div class="dropdown-item" onclick="window.openCodeVault(event)">Note</div>
             </div>
         </div>
-        <div class="menu-item" onclick="if(!window.currentUser) { window.openLoginModal(); return; } if(window.currentUser && window.currentUser.role !== 'Admin') { showAccessDenied('Only Admin can access Global Reports.'); return; } window.openGlobalReport(event)"><span>Report</span></div>
-        <div class="menu-item" onclick="if(!window.currentUser) { window.openLoginModal(); return; } if(window.currentUser && window.currentUser.role !== 'Admin') { showAccessDenied('Only Admin can access this menu.'); return; } window.openCodeVault(event)"><span>Code</span></div>
         <div class="menu-item" onclick="if(!window.currentUser) { window.openLoginModal(); return; } toggleMenu('productionMenu', this, event)">
             <span>Production</span>
-            <div class="dropdown" id="productionMenu">
+            <div class="dropdown" id="productionMenu" style="max-height: calc(100vh - 65px); overflow-y: auto;">
                 <div class="dropdown-item" onclick="window.openProdBuyerModal(event)">Buyer</div>
                 <div class="dropdown-item" onclick="window.openProdStyleModal(event)">Style</div>
                 <div class="dropdown-item" onclick="window.openProdRateDetailsModal(event)">Rate Details</div>
@@ -604,9 +610,23 @@
                 <div class="dropdown-item" onclick="openProductionBook(event, 'Sewing Book')">Sewing Book</div>
                 <div class="dropdown-item" onclick="openProductionBook(event, 'OverLock Book')">OverLock Book</div>
                 <div class="dropdown-item" onclick="openProductionBook(event, 'Packing Book')">Packing Book</div>
+                <div class="dropdown-divider" style="margin-top: 8px; margin-bottom: 6px;"></div>
+                <div class="dropdown-item" onclick="window.openBookSettingModal(event, 'Knitting Book')">Knitting Book Settings</div>
+                <div class="dropdown-item" onclick="window.openBookSettingModal(event, 'Linking Book')">Linking Book Settings</div>
+                <div class="dropdown-item" onclick="window.openBookSettingModal(event, 'Trimming Book')">Trimming Book Settings</div>
+                <div class="dropdown-item" onclick="window.openBookSettingModal(event, 'Mending Book')">Mending Book Settings</div>
+                <div class="dropdown-item" onclick="window.openBookSettingModal(event, 'Iron Book')">Iron Book Settings</div>
+                <div class="dropdown-item" onclick="window.openBookSettingModal(event, 'Sewing Book')">Sewing Book Settings</div>
+                <div class="dropdown-item" onclick="window.openBookSettingModal(event, 'OverLock Book')">OverLock Book Settings</div>
+                <div class="dropdown-item" onclick="window.openBookSettingModal(event, 'Packing Book')">Packing Book Settings</div>
             </div>
         </div>
-        <div class="menu-item"><span>Help</span></div>
+        <div class="menu-item" onclick="if(!window.currentUser) { window.openLoginModal(); return; } toggleMenu('helpMenu', this, event)">
+            <span>Help</span>
+            <div class="dropdown" id="helpMenu">
+                <div class="dropdown-item" onclick="if(!window.currentUser) { window.openLoginModal(); return; } if(window.currentUser && window.currentUser.role !== 'Admin') { showAccessDenied('Only Admin can access Password.'); return; } openPasswordDashboard(event)">Password</div>
+            </div>
+        </div>
         <div class="super-factory-bar" id="superFactorySwitcherBar">
             <label>👑 Super Admin Factory:</label>
             <select id="superFactorySelect" onchange="window.switchSuperAdminFactory(this.value)">
@@ -777,7 +797,94 @@
         <div class="popup-buttons"><button onclick="window.deleteColorSize(event)">Clear</button><div style="display:flex; gap:6px;"><button onclick="closeColorSizePopup()">Cancel</button><button onclick="window.confirmColorSizePopup(event)">OK</button></div></div>
     </div>
 
-    <!-- PRODUCTION -> BUYER MODAL -->
+    <!-- BOOK SETTINGS FULL-PAGE MODAL -->
+    <div class="modal-overlay" id="bookSettingModal" style="z-index: 1990;" onclick="window.closeBookSettingModal(event)">
+        <div class="modal-window modal-full-page" onclick="event.stopPropagation()">
+            <div class="window-title-bar">
+                <div class="title" id="bookSettingModalTitle" style="font-size: 14px;"><button class="back-btn-win" onclick="window.closeBookSettingModal()"><span style="font-size:14px; line-height:1;">←</span> Back</button>Production — Book Settings</div>
+                <button class="win-close-btn" onclick="window.closeBookSettingModal()" title="Close">✕</button>
+            </div>
+            <div class="att-shell">
+                <div class="att-topbar">
+                    <div>
+                        <div class="att-topbar-title" id="bsTopbarTitle">⚙️ Book Settings</div>
+                        <div class="att-topbar-sub" id="bsTopbarSub">Manage Create Style, Receive Status, Date Block, Issue Change &amp; Delete for this section</div>
+                    </div>
+                    <div class="att-topbar-controls">
+                        <span class="att-summary-badge" id="bsSectionBadge" style="background:rgba(255,255,255,0.16); color:#FFF; border-color:rgba(255,255,255,0.3);">SECTION</span>
+                    </div>
+                </div>
+                <div class="bs-cards-grid">
+                    <div class="bs-action-card" onclick="window.openBookSettingCreateStyle(event)">
+                        <div style="display:flex; flex-direction:column; gap:10px;">
+                            <div class="bs-card-icon">📝</div>
+                            <div class="bs-card-title">Create Style</div>
+                            <div class="bs-card-desc" id="bsDescCreateStyle">Add, edit, or activate styles and rates for this section.</div>
+                        </div>
+                        <button type="button" class="att-btn att-btn-primary" style="width:100%; justify-content:center;">Open Create Style</button>
+                    </div>
+                    <div class="bs-action-card" onclick="window.openBookSettingReceiveStatus(event)">
+                        <div style="display:flex; flex-direction:column; gap:10px;">
+                            <div class="bs-card-icon">📊</div>
+                            <div class="bs-card-title">Receive Status</div>
+                            <div class="bs-card-desc" id="bsDescReceiveStatus">Search Style, ID, Card or Date-wise receive status for this section.</div>
+                        </div>
+                        <button type="button" class="att-btn att-btn-primary" style="width:100%; justify-content:center;">Open Receive Status</button>
+                    </div>
+                    <div class="bs-action-card" onclick="window.openBookSettingDateBlock(event)">
+                        <div style="display:flex; flex-direction:column; gap:10px;">
+                            <div class="bs-card-icon">🔒</div>
+                            <div class="bs-card-title">Date Block</div>
+                            <div class="bs-card-desc" id="bsDescDateBlock">Block or unblock production entry dates for this section.</div>
+                        </div>
+                        <button type="button" class="att-btn att-btn-primary" style="width:100%; justify-content:center;">Open Date Block</button>
+                    </div>
+                    <div class="bs-action-card" onclick="window.openBookSettingIssueChange(event)">
+                        <div style="display:flex; flex-direction:column; gap:10px;">
+                            <div class="bs-card-icon">🔄</div>
+                            <div class="bs-card-title">Issue Change</div>
+                            <div class="bs-card-desc" id="bsDescIssueChange">Change or delete issued barcode card numbers for this section.</div>
+                        </div>
+                        <button type="button" class="att-btn att-btn-primary" style="width:100%; justify-content:center;">Open Issue Change</button>
+                    </div>
+                    <div class="bs-action-card bs-danger" onclick="window.toggleBookSettingDeletePanel(event)">
+                        <div style="display:flex; flex-direction:column; gap:10px;">
+                            <div class="bs-card-icon">🗑</div>
+                            <div class="bs-card-title" style="color:#991B1B;">Delete</div>
+                            <div class="bs-card-desc" id="bsDescDelete">Clear Style rows, delete by Date, or delete specific rows in this section.</div>
+                        </div>
+                        <button type="button" class="att-btn" style="width:100%; justify-content:center; background:linear-gradient(135deg,#ef4444,#dc2626); color:#fff; border-color:#b91c1c;">Open Delete Options</button>
+                    </div>
+                </div>
+                <div class="bs-delete-panel" id="bsDeletePanel">
+                    <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #FECACA; padding-bottom:8px;">
+                        <span style="font-weight:bold; font-size:13.5px; color:#991B1B;" id="bsDeletePanelTitle">🗑 Delete Options</span>
+                        <button type="button" class="att-btn att-btn-outline" style="height:26px; padding:0 10px;" onclick="document.getElementById('bsDeletePanel').style.display='none'">Close</button>
+                    </div>
+                    <div class="bs-delete-subgrid">
+                        <div class="bs-delete-box">
+                            <div style="font-weight:bold; color:#1e395b; font-size:12.5px;">1. Style (Clear Style Rows by ID Range)</div>
+                            <div id="bsDeleteStylesList" style="flex:1; overflow-y:auto; display:flex; flex-wrap:wrap; gap:6px; align-content:flex-start; background:#FFF; border:1px solid #CBD5E1; border-radius:6px; padding:8px;"></div>
+                        </div>
+                        <div class="bs-delete-box" style="justify-content:space-between;">
+                            <div>
+                                <div style="font-weight:bold; color:#1e395b; font-size:12.5px; margin-bottom:6px;">2. Date (Clear Rows by Date)</div>
+                                <div style="font-size:11.5px; color:#64748B; line-height:1.5;">Clear all entries for a specific date and floor in this section.</div>
+                            </div>
+                            <button type="button" class="att-btn" style="justify-content:center; background:linear-gradient(135deg,#ef4444,#dc2626); color:#fff; border-color:#b91c1c;" onclick="window.openBookSettingDeleteByDate(event)">Open Clear by Date</button>
+                        </div>
+                        <div class="bs-delete-box" style="justify-content:space-between;">
+                            <div>
+                                <div style="font-weight:bold; color:#1e395b; font-size:12.5px; margin-bottom:6px;">3. Row Delete</div>
+                                <div style="font-size:11.5px; color:#64748B; line-height:1.5;">Search by Style, Card No, or ID No and delete specific rows in this section.</div>
+                            </div>
+                            <button type="button" class="att-btn" style="justify-content:center; background:linear-gradient(135deg,#ef4444,#dc2626); color:#fff; border-color:#b91c1c;" onclick="window.openBookSettingRowDelete(event)">Open Row Delete</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div><!-- PRODUCTION -> BUYER MODAL -->
     <div class="modal-overlay" id="prodBuyerModal" onclick="window.closeProdBuyerModal(event)">
         <div class="modal-window modal-full-page" onclick="event.stopPropagation()">
             <div class="window-title-bar">
@@ -1272,9 +1379,7 @@
                 </div>
             </div>
         </div>
-    </div>
-
-    <div class="modal-overlay" id="operatorAddModal" onclick="closeOpAddModal(event)">
+    </div><div class="modal-overlay" id="operatorAddModal" onclick="closeOpAddModal(event)">
         <div class="modal-window modal-full-page" onclick="event.stopPropagation()">
             <div class="window-title-bar"><div class="title" id="opAddModalTitle" style="font-size: 14px;"><button class="back-btn-win" onclick="closeOpAddModal()"><span style="font-size:14px; line-height:1;">←</span> Back</button>Operator Add - [Floor]</div><button class="win-close-btn" onclick="closeOpAddModal()" title="Close">✕</button></div>
             <div class="modal-content" style="padding: 0; height: calc(100vh - 32px); background: #F1F5F9; overflow: hidden;">
@@ -1361,7 +1466,7 @@
 
     <div class="modal-overlay" id="receiveStatusModal" onclick="window.closeReceiveStatusModal(event)">
         <div class="modal-window modal-full-page" onclick="event.stopPropagation()">
-            <div class="window-title-bar"><div class="title" style="font-size: 14px;"><button class="back-btn-win" onclick="window.closeReceiveStatusModal()"><span style="font-size:14px; line-height:1;">←</span> Back</button>Receive Status</div><button class="win-close-btn" onclick="window.closeReceiveStatusModal()" title="Close">✕</button></div>
+            <div class="window-title-bar"><div class="title" id="rsModalTitle" style="font-size: 14px;"><button class="back-btn-win" onclick="window.closeReceiveStatusModal()"><span style="font-size:14px; line-height:1;">←</span> Back</button>Receive Status</div><button class="win-close-btn" onclick="window.closeReceiveStatusModal()" title="Close">✕</button></div>
             <div class="modal-content" style="padding: 18px 24px; height: calc(100vh - 32px); display: flex; flex-direction: column; background: #F6F8FB; overflow: hidden;">
                 <div class="rs-tabs-bar"><button id="rsTabBtnDetail" class="rs-tab-btn active" onclick="window.switchReceiveStatusTab('detail')">🔍 Style / ID / Card Search</button><button id="rsTabBtnSummary" class="rs-tab-btn" onclick="window.switchReceiveStatusTab('summary')">📊 Date / Floor / Section Report</button></div>
                 <div id="rsPanelDetail" style="display: flex; flex-direction: column; flex-grow: 1; overflow: hidden;">
@@ -1378,7 +1483,7 @@
 
     <div class="modal-overlay" id="dateBlockModal" onclick="window.closeDateBlockModal(event)">
         <div class="modal-window modal-full-page" onclick="event.stopPropagation()">
-            <div class="window-title-bar"><div class="title" style="font-size: 14px;"><button class="back-btn-win" onclick="window.closeDateBlockModal()"><span style="font-size:14px; line-height:1;">←</span> Back</button>Admin — Date Block Management</div><button class="win-close-btn" onclick="window.closeDateBlockModal()" title="Close">✕</button></div>
+            <div class="window-title-bar"><div class="title" id="dbModalTitle" style="font-size: 14px;"><button class="back-btn-win" onclick="window.closeDateBlockModal()"><span style="font-size:14px; line-height:1;">←</span> Back</button>Admin — Date Block Management</div><button class="win-close-btn" onclick="window.closeDateBlockModal()" title="Close">✕</button></div>
             <div class="modal-content" style="padding: 20px 28px; height: calc(100vh - 32px); display: flex; flex-direction: column; gap: 14px; background: #EEF2F7; overflow: hidden;">
                 <div class="admin-style-card" style="display: flex; flex-direction: column; gap: 12px;">
                     <div class="admin-section-title" style="margin-bottom: 0; font-size: 13.5px;"><span>🔒 Block Production Entry by Date Range &amp; Section</span><span style="font-size: 11px; font-weight: normal; color: #64748B;">Blocked dates will prevent all Issue &amp; Receive entries in selected sections.</span></div>
@@ -1425,9 +1530,7 @@
     </div>
     
     <div id="customDatePicker" class="custom-date-picker" onclick="event.stopPropagation()"><div class="calendar-inner"><div class="calendar-header"><span class="nav-btn" onclick="changeMonth(-1)">◀</span><span id="calendarMonthYear"></span><span class="nav-btn" onclick="changeMonth(1)">▶</span></div><table class="calendar-table"><thead><tr><th>Sun</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th></tr></thead><tbody id="calendarBody"></tbody></table><div class="calendar-footer"><span class="today-box"></span><span>Today: <span id="calendarTodayLabel"></span></span></div></div><div class="calendar-actions"><button style="width:25px;" onclick="window.clearCalendarDate(event)">X</button><button style="width:50px;" onclick="window.saveCalendarDate(event)">OK</button><button style="flex:1;" onclick="closeCalendar(true)">CANCEL</button></div></div>
-    <div id="styleHoverTooltip" class="style-hover-tooltip"></div>
-
-    <script>
+    <div id="styleHoverTooltip" class="style-hover-tooltip"></div><script>
         /* ==================== MULTI-FACTORY CORE HELPERS ==================== */
         window.FACTORIES = ['MATRIX SWEATERS LTD', 'SULTANA SWEATERS LTD', 'RAIDA COLECTION LTD'];
         window.ALL_SECTIONS = ['KNITTING', 'LINKING', 'TRIMMING', 'MENDING', 'SEWING', 'OVERLOCK', 'IRON', 'PACKING'];
@@ -1514,6 +1617,86 @@
         window._confirmResolver = null;
         window.customConfirm = function(msg) { return new Promise((resolve) => { window._confirmResolver = resolve; document.getElementById('customConfirmMsg').innerText = msg; document.getElementById('customConfirmModal').style.display = 'flex'; }); };
         window.resolveCustomConfirm = function(result) { document.getElementById('customConfirmModal').style.display = 'none'; if (window._confirmResolver) { let res = window._confirmResolver; window._confirmResolver = null; res(result); } };
+
+        /* ==================== MENU PLACEHOLDER & BOOK SETTINGS MODAL ==================== */
+        window.openPlaceholderMenu = function(e, label) {
+            if (e) e.stopPropagation();
+            closeAllMenus();
+            alert(label + ' — Coming Soon!');
+        };
+        window.currentSettingBook = '';
+        window.currentSettingSection = '';
+        window.openBookSettingModal = function(e, bookName) {
+            if (e) e.stopPropagation();
+            closeAllMenus();
+            if (!window.currentUser) { window.openLoginModal(); return; }
+            if (window.currentUser && window.currentUser.role !== 'Admin') { showAccessDenied('Only Admin can access Book Settings.'); return; }
+            let sec = bookName.replace(' Book', '').trim().toUpperCase();
+            window.currentSettingBook = bookName;
+            window.currentSettingSection = sec;
+            let activeF = window.getActiveFactory();
+            document.getElementById('bookSettingModalTitle').innerHTML = `<button class="back-btn-win" onclick="window.closeBookSettingModal()"><span style="font-size:14px; line-height:1;">←</span> Back</button>Production — ${bookName} Settings [${activeF}]`;
+            document.getElementById('bsTopbarTitle').innerText = `⚙️ ${bookName} Settings`;
+            document.getElementById('bsTopbarSub').innerText = `Manage Create Style, Receive Status, Date Block, Issue Change & Delete for ${sec} Section`;
+            document.getElementById('bsSectionBadge').innerText = `${sec} SECTION`;
+            document.getElementById('bsDescCreateStyle').innerText = `Add, edit, or activate styles and rates for ${sec}.`;
+            document.getElementById('bsDescReceiveStatus').innerText = `Search Style, ID, Card or Date-wise receive status for ${sec}.`;
+            document.getElementById('bsDescDateBlock').innerText = `Block or unblock production entry dates for ${sec}.`;
+            document.getElementById('bsDescIssueChange').innerText = `Change or delete issued barcode card numbers for ${sec}.`;
+            document.getElementById('bsDescDelete').innerText = `Clear Style rows, delete by Date, or delete specific rows in ${sec}.`;
+            document.getElementById('bsDeletePanelTitle').innerText = `🗑 Delete Options — ${sec} Section`;
+            document.getElementById('bsDeletePanel').style.display = 'none';
+            window.renderBookSettingDeleteStyles();
+            document.getElementById('bookSettingModal').style.display = 'flex';
+        };
+        window.closeBookSettingModal = function(e) {
+            if (e) e.stopPropagation();
+            document.getElementById('bookSettingModal').style.display = 'none';
+        };
+        window.openBookSettingCreateStyle = function(e) {
+            openAdminModal(e, window.currentSettingBook);
+        };
+        window.openBookSettingReceiveStatus = function(e) {
+            window.openReceiveStatusModal(e, window.currentSettingSection);
+        };
+        window.openBookSettingDateBlock = function(e) {
+            window.openDateBlockModal(e, window.currentSettingSection);
+        };
+        window.openBookSettingIssueChange = function(e) {
+            if (e) e.stopPropagation();
+            window.openIssueChangeModal(window.currentSettingSection + ' BOOK');
+        };
+        window.toggleBookSettingDeletePanel = function(e) {
+            if (e) e.stopPropagation();
+            let panel = document.getElementById('bsDeletePanel');
+            if (!panel) return;
+            window.renderBookSettingDeleteStyles();
+            panel.style.display = (panel.style.display === 'flex') ? 'none' : 'flex';
+        };
+        window.renderBookSettingDeleteStyles = function() {
+            let container = document.getElementById('bsDeleteStylesList');
+            if (!container) return;
+            container.innerHTML = '';
+            let activeF = window.getActiveFactory(), sec = window.currentSettingSection;
+            let secStyles = (window.styles || []).filter(s => window.getStyleOwnerFactory(s) === activeF && s.bookName === sec);
+            if (secStyles.length === 0) {
+                container.innerHTML = `<div style="color:#888; font-size:11.5px; padding:5px;">No styles available in ${sec}.</div>`;
+                return;
+            }
+            secStyles.forEach(s => {
+                let pill = document.createElement('span');
+                pill.className = 'highlight-pill';
+                pill.innerText = s.styleName;
+                pill.onclick = (ev) => window.openDeleteRowModal(s.bookName, s.styleName, ev);
+                container.appendChild(pill);
+            });
+        };
+        window.openBookSettingDeleteByDate = function(e) {
+            window.openDeleteDateModal(e, window.currentSettingSection);
+        };
+        window.openBookSettingRowDelete = function(e) {
+            window.openRowDeleteModal(e, window.currentSettingSection);
+        };
 
         window.addEventListener('keydown', function(e) {
             let calPicker = document.getElementById('customDatePicker');
@@ -2119,10 +2302,10 @@
         window.loadStyleAsTemplate = function(idx, event) { event.stopPropagation(); let btn = event ? event.target : null; if(btn) btn.classList.add('btn-shake'); setTimeout(() => { if(btn) btn.classList.remove('btn-shake'); let s = window.styles[idx], activeF = window.getActiveFactory(); document.getElementById('modOrderId').value = s.orderId || ''; document.getElementById('modBuyer').value = s.buyer || ''; document.getElementById('modStyle').value = s.styleName; document.getElementById('modGG').value = s.gg || ''; document.getElementById('modSssActive').checked = s.sssActive === true; document.getElementById('modSmsActive').checked = s.smsActive === true; document.getElementById('modSssMultiplier').value = (s.sssMultiplier !== undefined && s.sssMultiplier !== null && s.sssMultiplier !== '') ? s.sssMultiplier : 2; document.getElementById('modSmsMultiplier').value = (s.smsMultiplier !== undefined && s.smsMultiplier !== null && s.smsMultiplier !== '') ? s.smsMultiplier : 1.5; document.getElementById('colorSizeContainer').innerHTML = ""; if (s.colorSizes && s.colorSizes.length > 0) { let colorMap = {}, orderQtyMap = {}; s.colorSizes.forEach(cs => { if(!colorMap[cs.color]) colorMap[cs.color] = []; colorMap[cs.color].push({ size: cs.size, qty: cs.qty }); if(cs.orderQty !== undefined && cs.orderQty !== '' && !orderQtyMap[cs.color]) orderQtyMap[cs.color] = cs.orderQty; }); for(let col in colorMap) { let gId = window.addColorGroup(col, orderQtyMap[col] || ''); colorMap[col].forEach(szItem => { if(szItem.size || szItem.qty) window.addSizeToGroup(gId, szItem.size, szItem.qty); }); } } else { let fallbackGrp = window.addColorGroup(); window.addSizeToGroup(fallbackGrp); } let curBook = (window.currentAdminBook || '').trim().toUpperCase(), defaultRate = (curBook === "LINKING") ? "COMPLETE" : ((curBook === "PACKING") ? "POLY" : curBook); document.getElementById('rateContainer').innerHTML = `<div class="rate-item"><input type="text" class="modRateName" autocomplete="nope" spellcheck="false" style="width:100px; height:24px;" value="${defaultRate}"><input type="text" class="modRateTk" autocomplete="nope" spellcheck="false" style="width:48px; height:24px;" placeholder="Tk"><input type="number" class="modRateQty" autocomplete="nope" style="width:56px; height:24px;" placeholder="Qty"><input type="checkbox" class="modRateLimit" title="Limit manual entry to this Qty" checked style="width:14px; height:14px; margin:0; cursor:pointer;"></div>`; document.querySelectorAll('.modFloor').forEach(cb => { cb.checked = s.allowedFloors && s.allowedFloors.includes(cb.value); }); let existingSections = window.styles.filter(st => st.styleName === s.styleName && window.getStyleOwnerFactory(st) === activeF).map(st => st.bookName); document.querySelectorAll('.modSection').forEach(cb => { cb.checked = existingSections.includes(cb.value) || cb.value === curBook; }); window.renderCrossFactoryAccessUI(s.sharedFactories || {}); document.getElementById('modBarcodeActive').checked = s.barcodeActive === true; document.getElementById('modManualEntryActive').checked = false; document.getElementById('modIsHidden').checked = s.isHidden === true; document.getElementById('modLimitReceiveTotal').checked = s.limitReceiveTotal === true; document.getElementById('modLimitColorSizeQty').checked = (s.limitColorSizeQty !== false); document.getElementById('modReceiveTime').value = (s.receiveTimeLimit !== undefined && s.receiveTimeLimit !== null && s.receiveTimeLimit !== '') ? s.receiveTimeLimit : 15; document.getElementById('modBlankRowsActive').checked = false; window.toggleBlankRowsInputs(); window.updateAllColorsTotals(); window.currentEditingStyleIndex = -1; let btnUpdate = document.getElementById('btnSaveAdminData'); btnUpdate.innerText = "Save Data"; btnUpdate.style.background = "linear-gradient(135deg, #28a745, #218838)"; btnUpdate.style.border = "1px solid #1e7e34"; btnUpdate.style.color = "#FFFFFF"; }, 100); };
         window.editStyle = function(idx, event) { event.stopPropagation(); let btn = event ? event.target : null; if(btn) btn.classList.add('btn-shake'); setTimeout(() => { if(btn) btn.classList.remove('btn-shake'); let s = window.styles[idx], activeF = window.getActiveFactory(); document.getElementById('modOrderId').value = s.orderId || ''; document.getElementById('modBuyer').value = s.buyer || ''; document.getElementById('modStyle').value = s.styleName; document.getElementById('modGG').value = s.gg || ''; document.getElementById('modSssActive').checked = s.sssActive === true; document.getElementById('modSmsActive').checked = s.smsActive === true; document.getElementById('modSssMultiplier').value = (s.sssMultiplier !== undefined && s.sssMultiplier !== null && s.sssMultiplier !== '') ? s.sssMultiplier : 2; document.getElementById('modSmsMultiplier').value = (s.smsMultiplier !== undefined && s.smsMultiplier !== null && s.smsMultiplier !== '') ? s.smsMultiplier : 1.5; document.getElementById('colorSizeContainer').innerHTML = ""; if (s.colorSizes && s.colorSizes.length > 0) { let colorMap = {}, orderQtyMap = {}; s.colorSizes.forEach(cs => { if(!colorMap[cs.color]) colorMap[cs.color] = []; colorMap[cs.color].push({ size: cs.size, qty: cs.qty }); if(cs.orderQty !== undefined && cs.orderQty !== '' && !orderQtyMap[cs.color]) orderQtyMap[cs.color] = cs.orderQty; }); for(let col in colorMap) { let gId = window.addColorGroup(col, orderQtyMap[col] || ''); colorMap[col].forEach(szItem => { if(szItem.size || szItem.qty) window.addSizeToGroup(gId, szItem.size, szItem.qty); }); } } else { let fallbackGrp = window.addColorGroup(); window.addSizeToGroup(fallbackGrp); } document.getElementById('rateContainer').innerHTML = ""; let curBookEdit = (window.currentAdminBook || '').trim().toUpperCase(), defaultRateEdit = (curBookEdit === "LINKING") ? "COMPLETE" : ((curBookEdit === "PACKING") ? "POLY" : curBookEdit); if (s.rates && s.rates.length > 0) { s.rates.forEach(r => { let div = document.createElement('div'); div.className = 'rate-item'; let rName = (curBookEdit === "PACKING" && (!r.name || r.name.trim().toUpperCase() === "PACKING") && (!r.tk || String(r.tk).trim() === '')) ? "POLY" : r.name; let rQty = (r.qty !== undefined && r.qty !== null) ? r.qty : '', rLim = (r.limitQty !== false) ? 'checked' : ''; div.innerHTML = `<input type="text" class="modRateName" autocomplete="nope" spellcheck="false" style="width:100px; height:24px;" value="${rName}"><input type="text" class="modRateTk" autocomplete="nope" spellcheck="false" style="width:48px; height:24px;" value="${r.tk}" placeholder="Tk"><input type="number" class="modRateQty" autocomplete="nope" style="width:56px; height:24px;" value="${rQty}" placeholder="Qty"><input type="checkbox" class="modRateLimit" title="Limit manual entry to this Qty" ${rLim} style="width:14px; height:14px; margin:0; cursor:pointer;"><span class="delete-btn" onclick="window.shakeAndRemove(this)">✖</span>`; document.getElementById('rateContainer').appendChild(div); }); } else { document.getElementById('rateContainer').innerHTML = `<div class="rate-item"><input type="text" class="modRateName" autocomplete="nope" spellcheck="false" style="width:100px; height:24px;" value="${defaultRateEdit}"><input type="text" class="modRateTk" autocomplete="nope" spellcheck="false" style="width:48px; height:24px;" placeholder="Tk"><input type="number" class="modRateQty" autocomplete="nope" style="width:56px; height:24px;" placeholder="Qty"><input type="checkbox" class="modRateLimit" title="Limit manual entry to this Qty" checked style="width:14px; height:14px; margin:0; cursor:pointer;"></div>`; } document.querySelectorAll('.modFloor').forEach(cb => { cb.checked = s.allowedFloors && s.allowedFloors.includes(cb.value); }); let existingSections = window.styles.filter(st => st.styleName === s.styleName && window.getStyleOwnerFactory(st) === activeF).map(st => st.bookName); document.querySelectorAll('.modSection').forEach(cb => { cb.checked = existingSections.includes(cb.value); }); window.renderCrossFactoryAccessUI(s.sharedFactories || {}); document.getElementById('modBarcodeActive').checked = s.barcodeActive === true; document.getElementById('modManualEntryActive').checked = s.manualEntryActive === true; document.getElementById('modIsHidden').checked = s.isHidden === true; document.getElementById('modLimitReceiveTotal').checked = s.limitReceiveTotal === true; document.getElementById('modLimitColorSizeQty').checked = (s.limitColorSizeQty !== false); document.getElementById('modReceiveTime').value = (s.receiveTimeLimit !== undefined && s.receiveTimeLimit !== null && s.receiveTimeLimit !== '') ? s.receiveTimeLimit : 15; document.getElementById('modBlankRowsActive').checked = false; window.toggleBlankRowsInputs(); window.updateAllColorsTotals(); window.currentEditingStyleIndex = idx; let btnUpdate = document.getElementById('btnSaveAdminData'); btnUpdate.innerText = "Update Data"; btnUpdate.style.background = "linear-gradient(135deg, #0078D7, #005A9E)"; btnUpdate.style.border = "1px solid #004578"; btnUpdate.style.color = "#FFFFFF"; }, 100); };
 
-        window.populateDeleteMenu = function() { let container = document.getElementById('deleteStylesListMenu'); container.innerHTML = ""; let activeF = window.getActiveFactory(), ownedStyles = window.styles.filter(s => window.getStyleOwnerFactory(s) === activeF); if(ownedStyles.length === 0) { container.innerHTML = '<div class="dropdown-item" style="color:#888;">No styles available</div>'; return; } ownedStyles.forEach(s => { let div = document.createElement('div'); div.className = 'dropdown-item'; div.innerHTML = `<span style="color:#0078D7; font-weight:bold;">${s.bookName}</span> - ${s.styleName}`; div.onclick = (e) => window.openDeleteRowModal(s.bookName, s.styleName, e); container.appendChild(div); }); };
+        window.populateDeleteMenu = function() { let container = document.getElementById('deleteStylesListMenu'); if (!container) return; container.innerHTML = ""; let activeF = window.getActiveFactory(), ownedStyles = window.styles.filter(s => window.getStyleOwnerFactory(s) === activeF); if(ownedStyles.length === 0) { container.innerHTML = '<div class="dropdown-item" style="color:#888;">No styles available</div>'; return; } ownedStyles.forEach(s => { let div = document.createElement('div'); div.className = 'dropdown-item'; div.innerHTML = `<span style="color:#0078D7; font-weight:bold;">${s.bookName}</span> - ${s.styleName}`; div.onclick = (e) => window.openDeleteRowModal(s.bookName, s.styleName, e); container.appendChild(div); }); };
         window.openDeleteRowModal = function(bookName, styleName, event) { event.stopPropagation(); closeAllMenus(); window.deleteTargetStyle = styleName; window.deleteTargetBook = bookName; document.getElementById('deleteRowModalTitle').innerText = `${styleName} (${bookName}) - ${window.getActiveFactory()}`; document.getElementById('delStartId').value = ''; document.getElementById('delEndId').value = ''; document.getElementById('deleteRowModal').style.display = 'flex'; };
         window.closeDeleteRowModal = function() { document.getElementById('deleteRowModal').style.display = 'none'; };
-        window.openDeleteDateModal = function(e) { if (e) e.stopPropagation(); closeAllMenus(); const allBooks = ['KNITTING', 'LINKING', 'TRIMMING', 'MENDING', 'SEWING', 'OVERLOCK', 'IRON', 'PACKING']; let activeF = window.getActiveFactory(), owned = window.styles.filter(s => window.getStyleOwnerFactory(s) === activeF); let books = [...new Set([...allBooks, ...owned.map(s => s.bookName).filter(Boolean)])], bookSelect = document.getElementById('delDateBook'); bookSelect.innerHTML = books.map(b => `<option value="${b}">${b}</option>`).join(''); if(window.currentProductionBook) bookSelect.value = window.currentProductionBook; window.populateDelDateStyles(); document.getElementById('delDateInput').value = ''; document.getElementById('delDateFloor').value = 'All'; document.getElementById('deleteDateModal').style.display = 'flex'; };
+        window.openDeleteDateModal = function(e, sectionFilter = '') { if (e) e.stopPropagation(); closeAllMenus(); const allBooks = ['KNITTING', 'LINKING', 'TRIMMING', 'MENDING', 'SEWING', 'OVERLOCK', 'IRON', 'PACKING']; let activeF = window.getActiveFactory(), owned = window.styles.filter(s => window.getStyleOwnerFactory(s) === activeF); let books = [...new Set([...allBooks, ...owned.map(s => s.bookName).filter(Boolean)])], bookSelect = document.getElementById('delDateBook'); bookSelect.innerHTML = books.map(b => `<option value="${b}">${b}</option>`).join(''); if(sectionFilter) bookSelect.value = sectionFilter.toUpperCase(); else if(window.currentProductionBook) bookSelect.value = window.currentProductionBook; window.populateDelDateStyles(); document.getElementById('delDateInput').value = ''; document.getElementById('delDateFloor').value = 'All'; document.getElementById('deleteDateModal').style.display = 'flex'; };
         window.populateDelDateStyles = function() { let book = document.getElementById('delDateBook').value, styleSelect = document.getElementById('delDateStyle'), activeF = window.getActiveFactory(), st = window.styles.filter(s => s.bookName === book && window.isStyleAccessibleInFactory(s, book, activeF)); styleSelect.innerHTML = `<option value="All">All Styles</option>` + st.map(s => `<option value="${s.styleName}">${s.styleName}</option>`).join(''); };
         window.closeDeleteDateModal = function() { document.getElementById('deleteDateModal').style.display = 'none'; };
 
@@ -2504,9 +2687,7 @@
                 renderTable(); switchTab('Book'); document.getElementById('row-' + localRow._uid)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
             } catch(e) { console.error(e); } finally { window.isScanningCode = false; if(shouldRefocusBarcode) input.focus(); }
         };
-        window.handleBottomBarcodeScan = function(event, input) { if (event && event.key === 'Enter') { event.preventDefault(); let code = input.value.trim().toUpperCase(); if (code) window.processBottomBarcodeScan(code, input); return; } setTimeout(() => { let code = input.value.trim().toUpperCase(); if (code.length === 8) window.processBottomBarcodeScan(code, input); }, 0); };
-
-        /* ==================== ATTENDANCE & DATE WISE ATTENDANCE ==================== */
+        window.handleBottomBarcodeScan = function(event, input) { if (event && event.key === 'Enter') { event.preventDefault(); let code = input.value.trim().toUpperCase(); if (code) window.processBottomBarcodeScan(code, input); return; } setTimeout(() => { let code = input.value.trim().toUpperCase(); if (code.length === 8) window.processBottomBarcodeScan(code, input); }, 0); };/* ==================== ATTENDANCE & DATE WISE ATTENDANCE ==================== */
         window.attSelectedFloor = 'All'; window.attSelectedSection = 'All'; window.attSelectedCardNo = null; window.attRecords = []; window._attPendingFocus = null; window._attRenderedRows = [];
         window.dwaRecords = []; window.dwaImportPending = false; window._dwaPendingFocus = null;
         window.attNormalizeFloor = (f) => (f || '').toString().toLowerCase().replace(/\bfloor\b/g, '').trim();
@@ -2915,9 +3096,7 @@
                 window.showDwaSaveBadge('✓ All Deleted', false);
             } catch (err) { console.error(err); if (btn) btn.classList.remove('btn-shake'); window.showDwaSaveBadge('Delete Failed!', true); alert("Failed to delete punches."); }
         };
-        window.printDateWiseAttendance = function(event) { let btn = (event && event.target) ? event.target : null; if (btn) { btn.classList.add('btn-shake'); setTimeout(() => btn.classList.remove('btn-shake'), 100); } let rows = window.getFilteredDwaRecords(); if (rows.length === 0) { alert("No attendance records to print."); return; } let dateStr = (document.getElementById('dwaDateInput')?.value || '').trim(), outAfterLabel = window.attFormatMinutesTo12h(window.getDwaOutAfterMinutes()), totalOt = 0; let tbodyHtml = rows.map((r, i) => { let ot = window.attParseOtNumber(r.overTime); totalOt += ot; return `<tr><td>${i + 1}</td>${!dateStr ? `<td>${r.date || ''}</td>` : ''}<td>${r.cardNo || ''}</td><td style="text-align:left;">${r.workerName || '-'}</td><td>${(r.inPunches || []).join(', ') || '-'}</td><td>${window.getDwaVisibleOutSlots(r).map(s => s.t).join(', ') || '-'}</td><td style="font-weight:bold;">${ot.toFixed(2)}</td></tr>`; }).join(''); let html = `<html><head><title>Date Wise Attendance</title><style>body{font-family:Tahoma,Arial,sans-serif;padding:20px;font-size:11.5px;}h2{text-align:center;margin:0 0 4px 0;}p{text-align:center;margin:0 0 12px 0;font-weight:bold;}table{width:100%;border-collapse:collapse;text-align:center;}th,td{border:1px solid #333;padding:6px;}th{background:#f0f0f0;}@media print{button{display:none;}}</style></head><body><button onclick="window.print()" style="float:right;padding:5px 12px;cursor:pointer;">Print</button><h2>${window.getActiveFactory()} — Date Wise Attendance Sheet</h2><p>${dateStr ? 'Date: ' + dateStr : 'Card Wise Report'} &nbsp;|&nbsp; Total Operators: ${rows.length} &nbsp;|&nbsp; Out Time After: ${outAfterLabel}</p><table><thead><tr><th>SL No</th>${!dateStr ? '<th>Date</th>' : ''}<th>Card No</th><th>Name</th><th>In Time</th><th>Out Time (After ${outAfterLabel})</th><th>OT (Hrs)</th></tr></thead><tbody>${tbodyHtml}<tr style="font-weight:bold;"><td colspan="${dateStr ? 5 : 6}" style="text-align:right;">TOTAL OVER TIME</td><td>${totalOt.toFixed(2)} Hrs</td></tr></tbody></table></body></html>`; window.open(URL.createObjectURL(new Blob([html], { type: 'text/html' })), '_blank'); };
-
-        /* ==================== PAY SLIP + FIXED OPERATOR (ENTRY FORM, NAME LIST, AUTO PAY SLIP) ==================== */
+        window.printDateWiseAttendance = function(event) { let btn = (event && event.target) ? event.target : null; if (btn) { btn.classList.add('btn-shake'); setTimeout(() => btn.classList.remove('btn-shake'), 100); } let rows = window.getFilteredDwaRecords(); if (rows.length === 0) { alert("No attendance records to print."); return; } let dateStr = (document.getElementById('dwaDateInput')?.value || '').trim(), outAfterLabel = window.attFormatMinutesTo12h(window.getDwaOutAfterMinutes()), totalOt = 0; let tbodyHtml = rows.map((r, i) => { let ot = window.attParseOtNumber(r.overTime); totalOt += ot; return `<tr><td>${i + 1}</td>${!dateStr ? `<td>${r.date || ''}</td>` : ''}<td>${r.cardNo || ''}</td><td style="text-align:left;">${r.workerName || '-'}</td><td>${(r.inPunches || []).join(', ') || '-'}</td><td>${window.getDwaVisibleOutSlots(r).map(s => s.t).join(', ') || '-'}</td><td style="font-weight:bold;">${ot.toFixed(2)}</td></tr>`; }).join(''); let html = `<html><head><title>Date Wise Attendance</title><style>body{font-family:Tahoma,Arial,sans-serif;padding:20px;font-size:11.5px;}h2{text-align:center;margin:0 0 4px 0;}p{text-align:center;margin:0 0 12px 0;font-weight:bold;}table{width:100%;border-collapse:collapse;text-align:center;}th,td{border:1px solid #333;padding:6px;}th{background:#f0f0f0;}@media print{button{display:none;}}</style></head><body><button onclick="window.print()" style="float:right;padding:5px 12px;cursor:pointer;">Print</button><h2>${window.getActiveFactory()} — Date Wise Attendance Sheet</h2><p>${dateStr ? 'Date: ' + dateStr : 'Card Wise Report'} &nbsp;|&nbsp; Total Operators: ${rows.length} &nbsp;|&nbsp; Out Time After: ${outAfterLabel}</p><table><thead><tr><th>SL No</th>${!dateStr ? '<th>Date</th>' : ''}<th>Card No</th><th>Name</th><th>In Time</th><th>Out Time (After ${outAfterLabel})</th><th>OT (Hrs)</th></tr></thead><tbody>${tbodyHtml}<tr style="font-weight:bold;"><td colspan="${dateStr ? 5 : 6}" style="text-align:right;">TOTAL OVER TIME</td><td>${totalOt.toFixed(2)} Hrs</td></tr></tbody></table></body></html>`; window.open(URL.createObjectURL(new Blob([html], { type: 'text/html' })), '_blank'); };/* ==================== PAY SLIP + FIXED OPERATOR (ENTRY FORM, NAME LIST, AUTO PAY SLIP) ==================== */
         window.currentPaySlipCategory = '';
         window.deSavedSlips = [];
         window.deProfilesCache = [];
@@ -3453,8 +3632,7 @@
             tb.addEventListener('focusin', function(e) { let input = e.target; if (input && input.classList && input.classList.contains('grid-input') && !input.readOnly && window.selectedReportRowUid) { let tr = input.closest('tr'); if (!tr || !tr.classList.contains('locked-row')) window.clearSelectedWorkerRow(); } });
             tb.addEventListener('keydown', function(e) { let input = e.target; if(!input.classList.contains('grid-input')) return; let isArrow = ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.key); if(!isArrow) return; let td = input.closest('td'), tr = td.closest('tr'); if(!td || !tr) return; let cellIndex = Array.from(tr.children).indexOf(td); let moveAndFocus = (targetTr, cIdx) => { if(!targetTr) return; let targetTd = targetTr.children[cIdx]; if(targetTd) { let targetInput = targetTd.querySelector('.grid-input'); if(targetInput) { e.preventDefault(); targetInput.focus(); if(typeof targetInput.select === 'function') targetInput.select(); } } }; if(e.key === 'ArrowUp') moveAndFocus(tr.previousElementSibling, cellIndex); else if(e.key === 'ArrowDown') moveAndFocus(tr.nextElementSibling, cellIndex); else if(e.key === 'ArrowLeft' || e.key === 'ArrowRight') { if(input.tagName === 'SELECT') return; let atStart = true, atEnd = true; if(input.type === 'text' || input.type === 'password') { atStart = (input.selectionStart === 0); atEnd = (input.selectionEnd === input.value.length); } if(e.key === 'ArrowLeft' && atStart) moveAndFocus(tr, cellIndex - 1); else if(e.key === 'ArrowRight' && atEnd) moveAndFocus(tr, cellIndex + 1); } });
         });
-    </script>
-    <script type="module">
+    </script><script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
         import { getFirestore, doc, setDoc, getDoc, getDocs, collection, query, where, documentId, deleteDoc, writeBatch } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
         const firebaseConfig = { apiKey: "AIzaSyAAZ0C_1rnYJi7TnP5QYWzoNz61rfHfnOg", authDomain: "matrix-cash-ayment.firebaseapp.com", projectId: "matrix-cash-ayment", storageBucket: "matrix-cash-ayment.firebasestorage.app", messagingSenderId: "211747413072", appId: "1:211747413072:web:9fe7f5fcb1e49c07598555", measurementId: "G-NS8G90RPBH" };
@@ -3567,6 +3745,7 @@
         window.dbDeleteDataEntrySlip = async function(docId) { await deleteDoc(doc(db, "dataEntryPaySlips", docId)); };
 
         window.dateBlocks = [];
+        window._dbSectionFilter = '';
         window.dbFetchDateBlocks = async function() { try { const snap = await getDocs(collection(db, "dateBlocks")); window.dateBlocks = snap.docs.map(d => ({ id: d.id, ...d.data() })); } catch (e) { console.error("DateBlocks fetch error:", e); } return window.dateBlocks; };
         window.dbCheckDateBlocked = async function(dateStr, bookName) {
             let parts = window.attParseDateToParts(dateStr); if (!parts) return { blocked: false };
@@ -3576,11 +3755,11 @@
             return { blocked: false };
         };
 
-        window.openDateBlockModal = async function(e) { if (e) e.stopPropagation(); closeAllMenus(); if (window.currentUser && window.currentUser.role !== 'Admin') { showAccessDenied('Only Admin can access Date Block.'); return; } let todayDmy = window.attParseDateToParts(new Date()).dmy; document.getElementById('dbStartDate').value = todayDmy; document.getElementById('dbEndDate').value = todayDmy; document.getElementById('dbReasonInput').value = ''; document.getElementById('dbSectionAll').checked = false; document.querySelectorAll('.dbSectionCheck').forEach(cb => cb.checked = false); document.getElementById('dateBlockModal').style.display = 'flex'; await window.dbFetchDateBlocks(); window._dateBlocksLoaded = true; window.renderDateBlocksTable(); };
+        window.openDateBlockModal = async function(e, sectionFilter = '') { if (e) e.stopPropagation(); closeAllMenus(); if (window.currentUser && window.currentUser.role !== 'Admin') { showAccessDenied('Only Admin can access Date Block.'); return; } window._dbSectionFilter = sectionFilter ? sectionFilter.toUpperCase() : ''; let dbTitleEl = document.getElementById('dbModalTitle'); if (dbTitleEl) dbTitleEl.innerHTML = `<button class="back-btn-win" onclick="window.closeDateBlockModal()"><span style="font-size:14px; line-height:1;">←</span> Back</button>Admin — Date Block Management${window._dbSectionFilter ? ' (' + window._dbSectionFilter + ')' : ''}`; let todayDmy = window.attParseDateToParts(new Date()).dmy; document.getElementById('dbStartDate').value = todayDmy; document.getElementById('dbEndDate').value = todayDmy; document.getElementById('dbReasonInput').value = ''; document.getElementById('dbSectionAll').checked = false; document.querySelectorAll('.dbSectionCheck').forEach(cb => { cb.checked = window._dbSectionFilter ? (cb.value === window._dbSectionFilter) : false; }); window.syncDateBlockAllCheckbox(); document.getElementById('dateBlockModal').style.display = 'flex'; await window.dbFetchDateBlocks(); window._dateBlocksLoaded = true; window.renderDateBlocksTable(); };
         window.closeDateBlockModal = function(e) { if (e) e.stopPropagation(); document.getElementById('dateBlockModal').style.display = 'none'; };
         window.toggleAllDateBlockSections = function(checked) { document.querySelectorAll('.dbSectionCheck').forEach(cb => cb.checked = checked); };
         window.syncDateBlockAllCheckbox = function() { let allCbs = Array.from(document.querySelectorAll('.dbSectionCheck')); document.getElementById('dbSectionAll').checked = allCbs.length > 0 && allCbs.every(c => c.checked); };
-        window.renderDateBlocksTable = function() { let tbody = document.getElementById('dbTableBody'), badge = document.getElementById('dbCountBadge'); if (!tbody) return; let activeF = window.getActiveFactory(), list = [...(window.dateBlocks || [])].filter(b => window.getDocFactory(b) === activeF).sort((a, b) => (b.startKey || '').localeCompare(a.startKey || '')); if (badge) badge.innerText = `${list.length} Blocked Rule${list.length === 1 ? '' : 's'}`; tbody.innerHTML = ''; if (list.length === 0) { tbody.innerHTML = `<tr><td colspan="7" style="padding:20px; color:#64748B; font-weight:bold;">No blocked dates configured for ${activeF}.</td></tr>`; return; } list.forEach((b, i) => { let tr = document.createElement('tr'); tr.innerHTML = `<td style="font-weight:bold;">${i + 1}</td><td style="font-weight:bold; color:#B91C1C;">${b.startDate || '-'}</td><td style="font-weight:bold; color:#B91C1C;">${b.endDate || '-'}</td><td style="font-weight:bold; color:#1e395b; white-space:normal;">${(b.sections || []).join(', ')}</td><td style="text-align:left; padding-left:8px;">${b.reason || '-'}</td><td>${b.createdBy || '-'}</td><td><button class="att-row-btn del" onclick="window.deleteDateBlock('${b.id}', event)">Unblock</button></td>`; tbody.appendChild(tr); }); };
+        window.renderDateBlocksTable = function() { let tbody = document.getElementById('dbTableBody'), badge = document.getElementById('dbCountBadge'); if (!tbody) return; let activeF = window.getActiveFactory(), secF = window._dbSectionFilter || '', list = [...(window.dateBlocks || [])].filter(b => { if (window.getDocFactory(b) !== activeF) return false; if (secF) { let secs = Array.isArray(b.sections) ? b.sections.map(s => String(s).trim().toUpperCase()) : []; if (!secs.includes('ALL') && !secs.includes(secF)) return false; } return true; }).sort((a, b) => (b.startKey || '').localeCompare(a.startKey || '')); if (badge) badge.innerText = `${list.length} Blocked Rule${list.length === 1 ? '' : 's'}`; tbody.innerHTML = ''; if (list.length === 0) { tbody.innerHTML = `<tr><td colspan="7" style="padding:20px; color:#64748B; font-weight:bold;">No blocked dates configured for ${activeF}${secF ? ' (' + secF + ')' : ''}.</td></tr>`; return; } list.forEach((b, i) => { let tr = document.createElement('tr'); tr.innerHTML = `<td style="font-weight:bold;">${i + 1}</td><td style="font-weight:bold; color:#B91C1C;">${b.startDate || '-'}</td><td style="font-weight:bold; color:#B91C1C;">${b.endDate || '-'}</td><td style="font-weight:bold; color:#1e395b; white-space:normal;">${(b.sections || []).join(', ')}</td><td style="text-align:left; padding-left:8px;">${b.reason || '-'}</td><td>${b.createdBy || '-'}</td><td><button class="att-row-btn del" onclick="window.deleteDateBlock('${b.id}', event)">Unblock</button></td>`; tbody.appendChild(tr); }); };
         window.saveDateBlock = async function(event) { let btn = (event && event.target) ? event.target : null, sStr = document.getElementById('dbStartDate').value.trim(), eStr = document.getElementById('dbEndDate').value.trim(), reason = document.getElementById('dbReasonInput').value.trim(), sP = window.attParseDateToParts(sStr), eP = window.attParseDateToParts(eStr || sStr); if (!sP || !eP) { alert("Please select valid dates (DD/MM/YYYY)."); return; } if (sP.key > eP.key) { alert("Start Date cannot be after End Date."); return; } let selectedSections = Array.from(document.querySelectorAll('.dbSectionCheck:checked')).map(cb => cb.value); if (selectedSections.length === 0) { alert("Please select at least one section."); return; } if (btn) btn.classList.add('btn-shake'); let activeF = window.getActiveFactory(), id = `${window.getFactoryPrefix(activeF)}blk_${Date.now()}`, data = { factory: activeF, startDate: sP.dmy, endDate: eP.dmy, startKey: sP.key, endKey: eP.key, sections: selectedSections, reason, createdBy: (window.currentUser && window.currentUser.username) ? window.currentUser.username : '', createdAt: new Date().toISOString() }; try { await setDoc(doc(db, "dateBlocks", id), data); window.dateBlocks.push({ id, ...data }); window._dateBlocksLoaded = true; if (btn) setTimeout(() => btn.classList.remove('btn-shake'), 100); window.renderDateBlocksTable(); alert(`Blocked ${sP.dmy} to ${eP.dmy} for: ${selectedSections.join(', ')}.`); } catch (err) { console.error(err); if (btn) btn.classList.remove('btn-shake'); alert("Failed to save Date Block."); } };
         window.deleteDateBlock = async function(id, event) { if (!(await window.customConfirm("Unblock this date range?"))) return; try { await deleteDoc(doc(db, "dateBlocks", id)); window.dateBlocks = window.dateBlocks.filter(b => b.id !== id); window.renderDateBlocksTable(); } catch (err) { console.error(err); alert("Failed to unblock."); } };
 
@@ -3721,20 +3900,21 @@
         };
         window.updateModel = function(uid, field, value) { return window.updateModelFields(uid, { [field]: value }); };
 
-        window.openReceiveStatusModal = function(e) { if(e) e.stopPropagation(); closeAllMenus(); let activeF = window.getActiveFactory(); let dl = document.getElementById('rsStyleList'); if(dl) dl.innerHTML = [...new Set(window.styles.filter(s => window.isStyleAccessibleInFactory(s, s.bookName, activeF)).map(s => s.styleName))].sort().map(s => `<option value="${s}">`).join(''); document.getElementById('rsStyleInput').value = ''; document.getElementById('rsIdInput').value = ''; document.getElementById('rsCardInput').value = ''; document.getElementById('rsDetailTableBody').innerHTML = ''; let d = new Date(); document.getElementById('rsSumDate').value = ("0" + d.getDate()).slice(-2) + "/" + ("0" + (d.getMonth() + 1)).slice(-2) + "/" + d.getFullYear(); document.getElementById('rsSumFloor').value = 'All'; document.getElementById('rsSumSection').value = 'All'; document.getElementById('rsSummaryTableBody').innerHTML = ''; window.switchReceiveStatusTab('detail'); document.getElementById('receiveStatusModal').style.display = 'flex'; };
+        window._rsSectionFilter = '';
+        window.openReceiveStatusModal = function(e, sectionFilter = '') { if(e) e.stopPropagation(); closeAllMenus(); window._rsSectionFilter = sectionFilter ? sectionFilter.toUpperCase() : ''; let rsTitleEl = document.getElementById('rsModalTitle'); if (rsTitleEl) rsTitleEl.innerHTML = `<button class="back-btn-win" onclick="window.closeReceiveStatusModal()"><span style="font-size:14px; line-height:1;">←</span> Back</button>Receive Status${window._rsSectionFilter ? ' — ' + window._rsSectionFilter : ''}`; let activeF = window.getActiveFactory(); let dl = document.getElementById('rsStyleList'); if(dl) dl.innerHTML = [...new Set(window.styles.filter(s => (!window._rsSectionFilter || s.bookName === window._rsSectionFilter) && window.isStyleAccessibleInFactory(s, s.bookName, activeF)).map(s => s.styleName))].sort().map(s => `<option value="${s}">`).join(''); document.getElementById('rsStyleInput').value = ''; document.getElementById('rsIdInput').value = ''; document.getElementById('rsCardInput').value = ''; document.getElementById('rsDetailTableBody').innerHTML = ''; let d = new Date(); document.getElementById('rsSumDate').value = ("0" + d.getDate()).slice(-2) + "/" + ("0" + (d.getMonth() + 1)).slice(-2) + "/" + d.getFullYear(); document.getElementById('rsSumFloor').value = 'All'; document.getElementById('rsSumSection').value = window._rsSectionFilter || 'All'; document.getElementById('rsSummaryTableBody').innerHTML = ''; window.switchReceiveStatusTab('detail'); document.getElementById('receiveStatusModal').style.display = 'flex'; };
         window.closeReceiveStatusModal = function(e) { if(e) e.stopPropagation(); document.getElementById('receiveStatusModal').style.display = 'none'; };
         window.switchReceiveStatusTab = function(tab) { let bDet = document.getElementById('rsTabBtnDetail'), bSum = document.getElementById('rsTabBtnSummary'), pDet = document.getElementById('rsPanelDetail'), pSum = document.getElementById('rsPanelSummary'); if(tab === 'summary') { bDet.classList.remove('active'); bSum.classList.add('active'); pDet.style.display = 'none'; pSum.style.display = 'flex'; } else { bSum.classList.remove('active'); bDet.classList.add('active'); pSum.style.display = 'none'; pDet.style.display = 'flex'; } };
         window.resetReceiveStatusDetail = function() { document.getElementById('rsStyleInput').value = ''; document.getElementById('rsIdInput').value = ''; document.getElementById('rsCardInput').value = ''; document.getElementById('rsDetailTableBody').innerHTML = ''; };
-        window.resetReceiveStatusSummary = function() { document.getElementById('rsSumDate').value = ''; document.getElementById('rsSumFloor').value = 'All'; document.getElementById('rsSumSection').value = 'All'; document.getElementById('rsSummaryTableBody').innerHTML = ''; };
+        window.resetReceiveStatusSummary = function() { document.getElementById('rsSumDate').value = ''; document.getElementById('rsSumFloor').value = 'All'; document.getElementById('rsSumSection').value = window._rsSectionFilter || 'All'; document.getElementById('rsSummaryTableBody').innerHTML = ''; };
         window.searchReceiveStatusDetail = async function(event) {
             let btn = (event && event.target && event.target.tagName === 'BUTTON') ? event.target : null; if(btn) { btn.classList.add('btn-shake'); setTimeout(() => btn.classList.remove('btn-shake'), 100); }
-            let activeF = window.getActiveFactory(), styleVal = document.getElementById('rsStyleInput').value.trim(), idVal = document.getElementById('rsIdInput').value.trim(), cardVal = document.getElementById('rsCardInput').value.trim(), tbody = document.getElementById('rsDetailTableBody');
+            let activeF = window.getActiveFactory(), secF = window._rsSectionFilter || '', styleVal = document.getElementById('rsStyleInput').value.trim(), idVal = document.getElementById('rsIdInput').value.trim(), cardVal = document.getElementById('rsCardInput').value.trim(), tbody = document.getElementById('rsDetailTableBody');
             tbody.innerHTML = '<tr><td colspan="12" style="padding:15px; color:#0078D7; font-weight:bold;">Loading...</td></tr>';
             try {
-                let qRef = collection(db, "production"), exactStyle = window.styles.find(s => s.styleName.toLowerCase() === styleVal.toLowerCase() && window.isStyleAccessibleInFactory(s, s.bookName, activeF));
-                if(cardVal) qRef = query(collection(db, "production"), where("cardNo", "==", cardVal)); else if(idVal) qRef = query(collection(db, "production"), where("idNo", "==", parseInt(idVal))); else if(exactStyle) qRef = query(collection(db, "production"), where("styleName", "==", exactStyle.styleName));
+                let qRef = collection(db, "production"), exactStyle = window.styles.find(s => (!secF || s.bookName === secF) && s.styleName.toLowerCase() === styleVal.toLowerCase() && window.isStyleAccessibleInFactory(s, s.bookName, activeF));
+                if(cardVal) qRef = query(collection(db, "production"), where("cardNo", "==", cardVal)); else if(idVal) qRef = query(collection(db, "production"), where("idNo", "==", parseInt(idVal))); else if(exactStyle) qRef = query(collection(db, "production"), where("styleName", "==", exactStyle.styleName)); else if(secF) qRef = query(collection(db, "production"), where("bookName", "==", secF));
                 const snap = await getDocs(qRef);
-                let rows = snap.docs.map(d => d.data()).filter(r => window.getRowWorkFactory(r) === activeF && (parseFloat(r.receiveQty) || 0) > 0 && (!styleVal || (r.styleName || '').toLowerCase().includes(styleVal.toLowerCase())) && (!idVal || String(r.idNo) === String(idVal)) && (!cardVal || (r.cardNo || '').toLowerCase() === cardVal.toLowerCase())).sort((a, b) => (parseInt(a.idNo) || 0) - (parseInt(b.idNo) || 0) || (a.bookName || '').localeCompare(b.bookName || '') || (a.receiveDate || '').localeCompare(b.receiveDate || ''));
+                let rows = snap.docs.map(d => d.data()).filter(r => window.getRowWorkFactory(r) === activeF && (!secF || String(r.bookName || '').toUpperCase() === secF) && (parseFloat(r.receiveQty) || 0) > 0 && (!styleVal || (r.styleName || '').toLowerCase().includes(styleVal.toLowerCase())) && (!idVal || String(r.idNo) === String(idVal)) && (!cardVal || (r.cardNo || '').toLowerCase() === cardVal.toLowerCase())).sort((a, b) => (parseInt(a.idNo) || 0) - (parseInt(b.idNo) || 0) || (a.bookName || '').localeCompare(b.bookName || '') || (a.receiveDate || '').localeCompare(b.receiveDate || ''));
                 tbody.innerHTML = ''; if(rows.length === 0) { tbody.innerHTML = '<tr><td colspan="12" style="padding:15px; color:red; font-weight:bold;">No receive records found!</td></tr>'; return; }
                 let sl = 1, totalQty = 0; rows.forEach(r => { let rq = parseFloat(r.receiveQty) || 0; totalQty = Math.round((totalQty + rq) * 100) / 100; let tr = document.createElement('tr'); tr.innerHTML = `<td>${sl++}</td><td>${r.issueDate || '-'}</td><td>${r.cardNo || '-'}</td><td style="text-align:left; padding-left:6px;">${r.workerName || '-'}</td><td>${r.blockNo || '-'}</td><td style="font-weight:bold;">${r.idNo || '-'}</td><td style="font-weight:bold; color:#1e7e34;">${rq}</td><td>${r.receiveDate || '-'}</td><td>${r.receiveTime || '-'}</td><td style="font-weight:bold; color:#005A9E;">${r.receiveUser || '-'}</td><td>${r.floor || '-'}</td><td style="font-weight:bold;">${r.bookName || '-'}</td>`; tbody.appendChild(tr); });
                 let totalTr = document.createElement('tr'); totalTr.style.cssText = 'font-weight:bold; background:#EEF4FA;'; totalTr.innerHTML = `<td colspan="6" style="text-align:right; padding-right:10px;">TOTAL RECEIVE</td><td style="color:#1e7e34;">${totalQty}</td><td colspan="5"></td>`; tbody.appendChild(totalTr);
@@ -3797,9 +3977,7 @@
         window.openOpListModal = function(floor, e) { if(e) e.stopPropagation(); closeAllMenus(); window.currentOpFloor = floor; document.getElementById('opListModalTitle').innerHTML = `<button class="back-btn-win" onclick="closeOpListModal(event)"><span style="font-size:14px; line-height:1;">←</span> Back</button>Operator List - ${floor} Floor [${window.getActiveFactory()}]`; let tbody = document.getElementById('opListTableBody'); tbody.innerHTML = ''; let filteredOps = window.getFactoryOperators().filter(o => o.floor === (floor + ' Floor')); if(filteredOps.length === 0) tbody.innerHTML = '<tr><td colspan="6" style="padding:10px;">No operators found for this floor.</td></tr>'; else filteredOps.forEach((op, i) => { let tr = document.createElement('tr'); tr.innerHTML = `<td>${i + 1}</td><td style="color:#0078D7; font-weight:bold; cursor:pointer;" onclick="window.viewOperatorDetails('${op.cardNo}')">${op.name}</td><td>${op.cardNo}</td><td>${op.fatherName}</td><td>${op.mobileNo}</td><td>-</td>`; tbody.appendChild(tr); }); document.getElementById('operatorListModal').style.display = 'flex'; };
         window.closeOpListModal = function(e) { if(e) e.stopPropagation(); document.getElementById('operatorListModal').style.display = 'none'; };
         window.viewOperatorDetails = function(cardNo) { let op = window.getFactoryOperators().find(o => o.cardNo === cardNo); if(!op) return; let gross = Math.round((Number(op.basic)||0) + (Number(op.houseRent)||0) + (Number(op.transport)||0) + (Number(op.medical)||0) + (Number(op.food)||0)); document.getElementById('opViewContent').innerHTML = `<div style="max-width: 1000px; margin: 0 auto; display: flex; gap: 25px; background: #fff; padding: 30px; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); align-items: stretch; min-height: 500px;"><div style="flex: 1; border-right: 1px solid #EEE; padding-right: 25px; display: flex; flex-direction: column; align-items: center; justify-content: center;"><div style="width: 140px; height: 140px; border-radius: 50%; background: linear-gradient(135deg, #1084d0, #0078D7); color: white; display: flex; justify-content: center; align-items: center; font-size: 60px; font-weight: bold; margin-bottom: 20px;">👤</div><h2 style="margin: 0; color: #1e395b; font-size: 26px; text-align: center;">${op.name}</h2><div style="color: #666; margin-top: 8px; font-weight: bold; font-size: 15px;">${op.designation || 'Operator'}</div><div style="margin-top: 20px; background: #E8F5E9; color: #2E7D32; padding: 6px 20px; border-radius: 20px; font-weight: bold; font-size: 13px; border: 1px solid #A5D6A7;">✅ Active Employee (${window.getDocFactory(op)})</div></div><div style="flex: 2; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-content: start;"><div class="op-detail-box"><div class="lbl">Card No</div><div class="val">${op.cardNo}</div></div><div class="op-detail-box"><div class="lbl">Mobile Number</div><div class="val">${op.mobileNo || 'N/A'}</div></div><div class="op-detail-box"><div class="lbl">Bkash No</div><div class="val">${op.bkashNo || 'N/A'}</div></div><div class="op-detail-box"><div class="lbl">Father's Name</div><div class="val">${op.fatherName || 'N/A'}</div></div><div class="op-detail-box"><div class="lbl">Mother's Name</div><div class="val">${op.motherName || 'N/A'}</div></div><div class="op-detail-box"><div class="lbl">NID Number</div><div class="val">${op.nid || 'N/A'}</div></div><div class="op-detail-box"><div class="lbl">Join Date</div><div class="val">${op.joinDate || 'N/A'}</div></div><div class="op-detail-box"><div class="lbl">Floor / Block / Section</div><div class="val">${op.floor || '-'} / ${op.block || '-'} / ${op.section || '-'}</div></div><div class="op-detail-box" style="grid-column: span 2;"><div class="lbl">Address</div><div class="val">${op.address || 'N/A'}</div></div><div class="op-detail-box" style="grid-column: span 2; border-left-color: #059669;"><div class="lbl">Salary Structure</div><div class="val" style="font-size:13px; color:#065F46;">Basic: ${op.basic || 0} | House Rent: ${op.houseRent || 0} | Transport: ${op.transport || 0} | Medical: ${op.medical || 0} | Food: ${op.food || 0} | Gross: ${gross} Tk</div></div></div></div>`; document.getElementById('operatorViewModal').style.display = 'flex'; };
-        window.closeOpViewModal = function(e) { if(e) e.stopPropagation(); document.getElementById('operatorViewModal').style.display = 'none'; };
-
-        window.saveAdminData = async function(event) {
+        window.closeOpViewModal = function(e) { if(e) e.stopPropagation(); document.getElementById('operatorViewModal').style.display = 'none'; };window.saveAdminData = async function(event) {
             let btn = (event && event.target && event.target.tagName === 'BUTTON') ? event.target : document.getElementById('btnSaveAdminData'); 
             let activeF = window.getActiveFactory(), ownerPrefix = window.getFactoryPrefix(activeF);
             let orderId = document.getElementById('modOrderId').value.trim(), buyer = document.getElementById('modBuyer').value.trim(), styleName = document.getElementById('modStyle').value.trim(), gg = document.getElementById('modGG').value.trim();
@@ -3838,9 +4016,9 @@
             }
             if (batchCount > 0) stylePromises.push(batch.commit());
             await Promise.all(stylePromises); if(btn) setTimeout(() => btn.classList.remove('btn-shake'), 100);
-            resetAdminModalForm(); renderSavedAdminStylesList(); renderDefaultStylesList(); if(selectedSections.includes(window.currentProductionBook)) setActiveStyle(styleName, false, activeF); closeAdminModal();
+            resetAdminModalForm(); renderSavedAdminStylesList(); renderDefaultStylesList(); if (typeof window.renderBookSettingDeleteStyles === 'function') window.renderBookSettingDeleteStyles(); if(selectedSections.includes(window.currentProductionBook)) setActiveStyle(styleName, false, activeF); closeAdminModal();
         };
-        window.deleteStyle = async function(index, event) { event.stopPropagation(); let btn = event?.target || null; const s = window.styles[index]; let activeF = window.getActiveFactory(); if (window.getStyleOwnerFactory(s) !== activeF) { alert("Only the owner factory can delete this style."); return; } if(!(await window.customConfirm(`Delete Style: ${s.styleName} (${window.currentAdminBook})?`))) return; if(btn) btn.classList.add('btn-shake'); await deleteDoc(window.doc(db, "styles", window.getStyleDocId(activeF, window.currentAdminBook, s.styleName))); window.styles = window.styles.filter(st => !(window.getStyleOwnerFactory(st) === activeF && st.styleName === s.styleName && st.bookName === window.currentAdminBook)); if(btn) setTimeout(() => btn.classList.remove('btn-shake'), 100); renderDefaultStylesList(); renderSavedAdminStylesList(); };
+        window.deleteStyle = async function(index, event) { event.stopPropagation(); let btn = event?.target || null; const s = window.styles[index]; let activeF = window.getActiveFactory(); if (window.getStyleOwnerFactory(s) !== activeF) { alert("Only the owner factory can delete this style."); return; } if(!(await window.customConfirm(`Delete Style: ${s.styleName} (${window.currentAdminBook})?`))) return; if(btn) btn.classList.add('btn-shake'); await deleteDoc(window.doc(db, "styles", window.getStyleDocId(activeF, window.currentAdminBook, s.styleName))); window.styles = window.styles.filter(st => !(window.getStyleOwnerFactory(st) === activeF && st.styleName === s.styleName && st.bookName === window.currentAdminBook)); if(btn) setTimeout(() => btn.classList.remove('btn-shake'), 100); renderDefaultStylesList(); renderSavedAdminStylesList(); if (typeof window.renderBookSettingDeleteStyles === 'function') window.renderBookSettingDeleteStyles(); };
 
         window.addPasswordUser = async function(event) {
             let btn = event?.target || document.getElementById('btn_add_user'), dash = window.activePasswordDashboard || (window.isSuperAdmin() ? 'MAIN_ADMIN' : window.getActiveFactory());
@@ -3868,7 +4046,7 @@
         window.executeDeleteByDate = async function(event) { let btn = event?.target || null, book = document.getElementById('delDateBook').value, style = document.getElementById('delDateStyle').value, targetDateRaw = document.getElementById('delDateInput').value.trim(), floor = document.getElementById('delDateFloor').value, targetParts = window.attParseDateToParts(targetDateRaw), activeF = window.getActiveFactory(); if (!targetParts) { alert("Please select a valid date."); return; } if (!(await window.customConfirm(`Clear rows for ${targetParts.dmy} (${book}, ${style})?`))) return; if (btn) btn.classList.add('btn-shake'); try { let qC = [window.where("bookName", "==", book)]; if (style !== "All") qC.push(window.where("styleName", "==", style)); const snap = await window.getDocs(window.query(window.collection(db, "production"), ...qC)), normF = (f) => String(f || '').toLowerCase().replace(/\bfloor\b/g, '').trim(); let targetFloorNorm = normF(floor), matchedDocs = []; snap.docs.forEach(docSnap => { let r = docSnap.data(); if (window.getRowWorkFactory(r) !== activeF) return; let issP = window.attParseDateToParts(r.issueDate), recP = window.attParseDateToParts(r.receiveDate); if (!((issP && issP.key === targetParts.key) || (recP && recP.key === targetParts.key))) return; if (floor !== "All" && normF(r.floor) !== targetFloorNorm) return; matchedDocs.push(docSnap); }); const clearPayload = { issueDate: "", machineNo: "", workerName: "", cardNo: "", blockNo: "", color: "", size: "", lot: "", issueQty: "", rate: "", receiveQty: "", receiveDate: "", receiveTime: "", receiveUser: "", receiveUserQty: {}, issuedBarcodes: [], receivedBarcodes: [], issuedAtMap: {} }; for (let i = 0; i < matchedDocs.length; i += 400) { const batch = writeBatch(db); matchedDocs.slice(i, i + 400).forEach(docSnap => { batch.set(window.doc(db, "production", docSnap.id), clearPayload, { merge: true }); let localR = window.rowsModel.find(x => x._docId === docSnap.id || x._uid === docSnap.id); if (localR) Object.assign(localR, { ...clearPayload }); }); await batch.commit(); } if (btn) setTimeout(() => btn.classList.remove('btn-shake'), 100); alert(`Cleared ${matchedDocs.length} row(s) for ${targetParts.dmy}.`); window.closeDeleteDateModal(); if (book === window.currentProductionBook && window.activeStyleName) await window.fetchRowsForStyle(); } catch (err) { console.error(err); if (btn) btn.classList.remove('btn-shake'); alert("Failed to clear rows."); } };
 
         window.rdMatchedRows = [];
-        window.openRowDeleteModal = function(e) { if (e) e.stopPropagation(); closeAllMenus(); let activeF = window.getActiveFactory(); let dl = document.getElementById('rdStyleList'); if (dl) dl.innerHTML = [...new Set(window.styles.filter(s => window.isStyleAccessibleInFactory(s, s.bookName, activeF)).map(s => s.styleName).filter(Boolean))].sort().map(s => `<option value="${s}">`).join(''); document.getElementById('rdBookSelect').value = window.currentProductionBook || 'All'; document.getElementById('rdStyleInput').value = window.activeStyleName || ''; document.getElementById('rdCardInput').value = ''; document.getElementById('rdIdInput').value = ''; document.getElementById('rdTableBody').innerHTML = ''; document.getElementById('rdCountBadge').innerText = '0 Rows Found'; window.rdMatchedRows = []; document.getElementById('rowDeleteModal').style.display = 'flex'; };
+        window.openRowDeleteModal = function(e, sectionFilter = '') { if (e) e.stopPropagation(); closeAllMenus(); let secF = sectionFilter ? sectionFilter.toUpperCase() : '', activeF = window.getActiveFactory(); let dl = document.getElementById('rdStyleList'); if (dl) dl.innerHTML = [...new Set(window.styles.filter(s => (!secF || s.bookName === secF) && window.isStyleAccessibleInFactory(s, s.bookName, activeF)).map(s => s.styleName).filter(Boolean))].sort().map(s => `<option value="${s}">`).join(''); document.getElementById('rdBookSelect').value = secF || window.currentProductionBook || 'All'; document.getElementById('rdStyleInput').value = (!secF || window.currentProductionBook === secF) ? (window.activeStyleName || '') : ''; document.getElementById('rdCardInput').value = ''; document.getElementById('rdIdInput').value = ''; document.getElementById('rdTableBody').innerHTML = ''; document.getElementById('rdCountBadge').innerText = '0 Rows Found'; window.rdMatchedRows = []; document.getElementById('rowDeleteModal').style.display = 'flex'; };
         window.closeRowDeleteModal = function(e) { if (e) e.stopPropagation(); document.getElementById('rowDeleteModal').style.display = 'none'; };
         window.resetRowDeleteModal = function() { document.getElementById('rdBookSelect').value = 'All'; document.getElementById('rdStyleInput').value = ''; document.getElementById('rdCardInput').value = ''; document.getElementById('rdIdInput').value = ''; document.getElementById('rdTableBody').innerHTML = ''; document.getElementById('rdCountBadge').innerText = '0 Rows Found'; window.rdMatchedRows = []; };
         window.searchRowDelete = async function(event) { let btn = (event && event.target && event.target.tagName === 'BUTTON') ? event.target : null; if (btn) { btn.classList.add('btn-shake'); setTimeout(() => btn.classList.remove('btn-shake'), 100); } let activeF = window.getActiveFactory(), bookVal = document.getElementById('rdBookSelect').value, styleVal = document.getElementById('rdStyleInput').value.trim(), cardVal = document.getElementById('rdCardInput').value.trim(), idVal = document.getElementById('rdIdInput').value.trim(); if (!styleVal && !cardVal && !idVal) { alert("Please enter Style, Card No, or ID No."); return; } let tbody = document.getElementById('rdTableBody'); tbody.innerHTML = '<tr><td colspan="14" style="padding:18px; color:#0078D7; font-weight:bold;">Searching Rows...</td></tr>'; try { let qC = []; if (bookVal !== 'All') qC.push(window.where("bookName", "==", bookVal)); let exactStyle = window.styles.find(s => (s.styleName || '').toLowerCase() === styleVal.toLowerCase() && window.isStyleAccessibleInFactory(s, s.bookName, activeF)); if (exactStyle) qC.push(window.where("styleName", "==", exactStyle.styleName)); if (idVal !== '') qC.push(window.where("idNo", "==", parseInt(idVal))); if (cardVal !== '' && qC.length === 0) qC.push(window.where("cardNo", "==", cardVal)); const snap = qC.length > 0 ? await window.getDocs(window.query(window.collection(db, "production"), ...qC)) : await window.getDocs(window.collection(db, "production")); let rows = snap.docs.map(d => ({ _docId: d.id, ...d.data() })).filter(r => { if (window.getRowWorkFactory(r) !== activeF) return false; if (bookVal !== 'All' && String(r.bookName || '').toUpperCase() !== bookVal.toUpperCase()) return false; if (styleVal && !String(r.styleName || '').toLowerCase().includes(styleVal.toLowerCase())) return false; if (cardVal && String(r.cardNo || '').trim().toLowerCase() !== cardVal.toLowerCase()) return false; if (idVal !== '' && String(r.idNo) !== String(parseInt(idVal))) return false; return true; }).sort((a, b) => (parseInt(a.idNo) || 0) - (parseInt(b.idNo) || 0) || (a.bookName || '').localeCompare(b.bookName || '')); window.rdMatchedRows = rows; window.renderRowDeleteTable(); } catch (err) { console.error(err); tbody.innerHTML = '<tr><td colspan="14" style="padding:18px; color:red; font-weight:bold;">Failed to search rows!</td></tr>'; } };
